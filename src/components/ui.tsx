@@ -26,12 +26,12 @@ export function Reveal({ children, delay = 0, className = "" }: { children: Reac
   );
 }
 
-/** Título grande em duas linhas. */
-export function TituloDuplo({ linhas: [linha1, linha2] }: { linhas: Titulo }) {
+/** Título grande em duas linhas (`linha2Suave`: a segunda em cinza). */
+export function TituloDuplo({ linhas: [linha1, linha2], linha2Suave }: { linhas: Titulo; linha2Suave?: boolean }) {
   return (
     <h2 className="font-display text-[min(2.25rem,9.2vw)] leading-none font-bold tracking-[-0.045em] md:text-6xl md:leading-none text-fg">
       <span className="block">{linha1} </span>
-      <span className="block">{linha2}</span>
+      <span className={`block ${linha2Suave ? "text-muted" : ""}`}>{linha2}</span>
     </h2>
   );
 }
@@ -41,17 +41,19 @@ export function SectionHeader({
   rotulo,
   titulo,
   inteiro = false,
+  linha2Suave,
   className = "mb-10 md:mb-14",
 }: {
   rotulo: string;
   titulo: Titulo;
   inteiro?: boolean;
+  linha2Suave?: boolean;
   className?: string;
 }) {
   return (
     <Reveal className={`${inteiro ? "" : "lg:w-7/12"} ${className}`}>
       <p className="mb-3 text-sm font-medium text-accent">{rotulo}</p>
-      <TituloDuplo linhas={titulo} />
+      <TituloDuplo linhas={titulo} linha2Suave={linha2Suave} />
     </Reveal>
   );
 }

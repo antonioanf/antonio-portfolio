@@ -1,5 +1,5 @@
 /**
- * Gera favicon, ícones do app e og-image a partir do "A" de src/data/letraA.json (o mesmo da logo e do hero).
+ * Gera favicon, ícones do app e og-image a partir da logo em src/data/logo.json (a mesma do site).
  * Uso: npm run icones. Ao mudar o desenho, troque também VERSAO e os nomes em index.html e
  * public/manifest.json: o celular guarda o ícone em cache pelo nome do arquivo.
  */
@@ -13,33 +13,39 @@ import wawoff2 from "wawoff2";
 const raiz = fileURLToPath(new URL("..", import.meta.url));
 const publico = (arquivo) => join(raiz, "public", arquivo);
 
-const letraA = JSON.parse(await readFile(join(raiz, "src/data/letraA.json"), "utf8"));
+const logo = JSON.parse(await readFile(join(raiz, "src/data/logo.json"), "utf8"));
 
-const VERSAO = "v4";
+const VERSAO = "v6";
 const FUNDO = "#09090b";
 const TEXTO = "#fafafa";
 const AZUL = "#2563eb";
-const VAO = 24;
-const LARGURA = letraA.largura * 2 + VAO;
-const SIMBOLO = `<path fill="${TEXTO}" d="${letraA.desenho}"/><path fill="${AZUL}" transform="translate(${letraA.largura + VAO})" d="${letraA.desenho}"/>`;
 
+const mascara = (id, recorte) =>
+  `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path d="M0 0H64V64H0Z" fill="#fff"/>${recorte}</mask>`;
+/** Símbolo em 64×64, igual ao de src/components/Logo.tsx. `simples`: versão para tamanhos pequenos. */
+const simbolo = (simples = false) => {
+  const traco = simples ? 7 : 6;
+  return [
+    mascara("topo", `<path d="${logo.pernaAzul}" stroke="#000" stroke-width="${traco + 5}"/>`),
+    simples ? "" : mascara("base", `<path d="${logo.cruzamentoBase}" fill="#000"/>`),
+    `<g fill="none" stroke-width="${traco}" stroke-miterlimit="10"><path d="${logo.branco}" stroke="${TEXTO}" mask="url(#topo)"/>`,
+    `<path d="${logo.azul}" stroke="${AZUL}"${simples ? "" : ' mask="url(#base)"'}/></g>`,
+  ].join("");
+};
 const svg = (conteudo, tamanho = 64) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${tamanho}" height="${tamanho}" viewBox="0 0 64 64">${conteudo}</svg>`;
-/** Símbolo centralizado, ocupando `parte` da largura do quadrado de 64. */
-const centralizado = (parte) => {
-  const escala = (64 * parte) / LARGURA;
-  return `<g transform="translate(${(64 * (1 - parte)) / 2} ${(64 - letraA.altura * escala) / 2}) scale(${escala})">${SIMBOLO}</g>`;
-};
-const FAVICON = `<rect width="64" height="64" rx="14" fill="${FUNDO}"/>${centralizado(0.84)}`;
-const ICONE = `<rect width="64" height="64" rx="14" fill="${FUNDO}"/>${centralizado(0.72)}`;
-// Maskable: fundo até a borda e símbolo em 60% da largura
+const centralizado = (escala, simples) =>
+  `<g transform="translate(${(32 * (1 - escala)).toFixed(2)} ${(32 * (1 - escala)).toFixed(2)}) scale(${escala})">${simbolo(simples)}</g>`;
+const icone = (simples) => `<rect width="64" height="64" rx="14" fill="${FUNDO}"/>${centralizado(0.7, simples)}`;
+const ICONE = icone(false);
+// Maskable: fundo até a borda e símbolo em 60% do centro
 const MASKABLE = `<rect width="64" height="64" fill="${FUNDO}"/>${centralizado(0.6)}`;
 const png = (conteudo, tamanho) => sharp(Buffer.from(svg(conteudo, tamanho))).png().toBuffer();
 
-// Favicons
-await writeFile(publico("favicon.svg"), svg(FAVICON) + "\n");
+// Favicons: versão simplificada
+await writeFile(publico("favicon.svg"), svg(icone(true)) + "\n");
 const tamanhos = [16, 32, 48];
-const imagens = await Promise.all(tamanhos.map((t) => png(FAVICON, t)));
+const imagens = await Promise.all(tamanhos.map((t) => png(icone(true), t)));
 const cabecalho = Buffer.alloc(6 + 16 * imagens.length);
 cabecalho.writeUInt16LE(1, 2);
 cabecalho.writeUInt16LE(imagens.length, 4);
@@ -79,24 +85,16 @@ try {
       .png()
       .toBuffer({ resolveWithObject: true });
 
-  const ALTURA = 130;
-  const LADO = (ALTURA * LARGURA) / letraA.altura;
-  const ESPACO = 64;
+  const LADO = 280;
+  const ESPACO = 48;
   const nome = await texto("Antonio Angelo", "Bold 84");
   const cargo = await texto("Desenvolvedor de Software", "Medium 42");
-  const simbolo = await sharp(
-    Buffer.from(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="${LADO}" height="${ALTURA}" viewBox="0 0 ${LARGURA} ${letraA.altura}">${SIMBOLO}</svg>`,
-    ),
-  )
-    .png()
-    .toBuffer();
   const esquerda = Math.round((1200 - LADO - ESPACO - Math.max(nome.info.width, cargo.info.width)) / 2);
   const alturaTexto = nome.info.height + 28 + cargo.info.height;
   const topo = Math.round((630 - alturaTexto) / 2);
   await sharp({ create: { width: 1200, height: 630, channels: 3, background: FUNDO } })
     .composite([
-      { input: simbolo, left: esquerda, top: (630 - ALTURA) / 2 },
+      { input: await png(simbolo(), LADO), left: esquerda, top: (630 - LADO) / 2 },
       { input: nome.data, left: esquerda + LADO + ESPACO, top: topo },
       { input: cargo.data, left: esquerda + LADO + ESPACO, top: topo + nome.info.height + 28 },
     ])

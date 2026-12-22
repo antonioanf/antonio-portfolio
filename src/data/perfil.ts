@@ -14,7 +14,7 @@ import type { Bilingue, Titulo } from "./traducao";
 export type TechIcone =
   | "react" | "typescript" | "javascript" | "tailwind" | "vite" | "supabase" | "postgresql"
   | "git" | "github" | "githubactions" | "vercel" | "framer" | "html" | "css" | "godot" | "figma"
-  | "nextjs" | "responsivo";
+  | "nextjs" | "nodejs" | "responsivo";
 
 export interface Tech {
   nome: string | Bilingue;
@@ -24,12 +24,13 @@ export interface Tech {
 export type CanalId = "whatsapp" | "linkedin" | "github" | "email" | "instagram";
 
 /** Chaves do mapa de ícones em src/components/Servicos.tsx. */
-export type ServicoIcone = "codigo" | "painel" | "celular";
+export type ServicoIcone = "site" | "painel" | "celular";
 
 export interface Servico {
   icone: ServicoIcone;
   titulo: Bilingue;
   frase: Bilingue;
+  tecnologias: Tech[];
 }
 
 export interface ItemTrajetoria {
@@ -53,8 +54,8 @@ export interface Projeto {
   /** Vazio ("") = link escondido. */
   linkSite: string;
   linkCodigo?: string;
-  /** Capturas em molduras de celular, cada uma com seu link; `fundo` é a cor do topo da tela, atrás da "ilha". Se existir, substitui imagem e linkSite. */
-  exemplos?: { rotulo: Bilingue; href: string; imagem: string; fundo: string }[];
+  /** Capturas em molduras de celular, cada uma com seu link; `fundo` é a cor do topo da tela, atrás da "ilha"; `inteira` mostra a captura sem cortar as laterais. Se existir, substitui imagem e linkSite. */
+  exemplos?: { rotulo: Bilingue; href: string; imagem: string; fundo: string; inteira?: boolean }[];
   /** false = fica guardado aqui, mas não aparece no site. */
   exibir: boolean;
 }
@@ -91,38 +92,64 @@ const marquee: Tech[] = [
   { nome: "Figma", icone: "figma" },
 ];
 
-const stack: Tech[] = [
+/** Fileira "Ferramentas que uso", em Serviços. */
+const ferramentas: Tech[] = [
   { nome: "React", icone: "react" },
   { nome: "Next.js", icone: "nextjs" },
   { nome: "TypeScript", icone: "typescript" },
+  { nome: "JavaScript", icone: "javascript" },
   { nome: "Tailwind CSS", icone: "tailwind" },
-  { nome: { pt: "UI responsiva", en: "Responsive UI" }, icone: "responsivo" },
+  { nome: "Node.js", icone: "nodejs" },
+  { nome: "Supabase", icone: "supabase" },
+  { nome: "PostgreSQL", icone: "postgresql" },
+  { nome: "Git", icone: "git" },
+  { nome: "GitHub", icone: "github" },
+  { nome: "Vercel", icone: "vercel" },
+  { nome: "Figma", icone: "figma" },
 ];
 
 const listaServicos: Servico[] = [
   {
-    icone: "codigo",
-    titulo: { pt: "Sites profissionais", en: "Professional websites" },
+    icone: "site",
+    titulo: { pt: "Sites e landing pages", en: "Websites & landing pages" },
     frase: {
-      pt: "Seu negócio bem apresentado no celular e no computador, e fácil de encontrar no Google.",
-      en: "Your business looking great on phones and computers, and easy to find on Google.",
+      pt: "Páginas rápidas, responsivas e otimizadas para o Google.",
+      en: "Fast, responsive pages optimized for Google.",
     },
+    tecnologias: [
+      { nome: "React", icone: "react" },
+      { nome: "Next.js", icone: "nextjs" },
+      { nome: "Tailwind CSS", icone: "tailwind" },
+      { nome: "Vercel", icone: "vercel" },
+    ],
   },
   {
     icone: "painel",
-    titulo: { pt: "Sistemas sob medida", en: "Custom systems" },
+    titulo: { pt: "Sistemas web", en: "Web systems" },
     frase: {
-      pt: "Cadastros, controles e informações em um só lugar, do jeito que você trabalha.",
-      en: "Records, controls and information in one place, built around the way you work.",
+      pt: "Painéis, cadastros e fluxos sob medida para o seu negócio.",
+      en: "Dashboards, records and custom workflows for your business.",
     },
+    tecnologias: [
+      { nome: "TypeScript", icone: "typescript" },
+      { nome: "Supabase", icone: "supabase" },
+      { nome: "PostgreSQL", icone: "postgresql" },
+      { nome: "Node.js", icone: "nodejs" },
+    ],
   },
   {
     icone: "celular",
-    titulo: { pt: "Fáceis de usar", en: "Easy to use" },
+    titulo: { pt: "Interfaces e experiências", en: "Interfaces & experiences" },
     frase: {
-      pt: "Visual moderno e navegação simples, para qualquer pessoa usar sem dificuldade.",
-      en: "A modern look and simple navigation that anyone can use with ease.",
+      pt: "Telas modernas, acessíveis e pensadas para quem vai usar.",
+      en: "Modern, accessible screens designed for real users.",
     },
+    tecnologias: [
+      { nome: "Figma", icone: "figma" },
+      { nome: "Framer Motion", icone: "framer" },
+      { nome: "HTML5", icone: "html" },
+      { nome: "CSS3", icone: "css" },
+    ],
   },
 ];
 
@@ -214,7 +241,8 @@ const projetos: Projeto[] = [
         rotulo: { pt: "Harry Potter", en: "Harry Potter" },
         href: "https://convite-magia.vercel.app/",
         imagem: "/assets/Convites.png",
-        fundo: "#0f0e11",
+        fundo: "#09090b",
+        inteira: true,
       },
       {
         rotulo: { pt: "Marvel", en: "Marvel" },
@@ -330,19 +358,17 @@ export const perfil = {
   ],
 
   hero: {
+    local: { pt: "Patos-PB, Brasil", en: "Patos-PB, Brazil" },
     /** A palavra animada fica entre `antes` e `depois` (a ordem muda em inglês). */
-    antes: { pt: "Desenvolvedor", en: "" },
-    cargos: { pt: ["de software", "web", "de sites"], en: ["software", "web", "website"] },
+    antes: { pt: "Desenvolvedor de", en: "" },
+    palavras: { pt: ["software", "sites", "sistemas web", "aplicativos"], en: ["Software", "Web", "Web systems", "App"] },
     depois: { pt: "", en: "developer" },
-    /** Abaixo do nome; `palavras` troca dentro da caixa. */
-    chamada: {
-      antes: { pt: "Soluções em", en: "Solutions in" },
-      palavras: { pt: ["software", "sites", "sistemas web", "aplicativos"], en: ["software", "websites", "web systems", "apps"] },
-      frase: {
-        pt: "Tecnologia sob medida para o seu negócio crescer e ser encontrado.",
-        en: "Tailored technology to help your business grow and be found.",
-      },
+    frase: {
+      pt: "Tecnologia sob medida para o seu negócio crescer e ser encontrado.",
+      en: "Tailored technology to help your business grow and be found.",
     },
+    verProjetos: { pt: "Ver projetos", en: "See projects" },
+    contato: { pt: "Fale comigo", en: "Get in touch" },
   },
 
   marquee,
@@ -377,8 +403,8 @@ export const perfil = {
   servicos: {
     titulo: titulo(["O que eu", "desenvolvo."], ["What I", "build."]),
     lista: listaServicos,
-    stackTitulo: { pt: "Tecnologias", en: "Technologies" },
-    stack,
+    ferramentasTitulo: { pt: "Ferramentas que uso", en: "Tools I use" },
+    ferramentas,
   },
 
   projetos: {

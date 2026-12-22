@@ -11,6 +11,7 @@ import {
   SiHtml5,
   SiNextdotjs,
   SiJavascript,
+  SiNodedotjs,
   SiPostgresql,
   SiReact,
   SiSupabase,
@@ -42,5 +43,22 @@ export const techIcons: Record<TechIcone, Icone> = {
   godot: SiGodotengine,
   figma: SiFigma,
   nextjs: SiNextdotjs,
+  nodejs: SiNodedotjs,
   responsivo: MonitorSmartphone,
+};
+
+/** Cor oficial da marca, usada no hover. Marcas em preto e branco (Next.js, Vercel, GitHub) ficam de fora e usam --fg. */
+export const techCores: Partial<Record<TechIcone, string>> = {
+  react: "#61dafb",
+  typescript: "#3178c6",
+  javascript: "#f7df1e",
+  tailwind: "#06b6d4",
+  nodejs: "#5fa04e",
+  supabase: "#3fcf8e",
+  postgresql: "#4169e1",
+  git: "#f05032",
+  figma: "#f24e1e",
+  framer: "#0055ff",
+  html: "#e34f26",
+  css: "#1572b6",
 };

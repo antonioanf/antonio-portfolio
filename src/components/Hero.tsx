@@ -1,13 +1,13 @@
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useIdioma } from "../context/LanguageContext";
-import letraA from "../data/letraA.json";
 import { useAjusteTexto } from "../hooks/useAjusteTexto";
+import Logo from "./Logo";
 import { Container, ease } from "./ui";
 
-/** Palavra que troca em loop: sai para cima, a nova entra de baixo e a largura acompanha. */
-function PalavraAnimada({ palavras, intervalo, className = "" }: { palavras: string[]; intervalo: number; className?: string }) {
+/** Palavra que troca em loop, com um sublinhado que se desenha a cada troca. A largura acompanha a palavra. */
+function PalavraAnimada({ palavras }: { palavras: string[] }) {
   const reduzir = useReducedMotion();
   const [i, setI] = useState(0);
   const medida = useRef<HTMLSpanElement>(null);
@@ -16,9 +16,9 @@ function PalavraAnimada({ palavras, intervalo, className = "" }: { palavras: str
 
   useEffect(() => {
     if (reduzir) return;
-    const id = window.setInterval(() => setI((n) => n + 1), intervalo);
+    const id = window.setInterval(() => setI((n) => n + 1), 2800);
     return () => window.clearInterval(id);
-  }, [reduzir, intervalo]);
+  }, [reduzir]);
 
   useLayoutEffect(() => {
     const el = medida.current;
@@ -36,7 +36,7 @@ function PalavraAnimada({ palavras, intervalo, className = "" }: { palavras: str
       <span
         aria-hidden
         style={{ width: largura }}
-        className={`relative inline-grid overflow-hidden whitespace-nowrap transition-[width] duration-450 ease-out ${className}`}
+        className="relative inline-grid overflow-hidden pb-1 align-baseline whitespace-nowrap text-accent transition-[width] duration-450 ease-out"
       >
         <span ref={medida} className="invisible absolute">
           {palavra}
@@ -53,126 +53,111 @@ function PalavraAnimada({ palavras, intervalo, className = "" }: { palavras: str
             {palavra}
           </m.span>
         </AnimatePresence>
+        <m.span
+          key={`traco-${palavra}`}
+          className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-accent"
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 0.6, ease, delay: 0.25 }}
+        />
       </span>
     </>
   );
 }
 
-/** Curvas paralelas, de cima-esquerda para baixo-direita, em uma área de 1440×900. */
-const curvas = Array.from({ length: 58 }, (_, i) => {
-  const x = -1060 + i * 44;
-  return `M${x} -20C${x + 330} 130 ${x + 270} 330 ${x + 520} 450S${x + 710} 770 ${x + 1040} 920`;
-}).join("");
-
-function Linhas() {
+/** Logo enorme no canto superior direito, cortada pela borda, com um brilho azul atrás (só no tema escuro). */
+function MarcaDagua() {
   return (
-    <svg
+    <m.div
       aria-hidden
-      viewBox="0 0 1440 900"
-      preserveAspectRatio="xMidYMid slice"
-      className="pointer-events-none absolute inset-0 -z-10 h-full w-full fill-none stroke-black/5 dark:stroke-white/4"
+      initial={{ opacity: 0, rotate: -6 }}
+      animate={{ opacity: 1, rotate: 0 }}
+      transition={{ duration: 1.2, ease }}
+      className="pointer-events-none absolute -top-[14vw] -right-[34vw] -z-10 size-[120vw] md:-top-[9vw] md:-right-[12vw] md:size-[60vw]"
     >
-      <path d={curvas} strokeWidth={1} vectorEffect="non-scaling-stroke" />
-    </svg>
+      <div className="absolute inset-0 hidden bg-[radial-gradient(closest-side,rgb(37_99_235/0.1),transparent)] dark:block" />
+      <Logo size={640} className="relative h-full w-full opacity-5 dark:opacity-4" />
+    </m.div>
   );
 }
 
-/** O "A" de Angelo como símbolo: 1,25× a altura das maiúsculas (0,7em), descendo abaixo da linha de base. */
-function LetraA() {
-  return (
-    <svg viewBox={`0 0 ${letraA.largura} ${letraA.altura}`} className="block h-[0.875em] w-[0.77em] fill-accent">
-      <path d={letraA.desenho} />
-    </svg>
-  );
-}
-
-/** Entrada de baixo para cima, uma vez só. */
-const entrada = (atraso: number) => ({
-  initial: { opacity: 0, y: 32 },
+/** Entrada de baixo para cima, em sequência, uma vez só. */
+const entrada = (ordem: number) => ({
+  initial: { opacity: 0, y: 28 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.7, ease, delay: atraso },
+  transition: { duration: 0.7, ease, delay: 0.25 + ordem * 0.1 },
 });
+
+const classeLink = "group inline-flex min-h-11 items-center gap-1.5 text-sm font-medium";
+const classeSeta = "transition-transform group-hover:translate-x-1 group-active:translate-x-1";
 
 export default function Hero() {
   const { p, idioma } = useIdioma();
-  const { antes, cargos, depois, chamada } = p.hero;
+  const { local, antes, palavras, depois, frase, verProjetos, contato } = p.hero;
   const [nome, sobrenome] = p.nome.split(" ");
-  const { bloco, texto, tamanho = 0 } = useAjusteTexto();
-
-  // Com o nome grande, o cargo cabe ao lado da perna do "g", na faixa em que o "A" desce. No celular, vai logo abaixo.
-  const naFaixa = tamanho >= 180;
-  const estiloCargo = "whitespace-nowrap tracking-[0.32em]";
+  const { bloco, texto, tamanho } = useAjusteTexto();
 
   return (
-    <section id="topo" className="relative isolate grid min-h-[100svh] place-items-center overflow-hidden pt-20 pb-16">
-      <Linhas />
+    <section
+      id="topo"
+      className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden pt-20 pb-24 md:pb-16"
+    >
+      <MarcaDagua />
 
       <Container>
-        <div ref={bloco} className="mx-auto max-w-5xl">
-          <div
+        <div ref={bloco}>
+          <m.p {...entrada(0)} className="flex items-center gap-3 text-sm text-muted">
+            <span aria-hidden className="h-0.5 w-6 shrink-0 bg-accent" />
+            {local}
+          </m.p>
+
+          <h1
             style={tamanho ? { fontSize: tamanho } : undefined}
-            className={`relative mx-auto w-fit text-[clamp(4.25rem,22vw,10rem)] ${naFaixa ? "pb-[0.11em]" : ""}`}
+            className="mt-3 pb-[0.06em] font-display text-[clamp(4.25rem,22vw,10rem)] leading-[0.9] font-bold tracking-[-0.045em]"
           >
-            <h1 className="font-display leading-[0.88] font-extrabold tracking-[-0.045em]">
-              <span className="sr-only">{p.nome}</span>
-              <m.span {...entrada(0)} aria-hidden className="relative z-10 block w-fit">
-                <span ref={texto} className="block w-fit">
-                  {nome}
-                </span>
-              </m.span>
-              <span aria-hidden className="flex items-baseline">
-                <m.span
-                  initial={{ opacity: 0, scale: 0.92 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.7, ease, delay: 0.2 }}
-                  className="relative top-[0.175em] shrink-0"
-                >
-                  <span className="absolute top-1/2 left-1/2 -z-10 hidden size-[4em] -translate-1/2 bg-[radial-gradient(closest-side,rgb(37_99_235/0.08),transparent)] dark:block" />
-                  <LetraA />
-                </m.span>
-                <m.span {...entrada(0.1)} className="relative block">
-                  {sobrenome.slice(1)}
-                </m.span>
+            <m.span {...entrada(1)} className="block">
+              <span ref={texto} className="block w-fit">
+                {nome}{" "}
               </span>
-            </h1>
+            </m.span>
+            <m.span {...entrada(2)} className="block">
+              <span className="text-accent">{sobrenome[0]}</span>
+              <span className="texto-contorno">{sobrenome.slice(1)}</span>
+            </m.span>
+          </h1>
 
-            <div className={naFaixa ? "absolute right-0 bottom-[0.029em]" : "pt-[0.17em]"}>
-              <m.p
-                {...entrada(0.45)}
-                style={naFaixa ? { fontSize: Math.min(16, tamanho * 0.066) } : undefined}
-                className={`flex items-center justify-end leading-none uppercase ${naFaixa ? "" : "text-xs"}`}
-              >
-                {antes && <span className={estiloCargo}>{antes}&nbsp;</span>}
-                <PalavraAnimada
-                  key={idioma}
-                  palavras={cargos}
-                  intervalo={2800}
-                  className={`font-bold tracking-[0.06em] text-accent ${depois ? "mr-[0.6em]" : ""}`}
-                />
-                {depois && <span className={`${estiloCargo} mr-[-0.32em]`}>{depois}</span>}
-              </m.p>
-            </div>
-          </div>
+          <m.p {...entrada(3)} className="mt-6 text-lg leading-snug font-semibold md:text-2xl md:leading-snug">
+            {antes && <>{antes} </>}
+            <PalavraAnimada key={idioma} palavras={palavras} />
+            {depois && <> {depois}</>}
+          </m.p>
+
+          <m.p {...entrada(4)} className="mt-3 max-w-md text-base leading-relaxed text-pretty text-muted">
+            {frase}
+          </m.p>
+
+          <m.div {...entrada(5)} className="mt-8 flex flex-wrap items-center gap-6">
+            <a href="#projetos" className={`${classeLink} text-accent`}>
+              {verProjetos}
+              <ArrowRight size={16} aria-hidden className={classeSeta} />
+            </a>
+            <a href="#contato" className={`${classeLink} text-fg`}>
+              {contato}
+              <ArrowRight size={16} aria-hidden className={classeSeta} />
+            </a>
+          </m.div>
         </div>
-
-        <m.div {...entrada(0.6)} className="mt-14 text-center">
-          <p className="flex flex-col items-center gap-3 text-2xl leading-tight font-semibold tracking-[-0.02em]">
-            <span>{chamada.antes} </span>
-            <span className="inline-flex rounded-xl border border-caixa-borda bg-caixa px-4 py-1.5">
-              <PalavraAnimada key={idioma} palavras={chamada.palavras} intervalo={2600} />
-            </span>
-          </p>
-          <p className="mx-auto mt-5 max-w-sm text-base leading-relaxed text-balance text-muted">{chamada.frase}</p>
-        </m.div>
       </Container>
 
-      <a
-        href="#sobre"
-        aria-label={p.ui.rolarParaSobre}
-        className="absolute bottom-3 left-1/2 -ml-6 grid size-12 place-items-center text-fg transition-colors hover:text-accent"
-      >
-        <ChevronDown size={28} strokeWidth={1.25} aria-hidden className="animate-bounce-leve motion-reduce:animate-none" />
-      </a>
+      <Container className="absolute inset-x-0 bottom-4 flex justify-end">
+        <a
+          href="#sobre"
+          aria-label={p.ui.rolarParaSobre}
+          className="-mr-3 grid size-11 place-items-center text-fg transition-colors hover:text-accent"
+        >
+          <ChevronDown size={20} strokeWidth={1.5} aria-hidden className="animate-bounce-leve motion-reduce:animate-none" />
+        </a>
+      </Container>
     </section>
   );
 }

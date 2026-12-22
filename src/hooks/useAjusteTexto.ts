@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef, useState } from "react";
 
-/** Altura do hero que não é nome: navbar, chamada, seta e respiros. */
-const ALTURA_RESERVADA = 378;
+/** Altura do hero que não é nome: navbar, local, cargo, frase, links e respiros. */
+const ALTURA_RESERVADA = 392;
 /** Altura do nome em duas linhas, em relação ao font-size. */
-const LINHAS = 1.9;
+const LINHAS = 1.86;
 const MINIMO_POR_ALTURA = 160;
 
 /**

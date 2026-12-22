@@ -4,7 +4,8 @@
 
 /*
  * Paleta única do site. Texto é sempre --fg ou --muted, sem opacidade.
- * --accent: só na logo, no "A" do nome, na palavra animada, em links, rótulos de seção e no botão principal.
+ * --accent: só na logo, no "A" do nome, na palavra animada, em links, rótulos de seção, ícones de serviço e no botão principal.
+ * --moldura: contorno dos celulares em Convites.
  */
 :root {
   --accent: #2563eb;
@@ -18,8 +19,7 @@
   --border: #e4e4e7;
   --fg: #09090b;
   --muted: #52525b;
-  --caixa: #f4f4f5;
-  --caixa-borda: #e4e4e7;
+  --moldura: #e4e4e7;
   color-scheme: light;
 }
 
@@ -31,8 +31,7 @@
   --border: #1f1f23;
   --fg: #fafafa;
   --muted: #a1a1aa;
-  --caixa: #111113;
-  --caixa-borda: #27272a;
+  --moldura: #27272a;
   color-scheme: dark;
 }
 
@@ -42,9 +41,7 @@
   --color-border: var(--border);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
-  /* Só na caixa da palavra animada do hero */
-  --color-caixa: var(--caixa);
-  --color-caixa-borda: var(--caixa-borda);
+  --color-moldura: var(--moldura);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
 }
@@ -92,6 +89,15 @@
     border-radius: 4px;
   }
   button { cursor: pointer; }
+}
+
+/* Hero: letras só com o contorno */
+.texto-contorno {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--fg);
+}
+@media (min-width: 768px) {
+  .texto-contorno { -webkit-text-stroke-width: 2px; }
 }
 
 /* Menu mobile aberto: trava a rolagem e esconde o botão do VLibras (script externo) */

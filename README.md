@@ -26,9 +26,9 @@ Nomes próprios, tecnologias e links têm um valor só.
 | Nome e cargo (título da aba) | `nome`, `cargo` |
 | Descrição para buscadores | `descricaoSite` (e as tags do `index.html`) |
 | Itens do menu | `navegacao` |
-| Cargo, chamada e palavras animadas do topo | `hero` |
+| Local, cargo, palavra animada, frase e links do topo | `hero` |
 | Seção Sobre: textos, números e linha do tempo | `sobre` |
-| Seção Serviços | `servicos` (cards: lista `listaServicos`; chips: lista `stack`) |
+| Seção Serviços | `servicos` (cards: lista `listaServicos`; fileira de ícones: lista `ferramentas`) |
 | Projetos | `projetos.lista` (lista `projetos`, na ordem em que aparecem) |
 | Botão "Ver todos os projetos" | `projetos.verTodos`, `projetos.linkTodos` |
 | Contato | `contato` |
@@ -46,6 +46,7 @@ Cada projeto tem estes campos:
 - `tecnologias`: no máximo 4.
 - `exemplos`: capturas em molduras de celular, cada uma com seu link, no lugar de `imagem` e `linkSite`.
   `fundo` é a cor do topo da tela, atrás da "ilha": use a cor do topo da captura.
+  `inteira: true` mostra a captura sem cortar as laterais.
 
 ### Contatos
 
@@ -74,8 +75,8 @@ Outros arquivos em `public/`: `favicon.svg`, `favicon.ico`, `icons/` (ícones do
 
 ## Logo e ícones
 
-O "A" está em `src/data/letraA.json` e é o mesmo na logo, no hero, no favicon e nos ícones do app. Depois de mudar o desenho, rode `npm run icones` para refazer o favicon,
-os ícones do app e a `og-image.png`. Troque também `VERSAO` no script e os nomes `-v4` em `index.html` e
+A logo está em `src/data/logo.json` e é a mesma no site, no favicon e nos ícones do app (abaixo de 32px e no favicon, em versão simplificada). Depois de mudar o desenho, rode `npm run icones` para refazer o favicon,
+os ícones do app e a `og-image.png`. Troque também `VERSAO` no script e os nomes `-v6` em `index.html` e
 `public/manifest.json`: o Android guarda o ícone em cache pelo nome do arquivo.
 
 ## Publicando na Vercel
@@ -95,7 +96,7 @@ os ícones do app e a `og-image.png`. Troque também `VERSAO` no script e os nom
 ```
 src/
 ├── data/perfil.ts              ← todo o conteúdo (PT e EN)
-├── data/letraA.json            ← desenho do "A" (logo, hero e ícones)
+├── data/logo.json              ← desenho da logo (site e ícones)
 ├── data/traducao.ts            ← tipos e função que escolhe o idioma
 ├── context/LanguageContext.tsx ← idioma atual, salvo no navegador
 ├── hooks/useTheme.ts           ← tema claro/escuro
@@ -106,7 +107,7 @@ src/
 │   ├── Sobre.tsx · Servicos.tsx · Contato.tsx · Footer.tsx
 │   ├── Abaixo.tsx              ← agrupa as seções carregadas sob demanda
 │   ├── MenuMobile.tsx          ← menu em tela cheia do celular
-│   ├── Logo.tsx                ← símbolo AA
+│   ├── Logo.tsx                ← dois "A" entrelaçados
 │   ├── Marquee.tsx            ← faixa de tecnologias (sem uso no momento)
 │   ├── icons.tsx               ← ícone do GitHub
 │   └── projetos/               ← Projetos, ProjetoCard, Carrossel, ImagemProjeto
