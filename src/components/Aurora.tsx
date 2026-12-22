@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-/** Fundo do hero e de Contato: duas manchas azuis que se movem devagar. O desfoque fica no filho: é desenhado uma vez, e só a camada de fora se move. */
+/** Fundo do hero: duas manchas azuis que se movem devagar. O desfoque fica no filho: é desenhado uma vez, e só a camada de fora se move. */
 export default function Aurora() {
   // Aba em segundo plano: a classe pausa as animações contínuas do site (index.css)
   useEffect(() => {

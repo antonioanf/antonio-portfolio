@@ -13,8 +13,9 @@
 }
 
 /* --linha e --linha-foco: grade e traços de fundo, e o reforço perto do cursor. --feixe: luz que percorre as linhas. */
-/* Tema claro */
-:root {
+/* Tema claro. Também vale para .tema-invertido (Contato) quando o site está no escuro. */
+:root,
+.dark .tema-invertido {
   --bg: #ffffff;
   --border: #e4e4e7;
   --fg: #09090b;
@@ -23,11 +24,13 @@
   --linha: rgb(0 0 0 / 0.05);
   --linha-foco: rgb(0 0 0 / 0.03);
   --feixe: rgb(37 99 235 / 0.2);
+  --realce: #f4f4f5;
   color-scheme: light;
 }
 
-/* Tema escuro. Também vale para o rodapé (sempre escuro). */
+/* Tema escuro. Também vale para .tema-invertido no site claro e para o rodapé (sempre escuro). */
 .dark,
+:root:not(.dark) .tema-invertido,
 .tema-escuro {
   --bg: #09090b;
   --border: #1f1f23;
@@ -37,16 +40,22 @@
   --linha: rgb(255 255 255 / 0.04);
   --linha-foco: rgb(255 255 255 / 0.04);
   --feixe: rgb(37 99 235 / 0.25);
+  --realce: #18181b;
   color-scheme: dark;
 }
 
-/* "inline" faz as classes lerem a variável no próprio elemento, o que permite o rodapé sempre escuro. */
+/* Cor da página, que não muda dentro de .tema-invertido */
+:root { --bg-pagina: #ffffff; }
+.dark { --bg-pagina: #09090b; }
+
+/* "inline" faz as classes lerem a variável no próprio elemento, o que permite trocar o tema por seção. */
 @theme inline {
   --color-bg: var(--bg);
   --color-border: var(--border);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-moldura: var(--moldura);
+  --color-realce: var(--realce);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
 }
@@ -110,7 +119,7 @@
 .menu-aberto [vw],
 .menu-aberto #vlibras-access-wrapper { display: none !important; }
 
-/* Fundo azul do hero e de Contato (Aurora.tsx) */
+/* Fundo azul do hero (Aurora.tsx) */
 .aurora {
   position: absolute;
   width: max(70vw, 34rem);

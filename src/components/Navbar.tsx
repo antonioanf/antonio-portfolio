@@ -12,15 +12,25 @@ const classeIcone =
 export default function Navbar({ tema, alternarTema }: { tema: Tema; alternarTema: () => void }) {
   const { p, alternarIdioma } = useIdioma();
   const [rolou, setRolou] = useState(false);
+  const [sobreContato, setSobreContato] = useState(false);
   const [aberto, setAberto] = useState(false);
   const [ativa, setAtiva] = useState("");
   const botaoMenu = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setRolou(window.scrollY > 12);
+    const onScroll = () => {
+      setRolou(window.scrollY > 12);
+      // Contato usa o tema oposto: a navbar acompanha enquanto estiver sobre a seção (32px = meio da barra)
+      const r = document.getElementById("contato")?.getBoundingClientRect();
+      setSobreContato(!!r && r.top <= 0 && r.bottom > 32);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   // Destaca o link da seção visível ("topo" é o item Início)
@@ -66,8 +76,12 @@ export default function Navbar({ tema, alternarTema }: { tema: Tema; alternarTem
     // O diálogo inclui o <header>, para o X, o idioma e o tema continuarem acessíveis com o menu aberto
     <div {...(aberto ? { role: "dialog", "aria-modal": true, "aria-label": p.ui.menu } : {})}>
       <header
-        className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
-          aberto ? "border-transparent bg-bg" : rolou ? "border-border bg-bg" : "border-transparent"
+        className={`fixed inset-x-0 top-0 z-50 border-b text-fg transition-colors duration-300 ${
+          aberto
+            ? "border-transparent bg-bg"
+            : sobreContato
+              ? "tema-invertido border-border bg-bg/95 backdrop-blur-md"
+              : rolou ? "border-border bg-bg" : "border-transparent"
         }`}
       >
         <nav

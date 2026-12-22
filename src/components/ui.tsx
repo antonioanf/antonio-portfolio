@@ -1,7 +1,6 @@
 import { m } from "framer-motion";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import type { Titulo } from "../data/traducao";
-import Aurora from "./Aurora";
 import Malha, { type TipoMalha } from "./Malha";
 
 export const ease = [0.22, 1, 0.36, 1] as const;
@@ -47,29 +46,20 @@ function Divisor() {
   );
 }
 
-/** Seção de fundo sólido, com divisor no topo e grade ou traços atrás do conteúdo. `aurora`: manchas azuis por baixo da malha. */
+/** Seção de fundo sólido, com divisor no topo e grade ou traços atrás do conteúdo. */
 export function Secao({
   id,
   malha,
-  aurora = false,
   className = "",
   children,
 }: {
   id: string;
   malha: TipoMalha;
-  aurora?: boolean;
   className?: string;
   children: ReactNode;
 }) {
   return (
-    <section id={id} className={`relative isolate bg-bg py-24 md:py-32 ${className}`}>
-      {aurora && (
-        <>
-          <Aurora />
-          {/* O azul surge aos poucos, a partir do fundo da seção anterior */}
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-2/5 bg-linear-to-b from-bg to-transparent" />
-        </>
-      )}
+    <section id={id} className={`relative isolate bg-bg py-24 text-fg md:py-32 ${className}`}>
       <Malha tipo={malha} />
       <Divisor />
       {children}

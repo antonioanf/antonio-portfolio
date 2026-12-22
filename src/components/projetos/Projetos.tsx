@@ -20,9 +20,13 @@ export default function Projetos() {
         </div>
 
         <Reveal className="mt-16 flex justify-center lg:mt-28">
-          <Botao href={linkTodos} {...externo} variante="secundario">
+          <Botao href={linkTodos} {...externo} className="group px-6 py-3">
             {verTodos}
-            <ArrowUpRight size={16} aria-hidden />
+            <ArrowUpRight
+              size={16}
+              aria-hidden
+              className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-active:translate-x-0.5 group-active:-translate-y-0.5"
+            />
             <span className="sr-only">{p.ui.novaAba}</span>
           </Botao>
         </Reveal>

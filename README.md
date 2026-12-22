@@ -110,7 +110,7 @@ src/
 │   ├── MenuMobile.tsx          ← menu em tela cheia do celular
 │   ├── Logo.tsx                ← dois "A" entrelaçados
 │   ├── Marquee.tsx             ← faixa azul "Ferramentas que uso"
-│   ├── Aurora.tsx              ← manchas azuis do hero e de Contato
+│   ├── Aurora.tsx              ← manchas azuis do hero
 │   ├── Malha.tsx               ← grade, traços e feixe de luz atrás das seções
 │   ├── icons.tsx               ← ícone do GitHub
 │   └── projetos/               ← Projetos, ProjetoCard, Carrossel, ImagemProjeto
@@ -119,7 +119,7 @@ src/
 ```
 
 As cores dos dois temas estão no topo de `src/index.css` (`:root` = claro, `.dark` = escuro).
-A classe `.tema-escuro` (rodapé) fica sempre escura.
+A classe `.tema-invertido` (Contato, e a navbar quando está sobre ela) usa o tema oposto, e `.tema-escuro` (rodapé) fica sempre escura.
 
 ## Acessibilidade
 
