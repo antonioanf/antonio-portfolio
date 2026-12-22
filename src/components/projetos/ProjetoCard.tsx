@@ -18,8 +18,8 @@ export default function ProjetoCard({ projeto, invertido }: { projeto: Traduzido
 
   return (
     <Reveal>
-      <article className="grid gap-5 lg:grid-cols-2 lg:items-center lg:gap-16">
-        <div className={`min-w-0 ${invertido ? "lg:order-2" : ""}`}>
+      <article className="grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-x-8">
+        <div className={`min-w-0 lg:col-span-7 ${invertido ? "lg:order-2" : ""}`}>
           {exemplos ? (
             <Carrossel titulo={titulo} exemplos={exemplos} />
           ) : (
@@ -29,12 +29,12 @@ export default function ProjetoCard({ projeto, invertido }: { projeto: Traduzido
           )}
         </div>
 
-        <div className="min-w-0">
+        <div className={`min-w-0 lg:col-span-5 ${invertido ? "lg:pr-8" : "lg:pl-8"}`}>
           <p className="font-mono text-xs text-muted">
             {categoria} · {ano}
           </p>
           <h3 className="mt-2 font-display text-2xl font-bold tracking-tight">{titulo}</h3>
-          <p className="mt-2 text-sm leading-relaxed tracking-tight text-muted sm:max-w-md sm:text-base sm:tracking-normal">{descricao}</p>
+          <p className="mt-3 max-w-md text-base leading-relaxed text-muted md:text-lg md:leading-relaxed">{descricao}</p>
 
           <ul aria-label={ui.tecnologias} className="mt-4 flex flex-wrap gap-1.5">
             {tecnologias.map((t) => (

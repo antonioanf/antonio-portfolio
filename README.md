@@ -29,7 +29,7 @@ Nomes próprios, tecnologias e links têm um valor só.
 | Cargo e palavra animada do topo | `hero` |
 | Faixa de tecnologias | `marquee` |
 | Seção Sobre: textos, números e linha do tempo | `sobre` |
-| Seção Criação | `criacao.stack` |
+| Seção Criação | `criacao` (cards: lista `servicos`; chips: lista `stack`) |
 | Projetos | `projetos.lista` (lista `projetos`, na ordem em que aparecem) |
 | Botão "Ver todos os projetos" | `projetos.verTodos`, `projetos.linkTodos` |
 | Contato | `contato` |
@@ -43,9 +43,10 @@ Cada projeto tem estes campos:
 - `exibir`: `true` mostra no site e `false` esconde (o projeto continua salvo no arquivo).
   Os projetos acadêmicos (StoqNET, Barbearia, ReceitaHub etc.) estão com `exibir: false`.
 - `linkSite` / `linkCodigo`: os botões "Ver site" e "Código" só aparecem quando o link está preenchido.
-- `descricao`: curta, até ~95 letras, para caber em 2 linhas no celular.
+- `descricao`: curta, até ~95 letras.
 - `tecnologias`: no máximo 4.
-- `exemplos`: capturas de celular em carrossel, cada uma com seu link, no lugar de `imagem` e `linkSite`.
+- `exemplos`: capturas em molduras de celular, cada uma com seu link, no lugar de `imagem` e `linkSite`.
+  `fundo` é a cor do topo da tela, atrás da "ilha": use a cor do topo da captura.
 
 ### Contatos
 
@@ -74,9 +75,9 @@ Outros arquivos em `public/`: `favicon.svg`, `favicon.ico`, `icons/` (ícones do
 
 ## Logo e ícones
 
-O monograma "AA" está em `src/data/logo.json`, em dois formatos: `conectado` (usado no site) e `selo` (favicon e ícones do app). Depois de mudar o desenho, rode `npm run icones` para refazer o favicon,
-os ícones do app e a `og-image.png`, e aumente o `?v=3` em `index.html` e `public/manifest.json` para os celulares
-não mostrarem o ícone antigo.
+O monograma "AA" está em `src/data/logo.json` (`letras` e `barra`) e é o mesmo no site, no favicon e nos ícones do app. Depois de mudar o desenho, rode `npm run icones` para refazer o favicon,
+os ícones do app e a `og-image.png`. Troque também `VERSAO` no script e os nomes `-v3` em `index.html` e
+`public/manifest.json`: o Android guarda o ícone em cache pelo nome do arquivo.
 
 ## Publicando na Vercel
 
@@ -104,7 +105,8 @@ src/
 │   ├── Navbar.tsx · Hero.tsx · Marquee.tsx
 │   ├── Sobre.tsx · Stack.tsx · Contato.tsx · Footer.tsx
 │   ├── Abaixo.tsx              ← agrupa as seções carregadas sob demanda
-│   ├── Logo.tsx                ← monograma AA (conectado e selo)
+│   ├── MenuMobile.tsx          ← menu em tela cheia do celular
+│   ├── Logo.tsx                ← monograma AA
 │   ├── icons.tsx               ← ícone do GitHub
 │   └── projetos/               ← Projetos, ProjetoCard, Carrossel, ImagemProjeto
 ├── index.css                   ← tema (cores em CSS variables) e efeitos

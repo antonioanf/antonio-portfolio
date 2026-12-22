@@ -7,13 +7,17 @@ export default function Contato() {
   const { titulo, frase, escolha, canais } = p.contato;
 
   return (
-    <section id="contato" className="tema-invertido bg-bg py-20 text-fg md:py-28">
-      <Container>
-        <SectionHeader numero="04" rotulo={p.navegacao[3].rotulo} titulo={titulo} className="mb-6" />
-        <Reveal>
-          <p className="max-w-md text-base leading-relaxed text-muted">{frase}</p>
+    <section id="contato" className="tema-invertido border-t border-border bg-bg py-24 text-fg md:py-32">
+      <Container className="grid gap-12 lg:grid-cols-12 lg:gap-x-8">
+        <div className="lg:col-span-6">
+          <SectionHeader inteiro numero="04" rotulo={p.navegacao[3].rotulo} titulo={titulo} className="mb-6" />
+          <Reveal>
+            <p className="max-w-md text-base leading-relaxed text-muted md:text-lg md:leading-relaxed">{frase}</p>
+          </Reveal>
+        </div>
 
-          <h3 className="mt-14 mb-5 font-mono text-xs tracking-[0.15em] text-muted uppercase">{escolha}</h3>
+        <Reveal className="lg:col-span-6">
+          <h3 className="mb-5 font-mono text-xs tracking-[0.2em] text-muted uppercase">{escolha}</h3>
           <ul className="border-t border-border">
             {canais
               .filter((c) => c.valor && c.href)
@@ -26,12 +30,12 @@ export default function Contato() {
                         0{i + 1}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block text-base font-bold transition-colors group-hover:text-accent">{c.rotulo}</span>
+                        <span className="block text-base font-semibold transition-colors group-hover:text-accent">{c.rotulo}</span>
                         <span className="mt-0.5 block font-mono text-xs break-all text-muted">{c.valor}</span>
                         {abreAba && <span className="sr-only"> {p.ui.novaAba}</span>}
                       </span>
                       <ArrowUpRight
-                        size={22}
+                        size={20}
                         aria-hidden
                         className="shrink-0 text-muted transition-colors group-hover:text-accent"
                       />

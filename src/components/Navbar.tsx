@@ -1,9 +1,10 @@
-import { AnimatePresence, m } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import { Globe, Menu, Moon, Sun, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useIdioma } from "../context/LanguageContext";
 import type { Tema } from "../hooks/useTheme";
 import Logo from "./Logo";
+import MenuMobile from "./MenuMobile";
 
 const classeIcone =
   "inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-full text-fg transition-colors hover:text-muted";
@@ -13,6 +14,7 @@ export default function Navbar({ tema, alternarTema }: { tema: Tema; alternarTem
   const [rolou, setRolou] = useState(false);
   const [aberto, setAberto] = useState(false);
   const [ativa, setAtiva] = useState("");
+  const botaoMenu = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setRolou(window.scrollY > 12);
@@ -36,20 +38,24 @@ export default function Navbar({ tema, alternarTema }: { tema: Tema; alternarTem
     };
   }, []);
 
-  // Menu aberto: trava a rolagem, tira o resto da página do foco e fecha com Esc ou ao virar desktop
+  // Menu aberto: a classe trava a rolagem e esconde o VLibras (index.css); "inert" prende o foco no menu
   useEffect(() => {
     if (!aberto) return;
-    const resto = document.querySelectorAll<HTMLElement>("main, footer");
+    const resto = document.querySelectorAll<HTMLElement>("main, footer, a[href='#conteudo']");
     const desktop = window.matchMedia("(min-width: 768px)");
     const fechar = () => setAberto(false);
-    const tecla = (e: KeyboardEvent) => e.key === "Escape" && fechar();
+    const tecla = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      fechar();
+      botaoMenu.current?.focus();
+    };
 
-    document.body.style.overflow = "hidden";
+    document.body.classList.add("menu-aberto");
     resto.forEach((el) => (el.inert = true));
     window.addEventListener("keydown", tecla);
     desktop.addEventListener("change", fechar);
     return () => {
-      document.body.style.overflow = "";
+      document.body.classList.remove("menu-aberto");
       resto.forEach((el) => (el.inert = false));
       window.removeEventListener("keydown", tecla);
       desktop.removeEventListener("change", fechar);
@@ -57,17 +63,19 @@ export default function Navbar({ tema, alternarTema }: { tema: Tema; alternarTem
   }, [aberto]);
 
   return (
-    <>
+    // O diálogo inclui o <header>, para o X, o idioma e o tema continuarem acessíveis com o menu aberto
+    <div {...(aberto ? { role: "dialog", "aria-modal": true, "aria-label": p.ui.menu } : {})}>
       <header
         className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
-          rolou && !aberto ? "border-border bg-bg" : "border-transparent"
+          aberto ? "border-transparent bg-bg" : rolou ? "border-border bg-bg" : "border-transparent"
         }`}
       >
         <nav
           aria-label={p.ui.menuPrincipal}
-          className="mx-auto grid h-16 max-w-6xl grid-cols-[1fr_auto_1fr] items-center px-3 sm:px-6 md:px-8"
+          className="mx-auto grid h-16 max-w-6xl grid-cols-[1fr_auto_1fr] items-center px-3 md:px-10"
         >
           <button
+            ref={botaoMenu}
             type="button"
             onClick={() => setAberto((a) => !a)}
             aria-expanded={aberto}
@@ -75,7 +83,7 @@ export default function Navbar({ tema, alternarTema }: { tema: Tema; alternarTem
             aria-label={aberto ? p.ui.fecharMenu : p.ui.abrirMenu}
             className="grid size-11 place-items-center rounded-full text-fg md:hidden"
           >
-            {aberto ? <X size={24} strokeWidth={1.5} aria-hidden /> : <Menu size={24} strokeWidth={1.5} aria-hidden />}
+            {aberto ? <X size={20} strokeWidth={1.5} aria-hidden /> : <Menu size={20} strokeWidth={1.5} aria-hidden />}
           </button>
 
           <a
@@ -94,8 +102,8 @@ export default function Navbar({ tema, alternarTema }: { tema: Tema; alternarTem
                 <a
                   href={`#${n.id}`}
                   aria-current={ativa === n.id ? "true" : undefined}
-                  className={`inline-flex h-11 items-center px-3 text-sm transition-colors ${
-                    ativa === n.id ? "text-accent" : "text-muted hover:text-fg"
+                  className={`relative inline-flex h-11 items-center px-3 text-sm transition-colors after:absolute after:bottom-1 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-accent after:transition-opacity ${
+                    ativa === n.id ? "text-fg after:opacity-100" : "text-muted after:opacity-0 hover:text-fg"
                   }`}
                 >
                   {n.rotulo}
@@ -104,7 +112,7 @@ export default function Navbar({ tema, alternarTema }: { tema: Tema; alternarTem
             ))}
           </ul>
 
-          <div className="flex items-center justify-self-end">
+          <div className="flex items-center justify-self-end md:-mr-3">
             <button type="button" onClick={alternarIdioma} aria-label={p.ui.trocarIdioma} className={`${classeIcone} px-2`}>
               <Globe size={20} strokeWidth={1.5} aria-hidden />
               <span className="font-mono text-xs font-medium">{p.ui.outroIdioma}</span>
@@ -121,34 +129,7 @@ export default function Navbar({ tema, alternarTema }: { tema: Tema; alternarTem
         </nav>
       </header>
 
-      {/* Fica atrás do <header>, que continua mostrando o X, o símbolo, o idioma e o tema */}
-      <AnimatePresence>
-        {aberto && (
-          <m.div
-            id="menu-mobile"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 flex overflow-y-auto bg-bg px-5 pt-20 pb-8 md:hidden"
-          >
-            <ul className="my-auto w-full">
-              {p.navegacao.map((n, i) => (
-                <li key={n.id}>
-                  <a
-                    href={`#${n.id}`}
-                    onClick={() => setAberto(false)}
-                    className="flex items-baseline gap-5 py-4 font-display text-5xl font-bold tracking-[-0.045em]"
-                  >
-                    <span className="font-mono text-xs font-normal tracking-widest text-muted">0{i + 1}</span>
-                    {n.rotulo}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </m.div>
-        )}
-      </AnimatePresence>
-    </>
+      <AnimatePresence>{aberto && <MenuMobile ativa={ativa} fechar={() => setAberto(false)} />}</AnimatePresence>
+    </div>
   );
 }

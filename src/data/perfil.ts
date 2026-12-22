@@ -23,6 +23,15 @@ export interface Tech {
 
 export type CanalId = "whatsapp" | "linkedin" | "github" | "email" | "instagram";
 
+/** Chaves do mapa de ícones em src/components/Stack.tsx. */
+export type ServicoIcone = "codigo" | "painel" | "celular";
+
+export interface Servico {
+  icone: ServicoIcone;
+  titulo: Bilingue;
+  frase: Bilingue;
+}
+
 export interface ItemTrajetoria {
   titulo: Bilingue;
   local?: string | Bilingue;
@@ -35,7 +44,7 @@ export interface Projeto {
   titulo: string;
   categoria: Bilingue;
   ano: string;
-  /** Curta: até 2 linhas no celular (cerca de 95 letras). */
+  /** Curta: cerca de 95 letras. */
   descricao: Bilingue;
   /** No máximo 4. */
   tecnologias: string[];
@@ -44,8 +53,8 @@ export interface Projeto {
   /** Vazio ("") = link escondido. */
   linkSite: string;
   linkCodigo?: string;
-  /** Capturas de celular em carrossel, cada uma com seu link. Se existir, substitui imagem e linkSite. */
-  exemplos?: { rotulo: Bilingue; href: string; imagem: string }[];
+  /** Capturas em molduras de celular, cada uma com seu link; `fundo` é a cor do topo da tela, atrás da "ilha". Se existir, substitui imagem e linkSite. */
+  exemplos?: { rotulo: Bilingue; href: string; imagem: string; fundo: string }[];
   /** false = fica guardado aqui, mas não aparece no site. */
   exibir: boolean;
 }
@@ -89,6 +98,34 @@ const stack: Tech[] = [
   { nome: { pt: "UI responsiva", en: "Responsive UI" }, icone: "responsivo" },
 ];
 
+const servicos: Servico[] = [
+  {
+    icone: "codigo",
+    titulo: { pt: "Sites e landing pages", en: "Websites & landing pages" },
+    frase: {
+      pt: "Páginas rápidas, responsivas e otimizadas para aparecer no Google.",
+      en: "Fast, responsive pages optimized for search.",
+    },
+  },
+  {
+    icone: "painel",
+    titulo: { pt: "Sistemas web", en: "Web systems" },
+    frase: {
+      pt: "Painéis administrativos, cadastros e fluxos sob medida para o negócio.",
+      en: "Admin dashboards, records and custom workflows.",
+    },
+  },
+  {
+    icone: "celular",
+    titulo: { pt: "Interfaces e experiências", en: "Interfaces & experiences" },
+    frase: {
+      pt: "Telas modernas, acessíveis e pensadas para quem vai usar.",
+      en: "Modern, accessible screens designed for real users.",
+    },
+  },
+];
+
+/** Do mais recente para o mais antigo: o primeiro item aparece com o marcador azul. */
 const trajetoria: ItemTrajetoria[] = [
   {
     titulo: { pt: "Estagiário em Desenvolvimento Web Full Stack", en: "Full Stack Web Development Intern" },
@@ -159,8 +196,8 @@ const projetos: Projeto[] = [
     categoria: { pt: "Projeto criativo", en: "Creative project" },
     ano: "2026",
     descricao: {
-      pt: "Convites digitais interativos, com animações e confirmação de presença pelo WhatsApp.",
-      en: "Interactive digital invitations with animations and RSVP via WhatsApp.",
+      pt: "Convites digitais com animações e confirmação de presença pelo WhatsApp.",
+      en: "Digital invitations with animations and RSVP via WhatsApp.",
     },
     tecnologias: ["React", "TypeScript", "Tailwind CSS", "GSAP"],
     imagem: "",
@@ -170,16 +207,19 @@ const projetos: Projeto[] = [
         rotulo: { pt: "Borboletas", en: "Butterflies" },
         href: "https://convite-borboleta.vercel.app/",
         imagem: "/assets/ConviteBorboleta.png",
+        fundo: "#f6f0f9",
       },
       {
         rotulo: { pt: "Harry Potter", en: "Harry Potter" },
         href: "https://convite-magia.vercel.app/",
         imagem: "/assets/Convites.png",
+        fundo: "#0f0e11",
       },
       {
         rotulo: { pt: "Marvel", en: "Marvel" },
         href: "https://convite-marvel.vercel.app/",
         imagem: "/assets/ConviteMarvel.png",
+        fundo: "#070910",
       },
     ],
     exibir: true,
@@ -282,16 +322,24 @@ export const perfil = {
   /** Seções numeradas: menu e rodapé. */
   navegacao: [
     { id: "sobre", rotulo: { pt: "Sobre", en: "About" } },
-    { id: "criacao", rotulo: { pt: "Criação", en: "Craft" } },
+    { id: "criacao", rotulo: { pt: "Criação", en: "Skills" } },
     { id: "projetos", rotulo: { pt: "Projetos", en: "Projects" } },
     { id: "contato", rotulo: { pt: "Contato", en: "Contact" } },
   ],
 
   hero: {
+    disponivel: { pt: "Disponível para novos projetos", en: "Available for new projects" },
     /** A palavra animada fica entre `antes` e `depois` (a ordem muda em inglês). */
     antes: { pt: "Desenvolvedor", en: "" },
     cargos: { pt: ["de software", "web", "de sites"], en: ["software", "web", "website"] },
     depois: { pt: "", en: "developer" },
+    /** Digitado ao abrir o site, entre ">" e o cursor "_". */
+    terminal: {
+      pt: "construindo produtos digitais com React, TypeScript e Next.js",
+      en: "building digital products with React, TypeScript and Next.js",
+    },
+    verProjetos: { pt: "Ver projetos", en: "View projects" },
+    contato: { pt: "Contato", en: "Contact" },
   },
 
   marquee,
@@ -304,12 +352,12 @@ export const perfil = {
     },
     paragrafos: {
       pt: [
-        "Sou Antonio Angelo, desenvolvedor web Full Stack formado em Análise e Desenvolvimento de Sistemas pela UNIFIP. Crio sites, sistemas e aplicações web modernas, da interface à publicação.",
-        "Antes do código, trabalhei com design gráfico e atendimento ao público. Essa bagagem me ajuda a criar interfaces intuitivas, pensadas para quem vai usar.",
+        "Sou desenvolvedor web Full Stack, formado em Análise e Desenvolvimento de Sistemas pela UNIFIP. Crio sites e sistemas modernos, da interface à publicação.",
+        "Antes do código, trabalhei com design gráfico e atendimento ao público. Por isso crio interfaces intuitivas, pensadas para quem vai usar.",
       ],
       en: [
-        "I'm Antonio Angelo, a Full Stack web developer with a degree in Systems Analysis and Development from UNIFIP. I build modern websites, systems and web applications, from interface to release.",
-        "Before code, I worked in graphic design and customer service. That background helps me create intuitive interfaces, designed for the people who will use them.",
+        "I'm a Full Stack web developer with a degree in Systems Analysis and Development from UNIFIP. I build modern websites and systems, from interface to release.",
+        "Before code, I worked in graphic design and customer service. That's why I create intuitive interfaces, designed for the people who will use them.",
       ],
     },
     numeros: [
@@ -324,7 +372,9 @@ export const perfil = {
   },
 
   criacao: {
-    titulo: titulo(["Desenvolvimento", "web"], ["Web", "development"]),
+    titulo: titulo(["O que eu", "desenvolvo."], ["What I", "build."]),
+    servicos,
+    stackTitulo: { pt: "Stack principal", en: "Main stack" },
     stack,
   },
 
@@ -366,6 +416,7 @@ export const perfil = {
     pularConteudo: { pt: "Pular para o conteúdo", en: "Skip to content" },
     menuPrincipal: { pt: "Principal", en: "Main" },
     menuRodape: { pt: "Rodapé", en: "Footer" },
+    menu: { pt: "Menu", en: "Menu" },
     abrirMenu: { pt: "Abrir menu", en: "Open menu" },
     fecharMenu: { pt: "Fechar menu", en: "Close menu" },
     irAoInicio: { pt: "Antonio Angelo, ir para o início", en: "Antonio Angelo, go to top" },

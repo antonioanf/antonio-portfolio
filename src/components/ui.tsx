@@ -8,7 +8,7 @@ export const ease = [0.22, 1, 0.36, 1] as const;
 export const externo = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 export function Container({ className = "", children }: { className?: string; children: ReactNode }) {
-  return <div className={`mx-auto w-full max-w-6xl px-5 sm:px-8 ${className}`}>{children}</div>;
+  return <div className={`mx-auto w-full max-w-6xl px-6 md:px-10 ${className}`}>{children}</div>;
 }
 
 /** Entrada discreta ao aparecer na tela. O MotionConfig do App tira o movimento com prefers-reduced-motion. */
@@ -26,29 +26,32 @@ export function Reveal({ children, delay = 0, className = "" }: { children: Reac
   );
 }
 
-/** Título grande em duas linhas. */
+/** Título grande em duas linhas, a segunda em cinza. */
 export function TituloDuplo({ linhas: [linha1, linha2] }: { linhas: Titulo }) {
   return (
-    <h2 className="font-display text-[clamp(2rem,9.2vw,3.75rem)] leading-none font-bold tracking-[-0.045em] text-fg">
+    <h2 className="font-display text-[min(2.25rem,9.2vw)] leading-none font-bold tracking-[-0.045em] md:text-6xl md:leading-none text-fg">
       <span className="block">{linha1} </span>
-      <span className="block">{linha2}</span>
+      <span className="block text-muted">{linha2}</span>
     </h2>
   );
 }
 
+/** Rótulo numerado e título, à esquerda em 7 das 12 colunas (`inteiro`: ocupa toda a coluna em que está). */
 export function SectionHeader({
   numero,
   rotulo,
   titulo,
+  inteiro = false,
   className = "mb-10 md:mb-14",
 }: {
   numero: string;
   rotulo: string;
   titulo: Titulo;
+  inteiro?: boolean;
   className?: string;
 }) {
   return (
-    <Reveal className={className}>
+    <Reveal className={`${inteiro ? "" : "lg:w-7/12"} ${className}`}>
       <p className="mb-4 font-mono text-xs tracking-[0.2em] uppercase">
         <span className="mr-3 text-muted">{numero}</span>
         <span className="text-accent">{rotulo}</span>

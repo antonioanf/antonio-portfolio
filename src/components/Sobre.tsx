@@ -6,58 +6,61 @@ export default function Sobre() {
   const { titulo, subtitulo, paragrafos, numeros, trajetoriaTitulo, trajetoria, baixarCurriculo } = p.sobre;
 
   return (
-    <section id="sobre" className="py-20 md:py-28">
+    <section id="sobre" className="py-24 md:py-32">
       <Container>
-        <SectionHeader numero="01" rotulo={p.navegacao[0].rotulo} titulo={titulo} className="mb-6" />
+        <SectionHeader numero="01" rotulo={p.navegacao[0].rotulo} titulo={titulo} />
 
-        <Reveal className="mb-10 md:mb-14">
-          <p className="max-w-2xl font-display text-2xl leading-snug font-medium tracking-tight text-balance">{subtitulo}</p>
-        </Reveal>
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-x-8">
+          <div className="lg:col-span-7">
+            <Reveal className="max-w-2xl space-y-5 text-base leading-relaxed text-muted md:text-lg md:leading-relaxed">
+              <p className="font-medium text-fg">{subtitulo}</p>
+              {paragrafos.map((texto, i) => (
+                <p key={i}>{texto}</p>
+              ))}
+            </Reveal>
 
-        <Reveal className="grid gap-5 text-base leading-relaxed text-muted md:grid-cols-2 md:gap-12">
-          {paragrafos.map((texto, i) => (
-            <p key={i}>{texto}</p>
-          ))}
-        </Reveal>
+            <Reveal className="mt-10">
+              <dl className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+                {numeros.map((n) => (
+                  <div key={n.rotulo} className="flex flex-col-reverse justify-end rounded-2xl border border-border p-4">
+                    <dt className="mt-1.5 text-xs leading-snug text-muted">{n.rotulo}</dt>
+                    <dd className="font-display text-3xl font-bold tracking-tight whitespace-nowrap">{n.valor}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
 
-        <Reveal className="mt-10 md:mt-14">
-          <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
-            {numeros.map((n) => (
-              <div key={n.rotulo} className="flex flex-col-reverse justify-end rounded-2xl border border-border p-4">
-                <dt className="mt-1 text-sm leading-snug text-muted">{n.rotulo}</dt>
-                <dd className="font-display text-2xl font-bold tracking-tight">{n.valor}</dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
+            {p.curriculo && (
+              <Reveal className="mt-8">
+                <Botao href={p.curriculo} download variante="secundario">
+                  <span aria-hidden className="size-1.5 rounded-full bg-fg" />
+                  {baixarCurriculo}
+                </Botao>
+              </Reveal>
+            )}
+          </div>
 
-        {p.curriculo && (
-          <Reveal className="mt-8">
-            <Botao href={p.curriculo} download variante="secundario">
-              <span aria-hidden className="size-1.5 rounded-full bg-fg" />
-              {baixarCurriculo}
-            </Botao>
+          <Reveal className="lg:col-span-5 lg:pl-8">
+            <h3 className="mb-6 font-mono text-xs tracking-[0.2em] text-muted uppercase">{trajetoriaTitulo}</h3>
+            {/* Do mais recente para o mais antigo: o primeiro item leva o marcador azul */}
+            <ol className="ml-1 border-l border-border">
+              {trajetoria.map((t, i) => (
+                <li key={t.titulo} className="relative pb-6 pl-6 last:pb-0">
+                  <span
+                    aria-hidden
+                    className={`absolute top-1 -left-[4.5px] size-2 rounded-full ring-4 ring-bg ${i === 0 ? "bg-accent" : "bg-border"}`}
+                  />
+                  <p className="font-mono text-xs text-muted">
+                    {t.periodo}
+                    {t.detalhe && ` · ${t.detalhe}`}
+                  </p>
+                  <p className="mt-1 text-base leading-snug font-semibold">{t.titulo}</p>
+                  {t.local && <p className="mt-1 text-sm text-muted">{t.local}</p>}
+                </li>
+              ))}
+            </ol>
           </Reveal>
-        )}
-
-        <Reveal className="mt-14 md:mt-20">
-          <h3 className="mb-8 font-mono text-xs tracking-[0.2em] text-muted uppercase">{trajetoriaTitulo}</h3>
-          <ol className="ml-1 border-l border-border">
-            {trajetoria.map((t) => (
-              <li key={t.titulo} className="relative pb-8 pl-6 last:pb-0 md:grid md:grid-cols-[11rem_1fr] md:gap-8 md:pl-10">
-                <span aria-hidden className="absolute top-1.5 -left-[4.5px] size-2 rounded-full bg-fg" />
-                <p className="font-mono text-xs leading-6 text-muted">
-                  {t.periodo}
-                  {t.detalhe && <span className="text-fg"> · {t.detalhe}</span>}
-                </p>
-                <div>
-                  <p className="font-medium">{t.titulo}</p>
-                  {t.local && <p className="mt-0.5 text-sm text-muted">{t.local}</p>}
-                </div>
-              </li>
-            ))}
-          </ol>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

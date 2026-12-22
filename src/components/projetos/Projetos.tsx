@@ -8,7 +8,7 @@ export default function Projetos() {
   const { titulo, lista, verTodos, linkTodos } = p.projetos;
 
   return (
-    <section id="projetos" className="py-20 md:py-28">
+    <section id="projetos" className="border-t border-border py-24 md:py-32">
       <Container>
         <SectionHeader numero="03" rotulo={p.navegacao[2].rotulo} titulo={titulo} />
 
@@ -20,7 +20,7 @@ export default function Projetos() {
             ))}
         </div>
 
-        <Reveal className="mt-16 text-center lg:mt-24">
+        <Reveal className="mt-16 lg:mt-24">
           <Botao href={linkTodos} {...externo} variante="secundario">
             {verTodos}
             <ArrowUpRight size={16} aria-hidden />

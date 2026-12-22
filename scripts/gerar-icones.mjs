@@ -1,6 +1,7 @@
 /**
  * Gera favicon, ícones do app e og-image a partir de src/data/logo.json.
- * Uso: npm run icones. Depois, aumente o ?v= em index.html e public/manifest.json.
+ * Uso: npm run icones. Ao mudar o desenho, troque também VERSAO e os nomes em index.html e
+ * public/manifest.json: o Android guarda o ícone em cache pelo nome do arquivo.
  */
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -11,20 +12,22 @@ import wawoff2 from "wawoff2";
 
 const raiz = fileURLToPath(new URL("..", import.meta.url));
 const publico = (arquivo) => join(raiz, "public", arquivo);
-const { conectado, selo } = JSON.parse(await readFile(join(raiz, "src/data/logo.json"), "utf8"));
+const logo = JSON.parse(await readFile(join(raiz, "src/data/logo.json"), "utf8"));
 
+const VERSAO = "v3";
 const FUNDO = "#09090b";
 const AZUL = "#2563eb";
 const TEXTO = "#fafafa";
 
-/** Selo azul com o "AA" em branco. `escala` reduz só as letras; `raio` 0 = fundo até a borda. */
-function icone(tamanho, escala = 1, raio = selo.raio) {
+/** Fundo preto, "AA" branco e barra azul. `escala` reduz só o desenho; `raio` 0 = fundo até a borda. */
+function icone(tamanho, escala = 0.8, raio = 14) {
   const margem = (64 * (1 - escala)) / 2;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${tamanho}" height="${tamanho}" viewBox="0 0 64 64"><rect width="64" height="64" rx="${raio}" fill="${AZUL}"/><path fill="#fff" transform="translate(${margem} ${margem}) scale(${escala})" d="${selo.letras}"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${tamanho}" height="${tamanho}" viewBox="0 0 64 64"><rect width="64" height="64" rx="${raio}" fill="${FUNDO}"/><g transform="translate(${margem} ${margem}) scale(${escala})"><path fill="#fff" d="${logo.letras}"/><path fill="${AZUL}" d="${logo.barra}"/></g></svg>`;
 }
 const png = (svg) => sharp(Buffer.from(svg)).png().toBuffer();
+const pngOpaco = (svg) => sharp(Buffer.from(svg)).flatten({ background: FUNDO }).png().toBuffer();
 
-// Favicons: selo com os cantos arredondados
+// Favicons: fundo com os cantos arredondados
 await writeFile(publico("favicon.svg"), icone(64) + "\n");
 const tamanhos = [16, 32, 48];
 const imagens = await Promise.all(tamanhos.map((t) => png(icone(t))));
@@ -43,11 +46,12 @@ imagens.forEach((img, i) => {
 });
 await writeFile(publico("favicon.ico"), Buffer.concat([cabecalho, ...imagens]));
 
-// Ícones do app: fundo até a borda (o sistema arredonda) e margem segura maior no maskable
-await writeFile(publico("icons/apple-touch-icon.png"), await png(icone(180, 0.88, 0)));
-await writeFile(publico("icons/icon-192.png"), await png(icone(192, 0.88, 0)));
-await writeFile(publico("icons/icon-512.png"), await png(icone(512, 0.88, 0)));
-await writeFile(publico("icons/icon-maskable-512.png"), await png(icone(512, 0.76, 0)));
+// Ícones do app: fundo até a borda, sem transparência (o sistema arredonda).
+// No maskable, o desenho ocupa menos de 60% da largura.
+await writeFile(publico(`icons/apple-touch-icon-${VERSAO}.png`), await pngOpaco(icone(180, 0.68, 0)));
+await writeFile(publico(`icons/icon-192-${VERSAO}.png`), await pngOpaco(icone(192, 0.68, 0)));
+await writeFile(publico(`icons/icon-512-${VERSAO}.png`), await pngOpaco(icone(512, 0.68, 0)));
+await writeFile(publico(`icons/icon-maskable-512-${VERSAO}.png`), await pngOpaco(icone(512, 0.58, 0)));
 
 // og-image: a fonte do site vem em woff2, que o sharp não lê; convertemos para ttf em uma pasta temporária
 const pasta = await mkdtemp(join(tmpdir(), "og-"));
@@ -69,7 +73,7 @@ try {
     .png()
     .toBuffer({ resolveWithObject: true });
   const monograma = await png(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 64 64"><path fill="${TEXTO}" d="${conectado.pernas}"/><path fill="${AZUL}" d="${conectado.barra}"/></svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 64 64"><path fill="${TEXTO}" d="${logo.letras}"/><path fill="${AZUL}" d="${logo.barra}"/></svg>`,
   );
   await sharp({ create: { width: 1200, height: 630, channels: 3, background: FUNDO } })
     .composite([
