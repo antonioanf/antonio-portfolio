@@ -3,6 +3,7 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useIdioma } from "../context/LanguageContext";
 import { useAjusteTexto } from "../hooks/useAjusteTexto";
+import Aurora from "./Aurora";
 import Logo from "./Logo";
 import { Container, ease } from "./ui";
 
@@ -78,28 +79,6 @@ function MarcaDagua() {
       <div className="absolute inset-0 hidden bg-[radial-gradient(closest-side,rgb(37_99_235/0.1),transparent)] dark:block" />
       <Logo size={640} className="relative h-full w-full opacity-5 dark:opacity-4" />
     </m.div>
-  );
-}
-
-/** Duas manchas azuis que se movem devagar. O desfoque fica no filho: é desenhado uma vez, e só a camada de fora se move. */
-function Aurora() {
-  // Aba em segundo plano: a classe pausa as animações contínuas do site (index.css)
-  useEffect(() => {
-    const aoMudar = () => document.documentElement.classList.toggle("aba-oculta", document.hidden);
-    aoMudar();
-    document.addEventListener("visibilitychange", aoMudar);
-    return () => document.removeEventListener("visibilitychange", aoMudar);
-  }, []);
-
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-      <div className="aurora aurora-1">
-        <div />
-      </div>
-      <div className="aurora aurora-2">
-        <div />
-      </div>
-    </div>
   );
 }
 

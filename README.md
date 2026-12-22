@@ -110,6 +110,7 @@ src/
 │   ├── MenuMobile.tsx          ← menu em tela cheia do celular
 │   ├── Logo.tsx                ← dois "A" entrelaçados
 │   ├── Marquee.tsx             ← faixa azul "Ferramentas que uso"
+│   ├── Aurora.tsx              ← manchas azuis do hero e de Contato
 │   ├── Malha.tsx               ← grade, traços e feixe de luz atrás das seções
 │   ├── icons.tsx               ← ícone do GitHub
 │   └── projetos/               ← Projetos, ProjetoCard, Carrossel, ImagemProjeto

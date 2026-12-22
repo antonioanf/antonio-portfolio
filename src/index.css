@@ -110,7 +110,7 @@
 .menu-aberto [vw],
 .menu-aberto #vlibras-access-wrapper { display: none !important; }
 
-/* Aurora do hero (Hero.tsx) */
+/* Fundo azul do hero e de Contato (Aurora.tsx) */
 .aurora {
   position: absolute;
   width: max(70vw, 34rem);
