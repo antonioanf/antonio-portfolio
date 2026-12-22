@@ -3,12 +3,16 @@ import { Botao, Container, Reveal, SectionHeader } from "./ui";
 
 export default function Sobre() {
   const { p } = useIdioma();
-  const { titulo, paragrafos, numeros, trajetoriaTitulo, trajetoria, baixarCurriculo } = p.sobre;
+  const { titulo, subtitulo, paragrafos, numeros, trajetoriaTitulo, trajetoria, baixarCurriculo } = p.sobre;
 
   return (
     <section id="sobre" className="py-20 md:py-28">
       <Container>
-        <SectionHeader numero="01" rotulo={p.navegacao[0].rotulo} titulo={titulo} />
+        <SectionHeader numero="01" rotulo={p.navegacao[0].rotulo} titulo={titulo} className="mb-6" />
+
+        <Reveal className="mb-10 md:mb-14">
+          <p className="max-w-2xl font-display text-2xl leading-snug font-medium tracking-tight text-balance">{subtitulo}</p>
+        </Reveal>
 
         <Reveal className="grid gap-5 text-base leading-relaxed text-muted md:grid-cols-2 md:gap-12">
           {paragrafos.map((texto, i) => (

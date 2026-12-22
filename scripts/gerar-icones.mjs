@@ -1,5 +1,5 @@
 /**
- * Gera favicon, ícones do app e og-image a partir de src/data/simbolo.json.
+ * Gera favicon, ícones do app e og-image a partir de src/data/logo.json.
  * Uso: npm run icones. Depois, aumente o ?v= em index.html e public/manifest.json.
  */
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -11,25 +11,23 @@ import wawoff2 from "wawoff2";
 
 const raiz = fileURLToPath(new URL("..", import.meta.url));
 const publico = (arquivo) => join(raiz, "public", arquivo);
-const { largura, altura, caminho } = JSON.parse(await readFile(join(raiz, "src/data/simbolo.json"), "utf8"));
+const { conectado, selo } = JSON.parse(await readFile(join(raiz, "src/data/logo.json"), "utf8"));
 
 const FUNDO = "#09090b";
 const AZUL = "#2563eb";
 const TEXTO = "#fafafa";
 
-/** Símbolo centralizado em um quadrado; `escala` é a fração da largura que ele ocupa. */
-function icone(tamanho, escala, raio = 0) {
-  const s = (tamanho * escala) / largura;
-  const x = (tamanho - largura * s) / 2;
-  const y = (tamanho - altura * s) / 2;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${tamanho}" height="${tamanho}" viewBox="0 0 ${tamanho} ${tamanho}"><rect width="${tamanho}" height="${tamanho}" rx="${raio}" fill="${FUNDO}"/><path fill="${AZUL}" transform="translate(${x.toFixed(3)} ${y.toFixed(3)}) scale(${s.toFixed(4)})" d="${caminho}"/></svg>`;
+/** Selo azul com o "AA" em branco. `escala` reduz só as letras; `raio` 0 = fundo até a borda. */
+function icone(tamanho, escala = 1, raio = selo.raio) {
+  const margem = (64 * (1 - escala)) / 2;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${tamanho}" height="${tamanho}" viewBox="0 0 64 64"><rect width="64" height="64" rx="${raio}" fill="${AZUL}"/><path fill="#fff" transform="translate(${margem} ${margem}) scale(${escala})" d="${selo.letras}"/></svg>`;
 }
 const png = (svg) => sharp(Buffer.from(svg)).png().toBuffer();
 
-// Favicons: margem menor, para o símbolo não sumir na aba
-await writeFile(publico("favicon.svg"), icone(32, 0.72, 7) + "\n");
+// Favicons: selo com os cantos arredondados
+await writeFile(publico("favicon.svg"), icone(64) + "\n");
 const tamanhos = [16, 32, 48];
-const imagens = await Promise.all(tamanhos.map((t) => png(icone(t, 0.78, t * 0.2))));
+const imagens = await Promise.all(tamanhos.map((t) => png(icone(t))));
 const cabecalho = Buffer.alloc(6 + 16 * imagens.length);
 cabecalho.writeUInt16LE(1, 2);
 cabecalho.writeUInt16LE(imagens.length, 4);
@@ -46,10 +44,10 @@ imagens.forEach((img, i) => {
 await writeFile(publico("favicon.ico"), Buffer.concat([cabecalho, ...imagens]));
 
 // Ícones do app: fundo até a borda (o sistema arredonda) e margem segura maior no maskable
-await writeFile(publico("icons/apple-touch-icon.png"), await png(icone(180, 0.56)));
-await writeFile(publico("icons/icon-192.png"), await png(icone(192, 0.56)));
-await writeFile(publico("icons/icon-512.png"), await png(icone(512, 0.56)));
-await writeFile(publico("icons/icon-maskable-512.png"), await png(icone(512, 0.46)));
+await writeFile(publico("icons/apple-touch-icon.png"), await png(icone(180, 0.88, 0)));
+await writeFile(publico("icons/icon-192.png"), await png(icone(192, 0.88, 0)));
+await writeFile(publico("icons/icon-512.png"), await png(icone(512, 0.88, 0)));
+await writeFile(publico("icons/icon-maskable-512.png"), await png(icone(512, 0.76, 0)));
 
 // og-image: a fonte do site vem em woff2, que o sharp não lê; convertemos para ttf em uma pasta temporária
 const pasta = await mkdtemp(join(tmpdir(), "og-"));
@@ -70,12 +68,12 @@ try {
   })
     .png()
     .toBuffer({ resolveWithObject: true });
-  const simbolo = await png(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="264" height="240" viewBox="0 0 ${largura} ${altura}"><path fill="${AZUL}" d="${caminho}"/></svg>`,
+  const monograma = await png(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 64 64"><path fill="${TEXTO}" d="${conectado.pernas}"/><path fill="${AZUL}" d="${conectado.barra}"/></svg>`,
   );
   await sharp({ create: { width: 1200, height: 630, channels: 3, background: FUNDO } })
     .composite([
-      { input: simbolo, left: 468, top: 130 },
+      { input: monograma, left: 440, top: 90 },
       { input: texto.data, left: Math.round((1200 - texto.info.width) / 2), top: 438 },
     ])
     .png()

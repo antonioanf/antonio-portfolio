@@ -4,7 +4,7 @@
 
 /*
  * Paleta única do site. Texto é sempre --fg ou --muted, sem opacidade.
- * --accent: só no símbolo, links, rótulos de seção e botão principal.
+ * --accent: só na logo, links, rótulos de seção, botão principal e destaques do hero.
  */
 :root {
   --accent: #2563eb;
@@ -52,6 +52,11 @@
 
   --animate-marquee: marquee 60s linear infinite;
 
+  --animate-bounce-leve: bounce-leve 2.4s ease-in-out infinite;
+
+  @keyframes bounce-leve {
+    50% { transform: translateY(4px); }
+  }
   @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }

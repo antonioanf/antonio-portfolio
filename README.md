@@ -26,7 +26,7 @@ Nomes próprios, tecnologias e links têm um valor só.
 | Nome e cargo (título da aba) | `nome`, `cargo` |
 | Descrição para buscadores | `descricaoSite` (e as tags do `index.html`) |
 | Itens do menu | `navegacao` |
-| Palavra animada, frase e botões do topo | `hero` |
+| Cargo e palavra animada do topo | `hero` |
 | Faixa de tecnologias | `marquee` |
 | Seção Sobre: textos, números e linha do tempo | `sobre` |
 | Seção Criação | `criacao.stack` |
@@ -74,8 +74,8 @@ Outros arquivos em `public/`: `favicon.svg`, `favicon.ico`, `icons/` (ícones do
 
 ## Logo e ícones
 
-O símbolo está em `src/data/simbolo.json`. Depois de mudar o desenho, rode `npm run icones` para refazer o favicon,
-os ícones do app e a `og-image.png`, e aumente o `?v=2` em `index.html` e `public/manifest.json` para os celulares
+O monograma "AA" está em `src/data/logo.json`, em dois formatos: `conectado` (usado no site) e `selo` (favicon e ícones do app). Depois de mudar o desenho, rode `npm run icones` para refazer o favicon,
+os ícones do app e a `og-image.png`, e aumente o `?v=3` em `index.html` e `public/manifest.json` para os celulares
 não mostrarem o ícone antigo.
 
 ## Publicando na Vercel
@@ -95,7 +95,7 @@ não mostrarem o ícone antigo.
 ```
 src/
 ├── data/perfil.ts              ← todo o conteúdo (PT e EN)
-├── data/simbolo.json           ← desenho do símbolo (site e ícones)
+├── data/logo.json              ← desenho da logo (site e ícones)
 ├── data/traducao.ts            ← tipos e função que escolhe o idioma
 ├── context/LanguageContext.tsx ← idioma atual, salvo no navegador
 ├── hooks/useTheme.ts           ← tema claro/escuro
@@ -104,7 +104,7 @@ src/
 │   ├── Navbar.tsx · Hero.tsx · Marquee.tsx
 │   ├── Sobre.tsx · Stack.tsx · Contato.tsx · Footer.tsx
 │   ├── Abaixo.tsx              ← agrupa as seções carregadas sob demanda
-│   ├── Logo.tsx                ← símbolo (LogoA em uso, LogoB alternativa)
+│   ├── Logo.tsx                ← monograma AA (conectado e selo)
 │   ├── icons.tsx               ← ícone do GitHub
 │   └── projetos/               ← Projetos, ProjetoCard, Carrossel, ImagemProjeto
 ├── index.css                   ← tema (cores em CSS variables) e efeitos

@@ -43,7 +43,7 @@ export interface Projeto {
   imagem: string;
   /** Vazio ("") = link escondido. */
   linkSite: string;
-  linkCodigo: string;
+  linkCodigo?: string;
   /** Capturas de celular em carrossel, cada uma com seu link. Se existir, substitui imagem e linkSite. */
   exemplos?: { rotulo: Bilingue; href: string; imagem: string }[];
   /** false = fica guardado aqui, mas não aparece no site. */
@@ -137,7 +137,6 @@ const projetos: Projeto[] = [
     tecnologias: ["React", "TypeScript", "Vite", "React Router"],
     imagem: "/assets/KlerCarvalho.png",
     linkSite: "https://grupoklercarvalho.com.br",
-    linkCodigo: "",
     exibir: true,
   },
   {
@@ -152,7 +151,6 @@ const projetos: Projeto[] = [
     tecnologias: ["React", "TypeScript", "Supabase", "PostgreSQL"],
     imagem: "/assets/CIDUP.png",
     linkSite: "https://cidup.vercel.app",
-    linkCodigo: "https://github.com/otavio2019/cidup",
     exibir: true,
   },
   {
@@ -167,7 +165,6 @@ const projetos: Projeto[] = [
     tecnologias: ["React", "TypeScript", "Tailwind CSS", "GSAP"],
     imagem: "",
     linkSite: "",
-    linkCodigo: "",
     exemplos: [
       {
         rotulo: { pt: "Borboletas", en: "Butterflies" },
@@ -293,24 +290,18 @@ export const perfil = {
   hero: {
     /** A palavra animada fica entre `antes` e `depois` (a ordem muda em inglês). */
     antes: { pt: "Desenvolvedor", en: "" },
-    cargos: { pt: ["web", "de software", "de sites"], en: ["web", "software", "website"] },
+    cargos: { pt: ["de software", "web", "de sites"], en: ["software", "web", "website"] },
     depois: { pt: "", en: "developer" },
-    /** Frase com a palavra que troca dentro da caixa. */
-    transformo: { pt: "Transformo ideias em", en: "I turn ideas into" },
-    entregas: { pt: ["sites", "sistemas", "aplicações"], en: ["websites", "systems", "applications"] },
-    /** No máximo 2 linhas no celular. */
-    frase: {
-      pt: "Experiências digitais modernas, do conceito à entrega.",
-      en: "Modern digital experiences, from concept to delivery.",
-    },
-    verProjetos: { pt: "Ver projetos", en: "View projects" },
-    entrarEmContato: { pt: "Entrar em contato", en: "Get in touch" },
   },
 
   marquee,
 
   sobre: {
     titulo: titulo(["Código, design", "e gente."], ["Code, design", "and people."]),
+    subtitulo: {
+      pt: "Transformo ideias em experiências digitais, do conceito à entrega.",
+      en: "I turn ideas into digital experiences, from concept to delivery.",
+    },
     paragrafos: {
       pt: [
         "Sou Antonio Angelo, desenvolvedor web Full Stack formado em Análise e Desenvolvimento de Sistemas pela UNIFIP. Crio sites, sistemas e aplicações web modernas, da interface à publicação.",

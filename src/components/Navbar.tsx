@@ -84,7 +84,7 @@ export default function Navbar({ tema, alternarTema }: { tema: Tema; alternarTem
             aria-label={p.ui.irAoInicio}
             className="flex h-11 min-w-11 items-center justify-center gap-2.5 md:justify-self-start"
           >
-            <Logo className="w-[30px] md:w-7" />
+            <Logo />
             <span className="hidden font-display text-base font-semibold tracking-tight md:inline">{p.nome}</span>
           </a>
 
