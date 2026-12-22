@@ -3,6 +3,7 @@ import { lazy, Suspense } from "react";
 import Hero from "./components/Hero";
 import Marquee from "./components/Marquee";
 import Navbar from "./components/Navbar";
+import { useIdioma } from "./context/LanguageContext";
 import { useTheme } from "./hooks/useTheme";
 
 // Seções abaixo da dobra: carregadas em seguida, sem pesar na abertura.
@@ -11,15 +12,16 @@ const Footer = lazy(() => import("./components/Abaixo").then((m) => ({ default: 
 
 export default function App() {
   const { tema, alternar } = useTheme();
+  const { p } = useIdioma();
 
   return (
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
       <a
         href="#conteudo"
-        className="sr-only z-[200] rounded-full bg-accent px-4 py-2 text-sm font-medium text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="sr-only z-[200] rounded-full bg-azul px-4 py-2 text-sm font-medium text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
-        Pular para o conteúdo
+        {p.ui.pularConteudo}
       </a>
       <Navbar tema={tema} alternarTema={alternar} />
       <main id="conteudo" tabIndex={-1} className="outline-none">

@@ -1,253 +1,124 @@
 import { m } from "framer-motion";
-import { ArrowUpRight, Check } from "lucide-react";
-import { useId, useRef, useState } from "react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { useId, useState } from "react";
+import { useIdioma } from "../../context/LanguageContext";
 import type { ProjetoDestaque as TProjeto } from "../../data/perfil";
+import { comNome, type Traduzido } from "../../data/traducao";
 import { GithubIcon } from "../icons";
-import { Chip, GlowCard, Reveal } from "../ui";
+import { Botao, externo, Reveal } from "../ui";
 import { BrowserFrame, ImagemProjeto } from "./Mockup";
 
-/** "Sistema Grupo Klér Carvalho" → "sistema-grupo-kler-carvalho" */
-function slug(texto: string) {
-  return texto
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
-
-function Status({ status }: { status: TProjeto["status"] }) {
-  if (status === "andamento")
-    return (
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent-soft px-2.5 py-1 font-mono text-[11px] text-accent-2">
-        <span className="relative flex size-1.5">
-          <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent-2 opacity-70" />
-          <span className="relative inline-flex size-1.5 rounded-full bg-accent-2" />
-        </span>
-        Em andamento
-      </span>
-    );
-  return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1 font-mono text-[11px] text-muted">
-      <Check size={12} aria-hidden /> Concluído
-    </span>
-  );
-}
-
-const classeBotaoPrincipal =
-  "group/btn inline-flex items-center gap-1.5 rounded-full bg-fg px-4 py-2 text-sm font-medium text-bg transition-colors hover:bg-accent hover:text-white";
-const classeSeta = "transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5";
-
-type Exemplo = NonNullable<TProjeto["exemplos"]>[number];
-
-/** Uma tela de celular em pé, com link para o convite e legenda embaixo. */
-function TelaExemplo({ ex, projeto, className = "" }: { ex: Exemplo; projeto: TProjeto; className?: string }) {
-  return (
-    <figure className={`flex min-w-0 flex-col items-center gap-2 ${className}`}>
-      <a
-        href={ex.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Abrir o convite ${ex.rotulo} em nova aba`}
-        className="block aspect-[311/590] w-full overflow-hidden rounded-lg border border-border-strong shadow-2xl shadow-black/40 transition duration-300 ease-out hover:scale-[1.02] hover:ring-2 hover:ring-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
-      >
-        <ImagemProjeto src={ex.imagem ?? ""} titulo={`${projeto.titulo} (${ex.rotulo})`} cor={projeto.cor} posicao="object-top" />
-      </a>
-      <figcaption className="text-center font-mono text-xs leading-tight text-muted">{ex.rotulo}</figcaption>
-    </figure>
-  );
-}
-
-/**
- * Capturas dos exemplos dentro do BrowserFrame.
- * sm+: todas lado a lado, do mesmo tamanho. Mobile: carrossel com scroll-snap
- * mostrando uma tela e meia, com bolinhas indicadoras.
- */
-function TelasExemplos({ projeto, host }: { projeto: TProjeto; host: string }) {
-  const exemplos = projeto.exemplos ?? [];
-  const trilho = useRef<HTMLDivElement>(null);
-  const [ativo, setAtivo] = useState(0);
-  const fundo = { backgroundImage: `radial-gradient(70% 90% at 50% 50%, ${projeto.cor}38, transparent 70%)` };
-
-  function aoRolar() {
-    const el = trilho.current;
-    if (!el) return;
-    // No fim do trilho a última tela não chega no início, então conta como ativa.
-    if (el.scrollLeft >= el.scrollWidth - el.clientWidth - 4) return setAtivo(exemplos.length - 1);
-    const itens = Array.from(el.children) as HTMLElement[];
-    const inicio = el.scrollLeft + itens[0].offsetLeft;
-    let maisPerto = 0;
-    itens.forEach((item, i) => {
-      if (Math.abs(item.offsetLeft - inicio) < Math.abs(itens[maisPerto].offsetLeft - inicio)) maisPerto = i;
-    });
-    setAtivo(maisPerto);
-  }
-
-  function irPara(i: number) {
-    const el = trilho.current;
-    const item = el?.children[i] as HTMLElement | undefined;
-    if (!el || !item) return;
-    const primeiro = el.children[0] as HTMLElement;
-    el.scrollTo({ left: item.offsetLeft - primeiro.offsetLeft, behavior: "smooth" });
-  }
-
-  return (
-    <BrowserFrame url={host} proporcao="sm:aspect-video">
-      {/* Mobile: carrossel */}
-      <div className="bg-surface-2 py-5 sm:hidden" style={fundo}>
-        <div
-          ref={trilho}
-          onScroll={aoRolar}
-          className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 pl-6 after:block after:w-2 after:shrink-0 after:content-[''] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {exemplos.map((ex) => (
-            <TelaExemplo key={ex.href} ex={ex} projeto={projeto} className="w-[64%] shrink-0 snap-start" />
-          ))}
-        </div>
-        <div className="mt-4 flex justify-center gap-2">
-          {exemplos.map((ex, i) => (
-            <button
-              key={ex.href}
-              type="button"
-              onClick={() => irPara(i)}
-              aria-label={`Mostrar ${ex.rotulo}`}
-              aria-current={i === ativo}
-              className={`h-2 rounded-full transition-all ${i === ativo ? "w-5 bg-accent" : "w-2 bg-border-strong hover:bg-muted"}`}
-            />
-          ))}
-        </div>
-      </div>
-
-      {/* sm+: lado a lado */}
-      <div className="absolute inset-0 hidden items-stretch justify-center gap-[5%] bg-surface-2 px-[4%] pt-[4%] pb-[3%] sm:flex" style={fundo}>
-        {exemplos.map((ex) => (
-          <TelaExemplo key={ex.href} ex={ex} projeto={projeto} className="h-full [&>a]:min-h-0 [&>a]:w-auto [&>a]:flex-1" />
-        ))}
-      </div>
-    </BrowserFrame>
-  );
-}
-
-export default function ProjetoDestaque({ projeto, indice }: { projeto: TProjeto; indice: number }) {
-  const exemplos = projeto.exemplos ?? [];
-  const invertido = indice % 2 === 1;
+export default function ProjetoDestaque({ projeto, invertido }: { projeto: Traduzido<TProjeto>; invertido: boolean }) {
+  const { ui } = useIdioma().p;
   const [aberto, setAberto] = useState(false);
   const idDetalhes = useId();
-  // Com capturas dos exemplos, o mockup mostra as telas lado a lado em vez da imagem única.
-  const telasExemplos = exemplos.some((ex) => ex.imagem);
-  const host = telasExemplos
-    ? "convites"
-    : projeto.linkSite
-      ? projeto.linkSite.replace(/^https?:\/\//, "").replace(/\/$/, "")
-      : slug(projeto.titulo);
+  const { titulo, exemplos = [], destaques = [], linkSite, linkCodigo } = projeto;
+  const dominio = projeto.dominio ?? linkSite.replace(/^https?:\/\/|\/$/g, "");
+  const sites = exemplos.length > 0 ? exemplos : linkSite ? [{ rotulo: ui.verSite, href: linkSite }] : [];
 
   return (
     <Reveal>
-      <GlowCard className="group overflow-hidden p-3 md:p-4">
-        <article className="grid items-center gap-6 lg:grid-cols-2 lg:gap-10">
-          <div className={invertido ? "lg:order-2" : ""}>
-            {telasExemplos ? (
-              <TelasExemplos projeto={projeto} host={host} />
-            ) : (
-              <BrowserFrame url={host} proporcao="aspect-video">
-                <ImagemProjeto src={projeto.imagem} titulo={projeto.titulo} cor={projeto.cor} formato={projeto.formato} posicao="object-left-top" />
-              </BrowserFrame>
-            )}
-          </div>
-
-          <div className={`px-3 pb-4 lg:px-4 lg:py-6 ${invertido ? "lg:order-1" : ""}`}>
-            <Status status={projeto.status} />
-            <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs text-muted">
-              <span className="text-accent-2">0{indice + 1}</span>
-              <span>{projeto.categoria}</span>
-              <span aria-hidden>·</span>
-              <span>{projeto.contexto}</span>
-              <span aria-hidden>·</span>
-              <span>{projeto.ano}</span>
-            </div>
-
-            <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight md:text-3xl">{projeto.titulo}</h3>
-            <p className={`mt-4 leading-relaxed text-muted ${aberto ? "" : "line-clamp-3 lg:line-clamp-none"}`}>{projeto.descricao}</p>
-
-            <button
-              type="button"
-              onClick={() => setAberto((a) => !a)}
-              aria-expanded={aberto}
-              aria-controls={idDetalhes}
-              className="mt-3 font-mono text-sm text-accent-2 transition-colors hover:text-accent lg:hidden"
-            >
-              {aberto ? "Ver menos ↑" : "Veja mais ↓"}
-            </button>
-
-            {/* No mobile anima a altura; no lg+ as classes com "!" vencem o estilo inline e tudo fica sempre visível. */}
-            <m.div
-              id={idDetalhes}
-              initial={false}
-              animate={
-                aberto
-                  ? { height: "auto", opacity: 1, visibility: "visible" }
-                  : { height: 0, opacity: 0, transitionEnd: { visibility: "hidden" } }
-              }
-              transition={{ duration: 0.3, ease: "easeOut" }}
-              className="overflow-hidden lg:visible! lg:h-auto! lg:overflow-visible lg:opacity-100!"
-            >
-              {projeto.destaques && (
-                <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-                  {projeto.destaques.map((d) => (
-                    <li key={d} className="flex items-center gap-2 text-sm">
-                      <span aria-hidden className="size-1 rounded-full bg-accent" />
-                      {d}
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tecnologias">
-                {projeto.tecnologias.map((t) => (
-                  <li key={t}>
-                    <Chip>{t}</Chip>
-                  </li>
-                ))}
-              </ul>
-            </m.div>
-
-            {exemplos.length > 0 && <p className="mt-8 font-mono text-xs text-muted">Veja você mesmo:</p>}
-
-            {(exemplos.length > 0 || projeto.linkSite || projeto.linkCodigo) && (
-              <div className={`${exemplos.length > 0 ? "mt-3" : "mt-8"} flex flex-wrap gap-3`}>
+      <article className="grid gap-6 lg:grid-cols-2 lg:items-center lg:gap-16">
+        <div className={`relative ${invertido ? "lg:order-2" : ""}`}>
+          <BrowserFrame url={dominio}>
+            {exemplos.length > 0 ? (
+              // Telas de celular lado a lado; no mobile sobra espaço embaixo para o selo
+              <div className="flex h-full items-start justify-center gap-[3.5%] bg-surface-2 pt-[4%] lg:items-center lg:pt-0">
                 {exemplos.map((ex) => (
-                  <a key={ex.href} href={ex.href} target="_blank" rel="noopener noreferrer" className={classeBotaoPrincipal}>
-                    {ex.rotulo}
-                    <ArrowUpRight size={15} className={classeSeta} />
+                  <a
+                    key={ex.href}
+                    href={ex.href}
+                    {...externo}
+                    aria-label={`${comNome(ui.abrirConvite, ex.rotulo)} ${ui.novaAba}`}
+                    className="aspect-[311/590] h-[72%] overflow-hidden rounded-md border border-border-strong transition-colors hover:border-accent md:rounded-lg lg:h-[66%]"
+                  >
+                    <ImagemProjeto src={ex.imagem} titulo={`${titulo} (${ex.rotulo})`} className="object-top" />
                   </a>
                 ))}
-                {exemplos.length === 0 && projeto.linkSite && (
-                  <a
-                    href={projeto.linkSite}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={classeBotaoPrincipal}
-                  >
-                    {projeto.rotuloLink ?? "Ver site"}
-                    <ArrowUpRight size={15} className={classeSeta} />
-                  </a>
-                )}
-                {projeto.linkCodigo && (
-                  <a
-                    href={projeto.linkCodigo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-border-strong px-4 py-2 text-sm font-medium transition-colors hover:border-accent hover:text-accent-2"
-                  >
-                    <GithubIcon width={15} height={15} /> Código
-                  </a>
-                )}
               </div>
+            ) : (
+              <ImagemProjeto src={projeto.imagem} titulo={titulo} className="object-left-top" />
             )}
-          </div>
-        </article>
-      </GlowCard>
+          </BrowserFrame>
+          {/* Selo com o nome: no desktop o título fica ao lado da imagem */}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-black/85 px-3.5 py-1.5 text-sm font-medium text-white lg:hidden"
+          >
+            {titulo}
+          </span>
+        </div>
+
+        <div>
+          <h3 className="sr-only font-display text-3xl font-bold tracking-tight lg:not-sr-only lg:mb-4 lg:block">{titulo}</h3>
+          <p className="font-mono text-xs text-muted">
+            {projeto.categoria} · {projeto.ano}
+          </p>
+          <p className={`mt-3 leading-relaxed text-muted ${aberto ? "" : "line-clamp-3 lg:line-clamp-none"}`}>
+            {projeto.descricao}
+          </p>
+
+          <button
+            type="button"
+            onClick={() => setAberto((a) => !a)}
+            aria-expanded={aberto}
+            aria-controls={idDetalhes}
+            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent lg:hidden"
+          >
+            {aberto ? ui.verMenos : ui.verMais}
+            <span className="sr-only">: {titulo}</span>
+            <ChevronDown size={16} aria-hidden className={`transition-transform ${aberto ? "rotate-180" : ""}`} />
+          </button>
+
+          {/* No mobile anima a altura; no lg+ as classes com "!" vencem o estilo inline e tudo fica visível. */}
+          <m.div
+            id={idDetalhes}
+            initial={false}
+            animate={
+              aberto
+                ? { height: "auto", opacity: 1, visibility: "visible" }
+                : { height: 0, opacity: 0, transitionEnd: { visibility: "hidden" } }
+            }
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="overflow-hidden lg:visible! lg:h-auto! lg:opacity-100!"
+          >
+            <ul className="space-y-1.5 pt-2 text-sm lg:pt-5">
+              {[projeto.contexto, projeto.status === "andamento" ? ui.andamento : ui.concluido, ...destaques].map((d) => (
+                <li key={d} className="flex items-center gap-2.5">
+                  <span aria-hidden className="size-1 rounded-full bg-accent" />
+                  {d}
+                </li>
+              ))}
+            </ul>
+            <p className="pt-4 font-mono text-xs leading-relaxed text-muted">
+              <span className="sr-only">{ui.tecnologias}: </span>
+              {projeto.tecnologias.join(" · ")}
+            </p>
+          </m.div>
+
+          {(sites.length > 0 || linkCodigo) && (
+            <div className="mt-4 flex flex-wrap gap-2 lg:mt-7">
+              {sites.map((s) => (
+                <Botao key={s.href} href={s.href} {...externo}>
+                  {s.rotulo}
+                  <ArrowUpRight size={16} aria-hidden />
+                  <span className="sr-only">
+                    {titulo} {ui.novaAba}
+                  </span>
+                </Botao>
+              ))}
+              {linkCodigo && (
+                <Botao href={linkCodigo} {...externo} variante="secundario">
+                  <GithubIcon width={16} height={16} /> {ui.codigo}
+                  <span className="sr-only">
+                    {titulo} {ui.novaAba}
+                  </span>
+                </Botao>
+              )}
+            </div>
+          )}
+        </div>
+      </article>
     </Reveal>
   );
 }

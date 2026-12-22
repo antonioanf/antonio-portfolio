@@ -18,20 +18,24 @@ npm run preview  # testa a versão final localmente
 **Todo o texto do site está em um único arquivo:** [`src/data/perfil.ts`](src/data/perfil.ts).
 Não é preciso mexer nos componentes para atualizar o portfólio.
 
+O site tem dois idiomas. Textos traduzidos são escritos como `{ pt: "...", en: "..." }`: ao mudar um, mude o outro.
+Nomes próprios, tecnologias e links têm um valor só.
+
 | O que mudar | Onde, dentro de `perfil` |
 | --- | --- |
-| Nome e cargo | `nome`, `cargo` |
-| Frase principal do topo | `headline.inicio` e `headline.destaque` (a parte em gradiente) |
-| Números do topo (5º período, 8+ projetos…) | `numeros` |
-| Objeto do editor de código | `codigo` |
+| Nome e cargo (título da aba) | `nome`, `cargo` |
+| Descrição para buscadores | `descricaoSite` (e as tags do `index.html`) |
+| Itens do menu | `navegacao` |
+| Palavra animada, frase e botões do topo | `hero` |
 | Faixa de tecnologias | `marquee` |
-| Textos da seção Sobre | `sobre` |
-| Linha do tempo | `trajetoria` (`tipo: "trabalho"` ou `"formacao"`) |
-| Cards da Stack | `stack` |
-| Projetos em destaque | `projetosDestaque` |
-| Projetos acadêmicos | `projetosAcademicos` |
-| Etapas do processo | `processo` |
-| Canais de contato | `contato.canais` |
+| Seção Sobre: textos, números e linha do tempo | `sobre` |
+| Seção Criação | `criacao.stack` |
+| Projetos em destaque | `projetos.destaques` (lista `projetosDestaque`) |
+| Projetos acadêmicos | `projetos.academicos` (lista `projetosAcademicos`) |
+| Etapas do processo | `processo.etapas` |
+| Contato | `contato` |
+| Rodapé | `rodape` |
+| Botões e textos de acessibilidade | `ui` |
 
 ### Projetos
 
@@ -40,22 +44,22 @@ Cada projeto tem estes campos:
 - `exibir`: `true` mostra no site e `false` esconde (o projeto continua salvo no arquivo).
   Os projetos **ADS Website** e **TodoList** estão com `exibir: false`. Mude para `true` para reativá-los.
 - `linkSite` / `linkCodigo`: os botões "Ver site" e "Código" só aparecem quando o link está preenchido.
-- `status` (só nos destaques): `"concluido"` ou `"andamento"` (o segundo mostra o selo azul animado).
-- `cor`: cor usada no mockup gerado quando a imagem não existe.
+- `status` (só nos destaques): `"concluido"` ou `"andamento"`.
+- `exemplos` (só nos destaques): várias demonstrações com o mesmo peso, no lugar de `linkSite`.
+- `descricao` dos acadêmicos: até ~40 letras, para caber em uma linha.
 
-### Contatos (LinkedIn e Instagram)
+### Contatos
 
-Em `contato.canais`, LinkedIn e Instagram estão com `valor: ""` e `href: ""`, por isso não aparecem.
-Preencha os dois campos e eles passam a aparecer no Contato e no rodapé:
+Um canal só aparece com `valor` e `href` preenchidos. O Instagram está vazio, por isso não aparece:
 
 ```ts
-{ id: "linkedin", rotulo: "LinkedIn", valor: "linkedin.com/in/seu-usuario", href: "https://linkedin.com/in/seu-usuario" },
+{ id: "instagram", rotulo: "Instagram", valor: "@seu-usuario", href: "https://instagram.com/seu-usuario" },
 ```
 
 ### Currículo
 
 Coloque o PDF em `public/` (ex.: `public/curriculo.pdf`) e defina `curriculo: "/curriculo.pdf"`.
-O botão "Baixar currículo" aparece sozinho na seção Sobre.
+O botão "Baixar currículo (PDF)" aparece sozinho na seção Sobre, e o link "Currículo", no rodapé.
 
 ## Trocando imagens
 
@@ -64,8 +68,7 @@ As imagens ficam em [`public/assets/`](public/assets/) e são referenciadas como
 - Para trocar uma imagem, substitua o arquivo **mantendo o mesmo nome**, ou mude o campo `imagem` do projeto.
 - **Atenção a maiúsculas/minúsculas:** na Vercel, `StoqNET.png` e `StoqNet.png` são arquivos diferentes.
 - Formato ideal das capturas de tela: **16:10** (ex.: 1280×800).
-- Se a imagem não existir, o site mostra um **mockup gerado automaticamente** com o título e a cor do projeto.
-  Por isso `KlerCarvalho.png`, `CIDUP.png` e `Convites.png` aparecem como mockup até você adicionar as capturas reais.
+- Se a imagem não existir, o site mostra o nome do projeto no lugar.
 
 Outros arquivos em `public/`: `favicon.svg`, `favicon.ico`, `icons/` (ícones do app), `og-image.png`
 (imagem 1200×630 que aparece ao compartilhar o link), `manifest.json`, `robots.txt` e `sitemap.xml`.
@@ -86,20 +89,23 @@ Outros arquivos em `public/`: `favicon.svg`, `favicon.ico`, `icons/` (ícones do
 
 ```
 src/
-├── data/perfil.ts              ← todo o conteúdo
-├── hooks/                      ← useTheme (tema claro/escuro), useTypewriter
+├── data/perfil.ts              ← todo o conteúdo (PT e EN)
+├── data/traducao.ts            ← tipos e função que escolhe o idioma
+├── context/LanguageContext.tsx ← idioma atual, salvo no navegador
+├── hooks/useTheme.ts           ← tema claro/escuro
 ├── components/
-│   ├── ui.tsx                  ← Container, Reveal, SectionHeader, GlowCard, Chip, Botao
+│   ├── ui.tsx                  ← Container, Reveal, TituloDuplo, SectionHeader, Botao
 │   ├── Navbar.tsx · Hero.tsx · Marquee.tsx
 │   ├── Sobre.tsx · Stack.tsx · Processo.tsx · Contato.tsx · Footer.tsx
 │   ├── Abaixo.tsx              ← agrupa as seções carregadas sob demanda
-│   ├── icons.tsx               ← ícones de marcas (GitHub, LinkedIn…)
+│   ├── icons.tsx               ← ícone do GitHub
 │   └── projetos/               ← Projetos, ProjetoDestaque, ProjetoCard, Mockup
 ├── index.css                   ← tema (cores em CSS variables) e efeitos
 └── main.tsx · App.tsx
 ```
 
 As cores dos dois temas estão no topo de `src/index.css` (`:root` = claro, `.dark` = escuro).
+A classe `.tema-invertido` (Contato) usa o tema oposto e `.tema-escuro` (rodapé) fica sempre escura.
 
 ## Acessibilidade
 

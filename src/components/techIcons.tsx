@@ -1,15 +1,4 @@
-import {
-  Accessibility,
-  Database,
-  FileText,
-  FlaskConical,
-  KeyRound,
-  LayoutDashboard,
-  MonitorSmartphone,
-  Palette,
-  PenTool,
-  Webhook,
-} from "lucide-react";
+import { MonitorSmartphone } from "lucide-react";
 import type { ComponentType } from "react";
 import {
   SiCss,
@@ -24,7 +13,6 @@ import {
   SiJavascript,
   SiPostgresql,
   SiReact,
-  SiReactrouter,
   SiSupabase,
   SiTailwindcss,
   SiTypescript,
@@ -53,24 +41,6 @@ export const techIcons: Record<TechIcone, Icone> = {
   css: SiCss, // SiCss3 não existe no react-icons 5.7
   godot: SiGodotengine,
   figma: SiFigma,
-  reactrouter: SiReactrouter,
-  sql: Database,
-  api: Webhook,
-  auth: KeyRound,
-  testes: FlaskConical,
-  docs: FileText,
-  uiux: LayoutDashboard,
-  design: Palette,
-  identidade: PenTool,
-  acessibilidade: Accessibility,
   nextjs: SiNextdotjs,
   responsivo: MonitorSmartphone,
-};
-
-/** Cor da marca usada no hover dos tiles da seção Criação. Sem cor = cor de destaque. */
-export const coresMarca: Partial<Record<TechIcone, string>> = {
-  react: "#61dafb",
-  nextjs: "var(--text)", // a marca é preta: segue o texto para aparecer nos dois temas
-  typescript: "#3178c6",
-  tailwind: "#06b6d4",
 };

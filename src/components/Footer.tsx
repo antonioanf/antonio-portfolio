@@ -1,61 +1,61 @@
-import { ArrowUp } from "lucide-react";
-import { canaisAtivos, navegacao, perfil } from "../data/perfil";
-import { Container } from "./ui";
+import { useIdioma } from "../context/LanguageContext";
+import { Container, externo, TituloDuplo } from "./ui";
 
 export default function Footer() {
-  const redes = canaisAtivos.filter((c) => c.id !== "email" && c.id !== "whatsapp");
+  const { p } = useIdioma();
+  const { titulo, frase, navegacao, mais, inicio, curriculo, direitos } = p.rodape;
+  const secoes = p.navegacao.map((n) => ({ rotulo: n.rotulo, href: `#${n.id}` }));
+  const colunas = [
+    { titulo: navegacao, links: [{ rotulo: inicio, href: "#topo" }, ...secoes.slice(0, 2)] },
+    { titulo: mais, links: [...secoes.slice(2), ...(p.curriculo ? [{ rotulo: curriculo, href: p.curriculo }] : [])] },
+  ];
+  const redes = p.contato.canais.filter((c) => (c.id === "linkedin" || c.id === "github") && c.href);
 
   return (
-    <footer className="border-t border-border pt-20 pb-10">
+    <footer className="tema-escuro border-t border-border bg-black py-20 text-fg md:py-28">
       <Container>
-        <div className="grid grid-cols-2 gap-12 md:grid-cols-[1.6fr_1fr_1fr]">
-          <div className="col-span-2 md:col-span-1">
-            <p className="max-w-md font-display text-3xl leading-tight font-semibold tracking-tight md:text-4xl">
-              {perfil.rodape.frase.inicio} <span className="text-muted">{perfil.rodape.frase.destaque}</span>
-            </p>
-            <a
-              href="#topo"
-              className="group mt-8 inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-fg"
-            >
-              <ArrowUp size={14} className="transition-transform group-hover:-translate-y-0.5" /> voltar ao topo
-            </a>
-          </div>
+        <TituloDuplo linhas={titulo} />
 
-          <nav aria-label="Rodapé">
-            <h2 className="mb-4 font-mono text-xs tracking-widest text-muted uppercase">Navegação</h2>
-            <ul className="space-y-2.5">
-              {navegacao.map((n) => (
-                <li key={n.id}>
-                  <a href={`#${n.id}`} className="text-sm transition-colors hover:text-accent-2">
-                    {n.rotulo}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
+        <div className="mt-12 grid gap-10 rounded-2xl border border-border-strong p-6 md:mt-16 md:grid-cols-2 md:p-10">
           <div>
-            <h2 className="mb-4 font-mono text-xs tracking-widest text-muted uppercase">Redes</h2>
-            <ul className="space-y-2.5">
-              {[...redes, ...canaisAtivos.filter((c) => c.id === "email" || c.id === "whatsapp")].map((c) => (
-                <li key={c.id}>
-                  <a
-                    href={c.href}
-                    {...(c.href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-                    className="text-sm transition-colors hover:text-accent-2"
-                  >
-                    {c.rotulo}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <p className="font-display text-xl font-bold uppercase">{p.nome}</p>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">{frase}</p>
           </div>
+          <nav aria-label={p.ui.menuRodape} className="grid grid-cols-2 gap-6">
+            {colunas.map((c) => (
+              <div key={c.titulo}>
+                <h3 className="mb-2 font-mono text-xs tracking-[0.15em] text-muted uppercase">{c.titulo}</h3>
+                <ul>
+                  {c.links.map((l) => (
+                    <li key={l.href}>
+                      <a href={l.href} className="flex min-h-11 items-center text-sm transition-colors hover:text-accent">
+                        {l.rotulo}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
         </div>
 
-        <div className="mt-20 flex flex-col gap-3 border-t border-border pt-6 font-mono text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {perfil.rodape.ano} {perfil.nome}
-          </p>
+        <div className="mt-10 font-mono text-[11px] leading-relaxed tracking-wider text-muted uppercase">
+          <p>{direitos}</p>
+          <ul className="mt-2 flex items-center">
+            {redes.map((c, i) => (
+              <li key={c.id} className="flex items-center">
+                {i > 0 && (
+                  <span aria-hidden className="px-3">
+                    ·
+                  </span>
+                )}
+                <a href={c.href} {...externo} className="inline-flex min-h-11 items-center text-fg transition-colors hover:text-accent">
+                  {c.rotulo}
+                  <span className="sr-only"> {p.ui.novaAba}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </Container>
     </footer>

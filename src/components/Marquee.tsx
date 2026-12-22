@@ -1,20 +1,20 @@
 import { Pause, Play } from "lucide-react";
 import { useState } from "react";
-import { perfil } from "../data/perfil";
+import { useIdioma } from "../context/LanguageContext";
 import { techIcons } from "./techIcons";
 
 export default function Marquee() {
+  const { p } = useIdioma();
   const [pausado, setPausado] = useState(false);
-  const itens = perfil.marquee;
 
-  const grupo = (oculto: boolean) => (
-    <ul aria-hidden={oculto || undefined} className="flex shrink-0 items-center">
-      {itens.map((t) => {
+  const grupo = (copia: boolean) => (
+    <ul aria-hidden={copia || undefined} className={`flex shrink-0 items-center ${copia ? "motion-reduce:hidden" : ""}`}>
+      {p.marquee.map((t) => {
         const Icone = techIcons[t.icone];
         return (
-          <li key={t.nome} className="flex items-center gap-3 px-6 whitespace-nowrap md:px-8">
-            <Icone size={26} aria-hidden className="shrink-0" />
-            <span className="font-display text-lg font-medium tracking-tight md:text-xl">{t.nome}</span>
+          <li key={t.icone} className="flex items-center gap-2.5 px-5 whitespace-nowrap">
+            <Icone size={18} aria-hidden className="shrink-0" />
+            <span className="text-sm font-medium">{t.nome}</span>
           </li>
         );
       })}
@@ -22,28 +22,25 @@ export default function Marquee() {
   );
 
   return (
-    <section aria-label="Tecnologias que uso" className="overflow-hidden py-8 md:py-12">
-      {/* Faixa 10vw mais larga que a tela para a inclinação não mostrar quina */}
-      <div className="relative left-1/2 w-[110vw] -translate-x-1/2 -rotate-1 bg-accent py-4 text-white shadow-lg shadow-accent/20 md:py-5">
-        <div className="marquee-mask overflow-hidden">
-          <div
-            className="marquee-track flex w-max animate-marquee [animation-duration:60s] md:[animation-duration:45s] motion-reduce:animate-none"
-            style={pausado ? { animationPlayState: "paused" } : undefined}
-          >
-            {grupo(false)}
-            {grupo(true)}
-          </div>
-        </div>
-        <button
-          type="button"
-          onClick={() => setPausado((p) => !p)}
-          aria-pressed={pausado}
-          aria-label={pausado ? "Continuar animação das tecnologias" : "Pausar animação das tecnologias"}
-          className="absolute top-1/2 right-[calc(5vw+0.75rem)] grid size-8 -translate-y-1/2 place-items-center rounded-full bg-white/15 text-white ring-1 ring-white/30 backdrop-blur transition-colors hover:bg-white/25 motion-reduce:hidden sm:right-[calc(5vw+1.25rem)]"
+    <section aria-label={p.ui.tecnologiasQueUso} className="flex h-12 items-center bg-azul text-white">
+      {/* Com movimento reduzido a faixa fica parada e pode ser arrastada */}
+      <div className="min-w-0 flex-1 overflow-hidden motion-reduce:overflow-x-auto">
+        <div
+          className="marquee-track flex w-max animate-marquee motion-reduce:animate-none"
+          style={pausado ? { animationPlayState: "paused" } : undefined}
         >
-          {pausado ? <Play size={14} aria-hidden /> : <Pause size={14} aria-hidden />}
-        </button>
+          {grupo(false)}
+          {grupo(true)}
+        </div>
       </div>
+      <button
+        type="button"
+        onClick={() => setPausado((v) => !v)}
+        aria-label={pausado ? p.ui.continuarFaixa : p.ui.pausarFaixa}
+        className="grid size-12 shrink-0 place-items-center transition-colors hover:bg-white/15 focus-visible:outline-white focus-visible:-outline-offset-4 motion-reduce:hidden"
+      >
+        {pausado ? <Play size={16} aria-hidden /> : <Pause size={16} aria-hidden />}
+      </button>
     </section>
   );
 }

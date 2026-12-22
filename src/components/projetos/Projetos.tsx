@@ -1,42 +1,35 @@
-import { perfil } from "../../data/perfil";
+import { useIdioma } from "../../context/LanguageContext";
 import { Container, Reveal, SectionHeader } from "../ui";
 import ProjetoCard from "./ProjetoCard";
 import ProjetoDestaque from "./ProjetoDestaque";
 
 export default function Projetos() {
-  const destaques = perfil.projetosDestaque.filter((p) => p.exibir);
-  const academicos = perfil.projetosAcademicos.filter((p) => p.exibir);
+  const { p } = useIdioma();
+  const destaques = p.projetos.destaques.filter((x) => x.exibir);
+  const academicos = p.projetos.academicos.filter((x) => x.exibir);
 
   return (
-    <section id="projetos" className="border-t border-border py-24 md:py-32">
+    <section id="projetos" className="py-24 md:py-32">
       <Container>
-        <SectionHeader
-          numero="03"
-          rotulo="Projetos"
-          titulo="Trabalhos selecionados."
-          descricao="Projetos profissionais, em equipe e acadêmicos: dos trabalhos para clientes aos primeiros sistemas da faculdade."
-        />
+        <SectionHeader numero="03" rotulo={p.navegacao[2].rotulo} titulo={p.projetos.titulo} />
 
-        <div className="space-y-6 md:space-y-8">
-          {destaques.map((p, i) => (
-            <ProjetoDestaque key={p.id} projeto={p} indice={i} />
+        <div className="space-y-20 md:space-y-28">
+          {destaques.map((x, i) => (
+            <ProjetoDestaque key={x.id} projeto={x} invertido={i % 2 === 1} />
           ))}
         </div>
 
         {academicos.length > 0 && (
-          <>
-            <Reveal className="mt-24 mb-8 flex items-end justify-between gap-6 border-b border-border pb-5">
-              <h3 className="font-display text-2xl font-semibold tracking-tight">Projetos acadêmicos</h3>
-              <span className="font-mono text-xs text-muted">{String(academicos.length).padStart(2, "0")} projetos</span>
-            </Reveal>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {academicos.map((p, i) => (
-                <Reveal key={p.id} delay={i * 0.06} className="h-full">
-                  <ProjetoCard projeto={p} />
+          <div className="mt-24 md:mt-32">
+            <h3 className="mb-8 font-mono text-xs tracking-[0.2em] text-muted uppercase">{p.projetos.academicosTitulo}</h3>
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {academicos.map((x) => (
+                <Reveal key={x.id}>
+                  <ProjetoCard projeto={x} />
                 </Reveal>
               ))}
             </div>
-          </>
+          </div>
         )}
       </Container>
     </section>
