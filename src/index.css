@@ -12,6 +12,10 @@
   --accent-hover: #1d4ed8;
 }
 
+/*
+ * --veu: tom das seções alternadas. Sobre --bg dá exatamente #f7f7f8 (claro) e #0c0c10 (escuro),
+ * mas é translúcido, para o fundo animado aparecer. --ponto: malha de pontos.
+ */
 /* Tema claro. Também vale para a seção invertida quando o site está no escuro. */
 :root,
 .dark .tema-invertido {
@@ -20,6 +24,8 @@
   --fg: #09090b;
   --muted: #52525b;
   --moldura: #e4e4e7;
+  --veu: rgb(55 55 80 / 0.04);
+  --ponto: 0 0 0;
   color-scheme: light;
 }
 
@@ -32,8 +38,13 @@
   --fg: #fafafa;
   --muted: #a1a1aa;
   --moldura: #27272a;
+  --veu: rgb(109 109 178 / 0.03);
+  --ponto: 255 255 255;
   color-scheme: dark;
 }
+
+/* Contato no site escuro: um branco menos duro */
+.dark .tema-invertido { --bg: #fafafa; }
 
 /* "inline" faz as classes lerem a variável no próprio elemento, o que permite inverter o tema por seção. */
 @theme inline {
@@ -42,6 +53,7 @@
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-moldura: var(--moldura);
+  --color-veu: var(--veu);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
 }
@@ -51,7 +63,7 @@
   --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --animate-marquee: marquee 60s linear infinite;
+  --animate-marquee: marquee 35s linear infinite;
 
   --animate-bounce-leve: bounce-leve 2.4s ease-in-out infinite;
 
@@ -105,9 +117,76 @@
 .menu-aberto [vw],
 .menu-aberto #vlibras-access-wrapper { display: none !important; }
 
-.marquee-track:hover { animation-play-state: paused; }
+/* Fundo animado (Fundo.tsx) */
+.aurora {
+  position: absolute;
+  width: max(70vw, 34rem);
+  aspect-ratio: 1;
+  opacity: var(--forca);
+  will-change: transform;
+}
+.aurora > div {
+  height: 100%;
+  border-radius: 50%;
+  filter: blur(120px);
+}
+.aurora-1 {
+  --forca: 0.08;
+  top: -20%;
+  left: -20%;
+  animation: aurora-1 22s ease-in-out infinite alternate;
+}
+.aurora-1 > div { background: radial-gradient(closest-side, #2563eb 40%, transparent); }
+.aurora-2 {
+  --forca: 0.06;
+  right: -25%;
+  bottom: -25%;
+  animation: aurora-2 28s ease-in-out infinite alternate;
+}
+.aurora-2 > div { background: radial-gradient(closest-side, #1e40af 40%, transparent); }
+.dark .aurora-1 { --forca: 0.13; }
+.dark .aurora-2 { --forca: 0.14; }
+
+@keyframes aurora-1 {
+  50% { transform: translate3d(22vw, 14vh, 0) scale(1.08); }
+  to { transform: translate3d(38vw, 38vh, 0); }
+}
+@keyframes aurora-2 {
+  50% { transform: translate3d(-12vw, -30vh, 0); }
+  to { transform: translate3d(-42vw, -18vh, 0) scale(1.1); }
+}
+
+.malha-pontos {
+  background-image: radial-gradient(circle at 1px 1px, rgb(var(--ponto) / 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.malha-centro { mask-image: radial-gradient(ellipse at center, #000 25%, transparent 75%); }
+/* Área de 180px de raio que segue o cursor ou o toque */
+.malha-foco {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 360px;
+  height: 360px;
+  overflow: hidden;
+  opacity: 0;
+  mask-image: radial-gradient(closest-side, #000, transparent);
+  transition: opacity 0.4s ease;
+  will-change: transform, opacity;
+}
+.malha-foco .malha-pontos {
+  background-image: radial-gradient(circle at 1px 1px, rgb(var(--ponto) / 0.16) 1px, transparent 1px);
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  .faixa:hover .faixa-trilho { animation-play-state: paused; }
+}
+.aba-oculta .aurora,
+.aba-oculta .faixa-trilho { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
+  .aurora { animation: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

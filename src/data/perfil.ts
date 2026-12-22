@@ -12,9 +12,8 @@ import type { Bilingue, Titulo } from "./traducao";
 
 /** Chaves do mapa de ícones em src/components/techIcons.tsx. */
 export type TechIcone =
-  | "react" | "typescript" | "javascript" | "tailwind" | "vite" | "supabase" | "postgresql"
-  | "git" | "github" | "githubactions" | "vercel" | "framer" | "html" | "css" | "godot" | "figma"
-  | "nextjs" | "nodejs" | "responsivo";
+  | "react" | "nextjs" | "typescript" | "javascript" | "tailwind" | "nodejs"
+  | "supabase" | "postgresql" | "git" | "github" | "vercel" | "figma";
 
 export interface Tech {
   nome: string | Bilingue;
@@ -30,7 +29,6 @@ export interface Servico {
   icone: ServicoIcone;
   titulo: Bilingue;
   frase: Bilingue;
-  tecnologias: Tech[];
 }
 
 export interface ItemTrajetoria {
@@ -43,8 +41,10 @@ export interface ItemTrajetoria {
 export interface Projeto {
   id: string;
   titulo: string;
-  categoria: Bilingue;
+  tipo: Bilingue;
   ano: string;
+  /** O que você fez no projeto. */
+  funcao?: Bilingue;
   /** Curta: cerca de 95 letras. */
   descricao: Bilingue;
   /** No máximo 4. */
@@ -72,27 +72,7 @@ const GITHUB_URL = "https://github.com/antonioanf";
 
 const titulo = (pt: Titulo, en: Titulo): Bilingue<Titulo> => ({ pt, en });
 
-/** Faixa de tecnologias (Marquee.tsx): fora do site no momento, guardada caso queira voltar a usar. */
-const marquee: Tech[] = [
-  { nome: "React", icone: "react" },
-  { nome: "TypeScript", icone: "typescript" },
-  { nome: "JavaScript", icone: "javascript" },
-  { nome: "Tailwind CSS", icone: "tailwind" },
-  { nome: "Vite", icone: "vite" },
-  { nome: "Supabase", icone: "supabase" },
-  { nome: "PostgreSQL", icone: "postgresql" },
-  { nome: "Git", icone: "git" },
-  { nome: "GitHub", icone: "github" },
-  { nome: "GitHub Actions", icone: "githubactions" },
-  { nome: "Vercel", icone: "vercel" },
-  { nome: "Framer Motion", icone: "framer" },
-  { nome: "HTML5", icone: "html" },
-  { nome: "CSS3", icone: "css" },
-  { nome: "Godot", icone: "godot" },
-  { nome: "Figma", icone: "figma" },
-];
-
-/** Fileira "Ferramentas que uso", em Serviços. */
+/** Faixa azul "Ferramentas que uso", em Serviços. */
 const ferramentas: Tech[] = [
   { nome: "React", icone: "react" },
   { nome: "Next.js", icone: "nextjs" },
@@ -116,12 +96,6 @@ const listaServicos: Servico[] = [
       pt: "Páginas rápidas, responsivas e otimizadas para o Google.",
       en: "Fast, responsive pages optimized for Google.",
     },
-    tecnologias: [
-      { nome: "React", icone: "react" },
-      { nome: "Next.js", icone: "nextjs" },
-      { nome: "Tailwind CSS", icone: "tailwind" },
-      { nome: "Vercel", icone: "vercel" },
-    ],
   },
   {
     icone: "painel",
@@ -130,12 +104,6 @@ const listaServicos: Servico[] = [
       pt: "Painéis, cadastros e fluxos sob medida para o seu negócio.",
       en: "Dashboards, records and custom workflows for your business.",
     },
-    tecnologias: [
-      { nome: "TypeScript", icone: "typescript" },
-      { nome: "Supabase", icone: "supabase" },
-      { nome: "PostgreSQL", icone: "postgresql" },
-      { nome: "Node.js", icone: "nodejs" },
-    ],
   },
   {
     icone: "celular",
@@ -144,12 +112,6 @@ const listaServicos: Servico[] = [
       pt: "Telas modernas, acessíveis e pensadas para quem vai usar.",
       en: "Modern, accessible screens designed for real users.",
     },
-    tecnologias: [
-      { nome: "Figma", icone: "figma" },
-      { nome: "Framer Motion", icone: "framer" },
-      { nome: "HTML5", icone: "html" },
-      { nome: "CSS3", icone: "css" },
-    ],
   },
 ];
 
@@ -193,8 +155,9 @@ const projetos: Projeto[] = [
   {
     id: "kler-carvalho",
     titulo: "Sistema Grupo Klér Carvalho",
-    categoria: { pt: "Projeto profissional", en: "Client project" },
+    tipo: { pt: "Site + painel", en: "Website + dashboard" },
     ano: "2026",
+    funcao: { pt: "Front-end e design", en: "Front-end & design" },
     descricao: {
       pt: "Site da empresa e área de gestão para um grupo de eventos e premiações.",
       en: "Company website and management area for an events and awards group.",
@@ -207,8 +170,9 @@ const projetos: Projeto[] = [
   {
     id: "cidup",
     titulo: "CIDUP",
-    categoria: { pt: "Sistema web", en: "Web system" },
+    tipo: { pt: "Plataforma web", en: "Web platform" },
     ano: "2026",
+    funcao: { pt: "Front-end (em equipe)", en: "Front-end (team)" },
     descricao: {
       pt: "Moradores registram problemas da cidade e acompanham tudo em contato com os órgãos públicos.",
       en: "Residents report city problems and follow them up in touch with public agencies.",
@@ -221,8 +185,9 @@ const projetos: Projeto[] = [
   {
     id: "convites",
     titulo: "Convites Interativos",
-    categoria: { pt: "Projeto criativo", en: "Creative project" },
+    tipo: { pt: "Freelance", en: "Freelance" },
     ano: "2026",
+    funcao: { pt: "Design e desenvolvimento", en: "Design & development" },
     descricao: {
       pt: "Convites digitais com animações e confirmação de presença pelo WhatsApp.",
       en: "Digital invitations with animations and RSVP via WhatsApp.",
@@ -256,7 +221,7 @@ const projetos: Projeto[] = [
   {
     id: "stoqnet",
     titulo: "StoqNET",
-    categoria: { pt: "Projeto acadêmico", en: "Academic project" },
+    tipo: { pt: "Projeto acadêmico", en: "Academic project" },
     ano: "",
     descricao: { pt: "Controle de estoque e produtos.", en: "Stock and product management." },
     tecnologias: ["HTML", "CSS", "JavaScript"],
@@ -268,7 +233,7 @@ const projetos: Projeto[] = [
   {
     id: "barbearia",
     titulo: "Barbearia UNIFIP",
-    categoria: { pt: "Projeto acadêmico", en: "Academic project" },
+    tipo: { pt: "Projeto acadêmico", en: "Academic project" },
     ano: "",
     descricao: { pt: "Agendamento de horários on-line.", en: "Online appointment booking." },
     tecnologias: ["HTML", "CSS", "JavaScript"],
@@ -280,7 +245,7 @@ const projetos: Projeto[] = [
   {
     id: "receitahub",
     titulo: "ReceitaHub",
-    categoria: { pt: "Projeto acadêmico", en: "Academic project" },
+    tipo: { pt: "Projeto acadêmico", en: "Academic project" },
     ano: "",
     descricao: { pt: "Busca e divulgação de receitas.", en: "Recipe search and sharing." },
     tecnologias: ["HTML", "CSS", "JavaScript"],
@@ -292,7 +257,7 @@ const projetos: Projeto[] = [
   {
     id: "godot",
     titulo: "Godot Game",
-    categoria: { pt: "Projeto acadêmico", en: "Academic project" },
+    tipo: { pt: "Projeto acadêmico", en: "Academic project" },
     ano: "",
     descricao: { pt: "Jogo 2D de plataforma.", en: "2D platform game." },
     tecnologias: ["Godot", "GDScript"],
@@ -304,7 +269,7 @@ const projetos: Projeto[] = [
   {
     id: "ads-website",
     titulo: "ADS Website",
-    categoria: { pt: "Projeto acadêmico", en: "Academic project" },
+    tipo: { pt: "Projeto acadêmico", en: "Academic project" },
     ano: "",
     descricao: { pt: "Site institucional do curso de ADS.", en: "Website for the ADS degree program." },
     tecnologias: ["HTML", "CSS"],
@@ -316,7 +281,7 @@ const projetos: Projeto[] = [
   {
     id: "todolist",
     titulo: "TodoList",
-    categoria: { pt: "Projeto acadêmico", en: "Academic project" },
+    tipo: { pt: "Projeto acadêmico", en: "Academic project" },
     ano: "",
     descricao: { pt: "Organizador de tarefas diárias.", en: "Daily task organizer." },
     tecnologias: ["HTML", "CSS", "JavaScript"],
@@ -358,7 +323,6 @@ export const perfil = {
   ],
 
   hero: {
-    local: { pt: "Patos-PB, Brasil", en: "Patos-PB, Brazil" },
     /** A palavra animada fica entre `antes` e `depois` (a ordem muda em inglês). */
     antes: { pt: "Desenvolvedor de", en: "" },
     palavras: { pt: ["software", "sites", "sistemas web", "aplicativos"], en: ["Software", "Web", "Web systems", "App"] },
@@ -370,8 +334,6 @@ export const perfil = {
     verProjetos: { pt: "Ver projetos", en: "See projects" },
     contato: { pt: "Fale comigo", en: "Get in touch" },
   },
-
-  marquee,
 
   sobre: {
     titulo: titulo(["Código, design", "e gente."], ["Code, design", "and people."]),
@@ -408,7 +370,14 @@ export const perfil = {
   },
 
   projetos: {
-    titulo: titulo(["Trabalhos", "recentes"], ["Recent", "work"]),
+    titulo: titulo(["Trabalhos", "selecionados."], ["Selected", "work."]),
+    /** Vem depois do número de projetos visíveis. */
+    contador: { pt: "projetos", en: "projects" },
+    rotulos: {
+      tipo: { pt: "Tipo", en: "Type" },
+      ano: { pt: "Ano", en: "Year" },
+      funcao: { pt: "Função", en: "Role" },
+    },
     lista: projetos,
     verTodos: { pt: "Ver todos os projetos", en: "View all projects" },
     linkTodos: `${GITHUB_URL}?tab=repositories`,
@@ -454,7 +423,6 @@ export const perfil = {
     temaClaro: { pt: "Ativar tema claro", en: "Switch to light theme" },
     temaEscuro: { pt: "Ativar tema escuro", en: "Switch to dark theme" },
     rolarParaSobre: { pt: "Rolar para a seção Sobre", en: "Scroll to the About section" },
-    tecnologiasQueUso: { pt: "Tecnologias que uso", en: "Technologies I use" },
     pausarFaixa: { pt: "Pausar animação das tecnologias", en: "Pause the technologies animation" },
     continuarFaixa: { pt: "Continuar animação das tecnologias", en: "Resume the technologies animation" },
     capturaDe: { pt: "Captura de tela do projeto {nome}", en: "Screenshot of the {nome} project" },

@@ -93,9 +93,9 @@ const classeSeta = "transition-transform group-hover:translate-x-1 group-active:
 
 export default function Hero() {
   const { p, idioma } = useIdioma();
-  const { local, antes, palavras, depois, frase, verProjetos, contato } = p.hero;
+  const { antes, palavras, depois, frase, verProjetos, contato } = p.hero;
   const [nome, sobrenome] = p.nome.split(" ");
-  const { bloco, texto, tamanho } = useAjusteTexto();
+  const { bloco, texto, tamanho, traco } = useAjusteTexto();
 
   return (
     <section
@@ -106,14 +106,12 @@ export default function Hero() {
 
       <Container>
         <div ref={bloco}>
-          <m.p {...entrada(0)} className="flex items-center gap-3 text-sm text-muted">
-            <span aria-hidden className="h-0.5 w-6 shrink-0 bg-accent" />
-            {local}
-          </m.p>
+          {/* Traço com a largura exata do "A" */}
+          <m.div aria-hidden {...entrada(0)} style={traco} className="mb-4 h-[3px] bg-accent" />
 
           <h1
             style={tamanho ? { fontSize: tamanho } : undefined}
-            className="mt-3 pb-[0.06em] font-display text-[clamp(4.25rem,22vw,10rem)] leading-[0.9] font-bold tracking-[-0.045em]"
+            className="pb-[0.06em] font-display text-[clamp(4.25rem,22vw,10rem)] leading-[0.9] font-bold tracking-[-0.045em]"
           >
             <m.span {...entrada(1)} className="block">
               <span ref={texto} className="block w-fit">

@@ -1,22 +1,23 @@
 import { ArrowUpRight } from "lucide-react";
 import { useIdioma } from "../context/LanguageContext";
-import { Container, externo, Reveal, SectionHeader } from "./ui";
+import { Container, externo, Reveal, Secao, SectionHeader } from "./ui";
 
 export default function Contato() {
   const { p } = useIdioma();
   const { titulo, frase, escolha, canais } = p.contato;
 
   return (
-    <section id="contato" className="tema-invertido border-t border-border bg-bg py-24 text-fg md:py-32">
+    <Secao id="contato" className="tema-invertido isolate min-h-svh bg-bg text-fg md:min-h-0">
+      <div aria-hidden className="malha-pontos malha-centro absolute inset-0 -z-1" />
       <Container className="grid gap-12 lg:grid-cols-12 lg:gap-x-8">
         <div className="lg:col-span-6">
           <SectionHeader inteiro rotulo={p.navegacao[4].rotulo} titulo={titulo} className="mb-6" />
-          <Reveal>
+          <Reveal delay={0.16}>
             <p className="max-w-md text-base leading-relaxed text-muted md:text-lg md:leading-relaxed">{frase}</p>
           </Reveal>
         </div>
 
-        <Reveal className="lg:col-span-6">
+        <Reveal delay={0.24} className="lg:col-span-6">
           <h3 className="mb-5 text-sm font-medium text-muted">{escolha}</h3>
           <ul className="border-t border-border">
             {canais
@@ -43,6 +44,6 @@ export default function Contato() {
           </ul>
         </Reveal>
       </Container>
-    </section>
+    </Secao>
   );
 }

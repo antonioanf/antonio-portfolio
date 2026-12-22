@@ -1,25 +1,25 @@
 import { useIdioma } from "../context/LanguageContext";
-import { Botao, Container, Reveal, SectionHeader } from "./ui";
+import { Botao, Container, Reveal, Secao, SectionHeader } from "./ui";
 
 export default function Sobre() {
   const { p } = useIdioma();
   const { titulo, subtitulo, paragrafos, numeros, trajetoriaTitulo, trajetoria, baixarCurriculo } = p.sobre;
 
   return (
-    <section id="sobre" className="py-24 md:py-32">
+    <Secao id="sobre" alternada className="min-h-svh md:min-h-0">
       <Container>
         <SectionHeader rotulo={p.navegacao[1].rotulo} titulo={titulo} />
 
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-x-8">
           <div className="lg:col-span-7">
-            <Reveal className="max-w-2xl space-y-5 text-base leading-relaxed text-muted md:text-lg md:leading-relaxed">
+            <Reveal delay={0.16} className="max-w-2xl space-y-5 text-base leading-relaxed text-muted md:text-lg md:leading-relaxed">
               <p className="font-medium text-fg">{subtitulo}</p>
               {paragrafos.map((texto, i) => (
                 <p key={i}>{texto}</p>
               ))}
             </Reveal>
 
-            <Reveal className="mt-10">
+            <Reveal delay={0.24} className="mt-10">
               <dl className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
                 {numeros.map((n) => (
                   <div key={n.rotulo} className="flex flex-col-reverse justify-end rounded-2xl border border-border p-4">
@@ -40,7 +40,7 @@ export default function Sobre() {
             )}
           </div>
 
-          <Reveal className="lg:col-span-5 lg:pl-8">
+          <Reveal delay={0.24} className="lg:col-span-5 lg:pl-8">
             <h3 className="mb-6 text-sm font-medium text-muted">{trajetoriaTitulo}</h3>
             {/* Do mais recente para o mais antigo: o primeiro item leva o marcador em destaque */}
             <ol className="ml-1 border-l border-border">
@@ -48,7 +48,7 @@ export default function Sobre() {
                 <li key={t.titulo} className="relative pb-6 pl-6 last:pb-0">
                   <span
                     aria-hidden
-                    className={`absolute top-1 -left-[4.5px] size-2 rounded-full ring-4 ring-bg ${i === 0 ? "bg-fg" : "bg-border"}`}
+                    className={`absolute top-1 -left-[4.5px] size-2 rounded-full ${i === 0 ? "bg-fg" : "bg-border"}`}
                   />
                   <p className="font-mono text-xs text-muted">
                     {t.periodo}
@@ -62,6 +62,6 @@ export default function Sobre() {
           </Reveal>
         </div>
       </Container>
-    </section>
+    </Secao>
   );
 }

@@ -92,8 +92,8 @@ export default function Navbar({ tema, alternarTema }: { tema: Tema; alternarTem
                 <a
                   href={`#${n.id}`}
                   aria-current={ativa === n.id ? "true" : undefined}
-                  className={`inline-flex h-11 items-center px-2 text-sm transition-colors lg:px-3 ${
-                    ativa === n.id ? "text-fg" : "text-muted hover:text-fg"
+                  className={`relative inline-flex h-11 items-center px-2 text-sm transition-colors after:absolute after:inset-x-2 after:bottom-1.5 after:h-0.5 after:rounded-full after:bg-accent after:transition-transform after:duration-300 lg:px-3 lg:after:inset-x-3 ${
+                    ativa === n.id ? "text-fg after:scale-x-100" : "text-muted after:scale-x-0 hover:text-fg"
                   }`}
                 >
                   {n.rotulo}

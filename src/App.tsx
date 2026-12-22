@@ -1,5 +1,6 @@
 import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
 import { lazy, Suspense } from "react";
+import Fundo from "./components/Fundo";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 import { useIdioma } from "./context/LanguageContext";
@@ -22,6 +23,7 @@ export default function App() {
       >
         {p.ui.pularConteudo}
       </a>
+      <Fundo />
       <Navbar tema={tema} alternarTema={alternar} />
       <main id="conteudo" tabIndex={-1} className="outline-none">
         <Hero />

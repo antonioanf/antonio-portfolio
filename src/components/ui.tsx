@@ -16,13 +16,52 @@ export function Reveal({ children, delay = 0, className = "" }: { children: Reac
   return (
     <m.div
       className={className}
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.4, ease, delay }}
+      transition={{ duration: 0.5, ease, delay }}
     >
       {children}
     </m.div>
+  );
+}
+
+/** Linha azul no topo da seção, que se abre do centro quando ela entra na tela. */
+function Divisor() {
+  return (
+    <m.div
+      aria-hidden
+      initial="apagado"
+      whileInView="aceso"
+      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+      className="absolute inset-x-0 top-0 h-px"
+    >
+      <m.div
+        variants={{ apagado: { scaleX: 0 }, aceso: { scaleX: 1 } }}
+        transition={{ duration: 1.2, ease }}
+        className="h-full bg-linear-to-r from-transparent via-accent/60 to-transparent"
+      />
+    </m.div>
+  );
+}
+
+/** Seção com divisor no topo. `alternada`: um tom acima do fundo da página, translúcido para o fundo animado aparecer. */
+export function Secao({
+  id,
+  alternada = false,
+  className = "",
+  children,
+}: {
+  id: string;
+  alternada?: boolean;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section id={id} className={`relative py-24 md:py-32 ${alternada ? "bg-veu" : ""} ${className}`}>
+      <Divisor />
+      {children}
+    </section>
   );
 }
 
@@ -36,7 +75,7 @@ export function TituloDuplo({ linhas: [linha1, linha2], linha2Suave }: { linhas:
   );
 }
 
-/** Rótulo e título, à esquerda em 7 das 12 colunas (`inteiro`: ocupa toda a coluna em que está). */
+/** Rótulo e título em sequência (o conteúdo da seção entra depois, com delay de 0.16), à esquerda em 7 das 12 colunas (`inteiro`: ocupa toda a coluna em que está). */
 export function SectionHeader({
   rotulo,
   titulo,
@@ -51,10 +90,14 @@ export function SectionHeader({
   className?: string;
 }) {
   return (
-    <Reveal className={`${inteiro ? "" : "lg:w-7/12"} ${className}`}>
-      <p className="mb-3 text-sm font-medium text-accent">{rotulo}</p>
-      <TituloDuplo linhas={titulo} linha2Suave={linha2Suave} />
-    </Reveal>
+    <div className={`${inteiro ? "" : "lg:w-7/12"} ${className}`}>
+      <Reveal>
+        <p className="mb-3 text-sm font-medium text-accent">{rotulo}</p>
+      </Reveal>
+      <Reveal delay={0.08}>
+        <TituloDuplo linhas={titulo} linha2Suave={linha2Suave} />
+      </Reveal>
+    </div>
   );
 }
 

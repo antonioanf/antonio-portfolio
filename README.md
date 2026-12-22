@@ -26,9 +26,9 @@ Nomes próprios, tecnologias e links têm um valor só.
 | Nome e cargo (título da aba) | `nome`, `cargo` |
 | Descrição para buscadores | `descricaoSite` (e as tags do `index.html`) |
 | Itens do menu | `navegacao` |
-| Local, cargo, palavra animada, frase e links do topo | `hero` |
+| Cargo, palavra animada, frase e links do topo | `hero` |
 | Seção Sobre: textos, números e linha do tempo | `sobre` |
-| Seção Serviços | `servicos` (cards: lista `listaServicos`; fileira de ícones: lista `ferramentas`) |
+| Seção Serviços | `servicos` (cards: lista `listaServicos`; faixa azul: lista `ferramentas`) |
 | Projetos | `projetos.lista` (lista `projetos`, na ordem em que aparecem) |
 | Botão "Ver todos os projetos" | `projetos.verTodos`, `projetos.linkTodos` |
 | Contato | `contato` |
@@ -42,6 +42,7 @@ Cada projeto tem estes campos:
 - `exibir`: `true` mostra no site e `false` esconde (o projeto continua salvo no arquivo).
   Os projetos acadêmicos (StoqNET, Barbearia, ReceitaHub etc.) estão com `exibir: false`.
 - `linkSite` / `linkCodigo`: os botões "Ver site" e "Código" só aparecem quando o link está preenchido.
+- `tipo`, `ano` e `funcao`: a linha de dados abaixo da descrição.
 - `descricao`: curta, até ~95 letras.
 - `tecnologias`: no máximo 4.
 - `exemplos`: capturas em molduras de celular, cada uma com seu link, no lugar de `imagem` e `linkSite`.
@@ -67,7 +68,7 @@ As imagens ficam em [`public/assets/`](public/assets/) e são referenciadas como
 
 - Para trocar uma imagem, substitua o arquivo **mantendo o mesmo nome**, ou mude o campo `imagem` do projeto.
 - **Atenção a maiúsculas/minúsculas:** na Vercel, `StoqNET.png` e `StoqNet.png` são arquivos diferentes.
-- Formato ideal: **4:3** para sites (ex.: 1600×1200) e capturas de celular em pé com pelo menos **800 px** de largura.
+- Formato ideal: **16:10** para sites (ex.: 1600×1000; no celular as laterais são cortadas para 4:3) e capturas de celular em pé com pelo menos **800 px** de largura.
 - Se a imagem não existir, o site mostra o nome do projeto no lugar.
 
 Outros arquivos em `public/`: `favicon.svg`, `favicon.ico`, `icons/` (ícones do app), `og-image.png`
@@ -102,13 +103,14 @@ src/
 ├── hooks/useTheme.ts           ← tema claro/escuro
 ├── hooks/useAjusteTexto.ts     ← tamanho do nome no hero
 ├── components/
-│   ├── ui.tsx                  ← Container, Reveal, TituloDuplo, SectionHeader, Botao
+│   ├── ui.tsx                  ← Container, Reveal, Secao, TituloDuplo, SectionHeader, Botao
 │   ├── Navbar.tsx · Hero.tsx
 │   ├── Sobre.tsx · Servicos.tsx · Contato.tsx · Footer.tsx
 │   ├── Abaixo.tsx              ← agrupa as seções carregadas sob demanda
 │   ├── MenuMobile.tsx          ← menu em tela cheia do celular
 │   ├── Logo.tsx                ← dois "A" entrelaçados
-│   ├── Marquee.tsx            ← faixa de tecnologias (sem uso no momento)
+│   ├── Marquee.tsx             ← faixa azul "Ferramentas que uso"
+│   ├── Fundo.tsx               ← aurora azul e malha de pontos atrás do site
 │   ├── icons.tsx               ← ícone do GitHub
 │   └── projetos/               ← Projetos, ProjetoCard, Carrossel, ImagemProjeto
 ├── index.css                   ← tema (cores em CSS variables) e efeitos
