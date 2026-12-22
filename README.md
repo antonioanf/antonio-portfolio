@@ -30,9 +30,8 @@ Nomes próprios, tecnologias e links têm um valor só.
 | Faixa de tecnologias | `marquee` |
 | Seção Sobre: textos, números e linha do tempo | `sobre` |
 | Seção Criação | `criacao.stack` |
-| Projetos em destaque | `projetos.destaques` (lista `projetosDestaque`) |
-| Projetos acadêmicos | `projetos.academicos` (lista `projetosAcademicos`) |
-| Etapas do processo | `processo.etapas` |
+| Projetos | `projetos.lista` (lista `projetos`, na ordem em que aparecem) |
+| Botão "Ver todos os projetos" | `projetos.verTodos`, `projetos.linkTodos` |
 | Contato | `contato` |
 | Rodapé | `rodape` |
 | Botões e textos de acessibilidade | `ui` |
@@ -42,11 +41,11 @@ Nomes próprios, tecnologias e links têm um valor só.
 Cada projeto tem estes campos:
 
 - `exibir`: `true` mostra no site e `false` esconde (o projeto continua salvo no arquivo).
-  Os projetos **ADS Website** e **TodoList** estão com `exibir: false`. Mude para `true` para reativá-los.
+  Os projetos acadêmicos (StoqNET, Barbearia, ReceitaHub etc.) estão com `exibir: false`.
 - `linkSite` / `linkCodigo`: os botões "Ver site" e "Código" só aparecem quando o link está preenchido.
-- `status` (só nos destaques): `"concluido"` ou `"andamento"`.
-- `exemplos` (só nos destaques): várias demonstrações com o mesmo peso, no lugar de `linkSite`.
-- `descricao` dos acadêmicos: até ~40 letras, para caber em uma linha.
+- `descricao`: curta, até ~95 letras, para caber em 2 linhas no celular.
+- `tecnologias`: no máximo 4.
+- `exemplos`: capturas de celular em carrossel, cada uma com seu link, no lugar de `imagem` e `linkSite`.
 
 ### Contatos
 
@@ -67,7 +66,7 @@ As imagens ficam em [`public/assets/`](public/assets/) e são referenciadas como
 
 - Para trocar uma imagem, substitua o arquivo **mantendo o mesmo nome**, ou mude o campo `imagem` do projeto.
 - **Atenção a maiúsculas/minúsculas:** na Vercel, `StoqNET.png` e `StoqNet.png` são arquivos diferentes.
-- Formato ideal das capturas de tela: **16:10** (ex.: 1280×800).
+- Formato ideal: **4:3** para sites (ex.: 1600×1200) e capturas de celular em pé com pelo menos **800 px** de largura.
 - Se a imagem não existir, o site mostra o nome do projeto no lugar.
 
 Outros arquivos em `public/`: `favicon.svg`, `favicon.ico`, `icons/` (ícones do app), `og-image.png`
@@ -96,10 +95,11 @@ src/
 ├── components/
 │   ├── ui.tsx                  ← Container, Reveal, TituloDuplo, SectionHeader, Botao
 │   ├── Navbar.tsx · Hero.tsx · Marquee.tsx
-│   ├── Sobre.tsx · Stack.tsx · Processo.tsx · Contato.tsx · Footer.tsx
+│   ├── Sobre.tsx · Stack.tsx · Contato.tsx · Footer.tsx
 │   ├── Abaixo.tsx              ← agrupa as seções carregadas sob demanda
+│   ├── Logo.tsx                ← símbolo AA (LogoA em uso, LogoB alternativa)
 │   ├── icons.tsx               ← ícone do GitHub
-│   └── projetos/               ← Projetos, ProjetoDestaque, ProjetoCard, Mockup
+│   └── projetos/               ← Projetos, ProjetoCard, Carrossel, ImagemProjeto
 ├── index.css                   ← tema (cores em CSS variables) e efeitos
 └── main.tsx · App.tsx
 ```

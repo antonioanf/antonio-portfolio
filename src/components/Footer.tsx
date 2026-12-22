@@ -12,13 +12,13 @@ export default function Footer() {
   const redes = p.contato.canais.filter((c) => (c.id === "linkedin" || c.id === "github") && c.href);
 
   return (
-    <footer className="tema-escuro border-t border-border bg-black py-20 text-fg md:py-28">
+    <footer className="tema-escuro border-t border-border bg-bg py-20 text-fg md:py-28">
       <Container>
         <TituloDuplo linhas={titulo} />
 
-        <div className="mt-12 grid gap-10 rounded-2xl border border-border-strong p-6 md:mt-16 md:grid-cols-2 md:p-10">
+        <div className="mt-12 grid gap-10 rounded-2xl border border-border p-6 md:mt-16 md:grid-cols-2 md:p-10">
           <div>
-            <p className="font-display text-xl font-bold uppercase">{p.nome}</p>
+            <p className="font-display text-base font-bold uppercase">{p.nome}</p>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">{frase}</p>
           </div>
           <nav aria-label={p.ui.menuRodape} className="grid grid-cols-2 gap-6">
@@ -39,7 +39,7 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-10 font-mono text-[11px] leading-relaxed tracking-wider text-muted uppercase">
+        <div className="mt-10 font-mono text-xs leading-relaxed tracking-wider text-muted uppercase">
           <p>{direitos}</p>
           <ul className="mt-2 flex items-center">
             {redes.map((c, i) => (

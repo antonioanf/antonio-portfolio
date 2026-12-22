@@ -2,18 +2,20 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Paleta única do site: use só estas cores. */
+:root {
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+}
+
 /* Tema claro. Também vale para a seção invertida quando o site está no escuro. */
 :root,
 .dark .tema-invertido {
   --bg: #ffffff;
-  --surface: #f5f7fa;
-  --surface-2: #eef1f6;
-  --border: #e5e8ee;
-  --border-strong: #d3d8e1;
-  --text: #0a0c10;
-  --muted: #5b6372;
-  --accent: #2563eb;
-  --grid-line: rgb(10 12 16 / 0.05);
+  --surface: #f4f4f5;
+  --border: #e4e4e7;
+  --text: #0a0a0b;
+  --muted: #52525b;
   color-scheme: light;
 }
 
@@ -21,15 +23,11 @@
 .dark,
 :root:not(.dark) .tema-invertido,
 .tema-escuro {
-  --bg: #050608;
-  --surface: #0b0d12;
-  --surface-2: #0e1117;
-  --border: #1c212b;
-  --border-strong: #2a3140;
-  --text: #f5f7fa;
-  --muted: #8b93a3;
-  --accent: #3b82f6;
-  --grid-line: rgb(255 255 255 / 0.045);
+  --bg: #0a0a0b;
+  --surface: #121214;
+  --border: #232327;
+  --text: #fafafa;
+  --muted: #a1a1aa;
   color-scheme: dark;
 }
 
@@ -37,18 +35,14 @@
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
   --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
   --color-fg: var(--text);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
 }
 
 @theme {
-  /* Azul de fundo para texto branco (contraste AA nos dois temas) */
-  --color-azul: #2563eb;
-
   --font-display: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -74,10 +68,10 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
   ::selection {
-    background: var(--color-azul);
+    background: var(--accent);
     color: #fff;
   }
   :focus-visible {
@@ -90,18 +84,19 @@
 
 /* Linhas diagonais finas do hero, sumindo nas bordas */
 .bg-diagonal {
-  background-image: repeating-linear-gradient(-45deg, var(--border-strong) 0 1px, transparent 1px 32px);
-  opacity: 0.25;
+  background-image: repeating-linear-gradient(-45deg, var(--border) 0 1px, transparent 1px 32px);
+  opacity: 0.6;
   mask-image: radial-gradient(ellipse 80% 65% at 50% 45%, #000 20%, transparent 90%);
 }
 
 /* Grade sutil da seção Criação, sumindo nas bordas */
 .bg-grid {
   background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
   background-size: 40px 40px;
   background-position: center;
+  opacity: 0.5;
   mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 30%, transparent 100%);
 }
 

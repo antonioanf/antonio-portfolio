@@ -19,7 +19,7 @@ export function Reveal({ children, delay = 0, className = "" }: { children: Reac
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.5, ease, delay }}
+      transition={{ duration: 0.4, ease, delay }}
     >
       {children}
     </m.div>
@@ -29,7 +29,7 @@ export function Reveal({ children, delay = 0, className = "" }: { children: Reac
 /** Título grande em duas linhas e dois tons. */
 export function TituloDuplo({ linhas: [linha1, linha2] }: { linhas: Titulo }) {
   return (
-    <h2 className="font-display text-[clamp(2.25rem,10.5vw,5rem)] leading-[0.98] font-bold tracking-[-0.045em]">
+    <h2 className="font-display text-[clamp(2.25rem,10vw,3.75rem)] leading-none font-bold tracking-[-0.045em]">
       <span className="block text-fg">{linha1} </span>
       <span className="block text-muted">{linha2}</span>
     </h2>
@@ -40,7 +40,7 @@ export function SectionHeader({
   numero,
   rotulo,
   titulo,
-  className = "mb-10 md:mb-16",
+  className = "mb-10 md:mb-14",
 }: {
   numero: string;
   rotulo: string;
@@ -49,9 +49,9 @@ export function SectionHeader({
 }) {
   return (
     <Reveal className={className}>
-      <p className="mb-5 font-mono text-xs tracking-[0.2em] uppercase">
-        <span className="mr-3 text-muted">{numero}</span>
-        <span className="text-accent">{rotulo}</span>
+      <p className="mb-4 font-mono text-xs tracking-[0.2em] text-accent uppercase">
+        <span className="mr-3">{numero}</span>
+        {rotulo}
       </p>
       <TituloDuplo linhas={titulo} />
     </Reveal>
@@ -63,8 +63,8 @@ type BotaoProps = ComponentPropsWithoutRef<"a"> & { variante?: "primario" | "sec
 export function Botao({ variante = "primario", className = "", children, ...rest }: BotaoProps) {
   const estilos =
     variante === "primario"
-      ? "bg-fg text-bg hover:bg-azul hover:text-white"
-      : "border border-border-strong text-fg hover:border-accent hover:text-accent";
+      ? "bg-accent text-white hover:bg-accent-hover"
+      : "border border-border text-fg hover:border-muted";
   return (
     <a
       className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition-colors ${estilos} ${className}`}

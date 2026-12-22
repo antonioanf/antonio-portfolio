@@ -32,28 +32,22 @@ export interface ItemTrajetoria {
 
 export interface Projeto {
   id: string;
-  titulo: string | Bilingue;
+  titulo: string;
+  categoria: Bilingue;
+  ano: string;
+  /** Curta: até 2 linhas no celular (cerca de 95 letras). */
   descricao: Bilingue;
+  /** No máximo 4. */
+  tecnologias: string[];
   /** Caminho a partir de /public. Se o arquivo não existir, aparece o nome do projeto no lugar. */
   imagem: string;
-  tecnologias: string[];
-  /** Vazio ("") = botão escondido. */
+  /** Vazio ("") = link escondido. */
   linkSite: string;
   linkCodigo: string;
+  /** Capturas de celular em carrossel, cada uma com seu link. Se existir, substitui imagem e linkSite. */
+  exemplos?: { rotulo: Bilingue; href: string; imagem: string }[];
   /** false = fica guardado aqui, mas não aparece no site. */
   exibir: boolean;
-}
-
-export interface ProjetoDestaque extends Projeto {
-  categoria: Bilingue;
-  contexto: Bilingue;
-  ano: string;
-  status: "concluido" | "andamento";
-  destaques?: Bilingue<string[]>;
-  /** Texto da barra do navegador. Padrão: o domínio de linkSite. */
-  dominio?: string;
-  /** Vários links de demonstração, lado a lado. Se existir, substitui linkSite e imagem. */
-  exemplos?: { rotulo: Bilingue; href: string; imagem: string }[];
 }
 
 export interface Canal {
@@ -64,7 +58,7 @@ export interface Canal {
   href: string;
 }
 
-const GITHUB_URL = "https://github.com/antoniofilho27032006anf";
+const GITHUB_URL = "https://github.com/antonioanf";
 
 const titulo = (pt: Titulo, en: Titulo): Bilingue<Titulo> => ({ pt, en });
 
@@ -129,23 +123,18 @@ const trajetoria: ItemTrajetoria[] = [
   },
 ];
 
-const projetosDestaque: ProjetoDestaque[] = [
+/** Aparecem nesta ordem os que têm `exibir: true`. */
+const projetos: Projeto[] = [
   {
     id: "kler-carvalho",
     titulo: "Sistema Grupo Klér Carvalho",
     categoria: { pt: "Projeto profissional", en: "Client project" },
-    contexto: { pt: "Freelance", en: "Freelance" },
     ano: "2026",
-    status: "concluido",
     descricao: {
-      pt: "Plataforma web do Grupo Klér Carvalho com site institucional e painel administrativo, desenvolvida como projeto freelance. Participei do ciclo completo: interface, componentes, identidade visual, testes automatizados, integração contínua, documentação e publicação.",
-      en: "Web platform for Grupo Klér Carvalho, with a company website and an admin dashboard, built as a freelance project. I took part in the full cycle: interface, components, visual identity, automated tests, continuous integration, documentation and release.",
+      pt: "Site institucional e painel administrativo para um grupo de eventos e premiações.",
+      en: "Corporate website and admin dashboard for an events and awards group.",
     },
-    destaques: {
-      pt: ["Interface responsiva", "Testes automatizados", "CI com GitHub Actions", "Deploy contínuo"],
-      en: ["Responsive interface", "Automated tests", "CI with GitHub Actions", "Continuous deployment"],
-    },
-    tecnologias: ["React", "TypeScript", "Vite", "React Router", "Lucide React"],
+    tecnologias: ["React", "TypeScript", "Vite", "React Router"],
     imagem: "/assets/KlerCarvalho.png",
     linkSite: "https://grupoklercarvalho.com.br",
     linkCodigo: "",
@@ -155,34 +144,30 @@ const projetosDestaque: ProjetoDestaque[] = [
     id: "cidup",
     titulo: "CIDUP",
     categoria: { pt: "Sistema web", en: "Web system" },
-    contexto: { pt: "Em equipe", en: "Team project" },
     ano: "2026",
-    status: "andamento",
     descricao: {
-      pt: "Projeto acadêmico desenvolvido com foco no registro, gerenciamento e acompanhamento de denúncias urbanas, buscando facilitar a comunicação entre cidadãos e órgãos responsáveis pela resolução de problemas na cidade. A plataforma permite centralizar informações sobre ocorrências urbanas, contribuindo para a identificação de problemas, a participação cidadã e a melhoria da gestão dos espaços públicos.",
-      en: "Academic project for reporting, managing and tracking urban issues, making it easier for citizens to communicate with the agencies responsible for solving problems in the city. The platform brings reports together in one place, helping to identify problems, encourage civic participation and improve how public spaces are managed.",
+      pt: "Plataforma para registrar e acompanhar denúncias urbanas, conectando cidadãos e órgãos públicos.",
+      en: "Platform to report and track urban issues, connecting citizens and public agencies.",
     },
     tecnologias: ["React", "TypeScript", "Supabase", "PostgreSQL"],
     imagem: "/assets/CIDUP.png",
     linkSite: "https://cidup.vercel.app",
-    linkCodigo: "",
+    linkCodigo: "https://github.com/otavio2019/cidup",
     exibir: true,
   },
   {
     id: "convites",
     titulo: "Convites Interativos",
     categoria: { pt: "Projeto criativo", en: "Creative project" },
-    contexto: { pt: "Freelance", en: "Freelance" },
     ano: "2026",
-    status: "concluido",
     descricao: {
-      pt: "Convites digitais interativos e responsivos, com animações, efeitos visuais, temas personalizados e confirmação de presença pelo WhatsApp. Exemplos: convites temáticos de borboletas, Harry Potter e Marvel.",
-      en: "Interactive, responsive digital invitations with animations, visual effects, custom themes and RSVP through WhatsApp. Examples: butterfly, Harry Potter and Marvel themed invitations.",
+      pt: "Convites digitais interativos, com animações e confirmação de presença pelo WhatsApp.",
+      en: "Interactive digital invitations with animations and RSVP via WhatsApp.",
     },
-    tecnologias: ["React", "TypeScript", "Tailwind CSS", "GSAP", "Framer Motion", "Canvas"],
+    tecnologias: ["React", "TypeScript", "Tailwind CSS", "GSAP"],
     imagem: "",
-    dominio: "convite-*.vercel.app",
     linkSite: "",
+    linkCodigo: "",
     exemplos: [
       {
         rotulo: { pt: "Borboletas", en: "Butterflies" },
@@ -200,69 +185,64 @@ const projetosDestaque: ProjetoDestaque[] = [
         imagem: "/assets/ConviteMarvel.png",
       },
     ],
-    linkCodigo: "",
-    exibir: true,
-  },
-];
-
-/** Cards pequenos: a descrição deve caber em uma linha (até ~40 letras). */
-const projetosAcademicos: Projeto[] = [
-  {
-    id: "cidup-academico",
-    titulo: "CIDUP",
-    descricao: { pt: "Registro de denúncias urbanas.", en: "Reporting of urban issues." },
-    imagem: "/assets/CIDUP.png",
-    tecnologias: ["React", "TypeScript", "Supabase", "PostgreSQL"],
-    linkSite: "https://cidup.vercel.app",
-    linkCodigo: "https://github.com/otavio2019/cidup",
     exibir: true,
   },
   {
     id: "stoqnet",
     titulo: "StoqNET",
+    categoria: { pt: "Projeto acadêmico", en: "Academic project" },
+    ano: "",
     descricao: { pt: "Controle de estoque e produtos.", en: "Stock and product management." },
-    imagem: "/assets/StoqNET.png",
     tecnologias: ["HTML", "CSS", "JavaScript"],
+    imagem: "/assets/StoqNET.png",
     linkSite: "",
     linkCodigo: GITHUB_URL,
-    exibir: true,
+    exibir: false,
   },
   {
     id: "barbearia",
     titulo: "Barbearia UNIFIP",
+    categoria: { pt: "Projeto acadêmico", en: "Academic project" },
+    ano: "",
     descricao: { pt: "Agendamento de horários on-line.", en: "Online appointment booking." },
-    imagem: "/assets/BarbeariaUnifip.png",
     tecnologias: ["HTML", "CSS", "JavaScript"],
+    imagem: "/assets/BarbeariaUnifip.png",
     linkSite: "",
     linkCodigo: GITHUB_URL,
-    exibir: true,
+    exibir: false,
   },
   {
     id: "receitahub",
     titulo: "ReceitaHub",
+    categoria: { pt: "Projeto acadêmico", en: "Academic project" },
+    ano: "",
     descricao: { pt: "Busca e divulgação de receitas.", en: "Recipe search and sharing." },
-    imagem: "/assets/ReceitaHUB.png",
     tecnologias: ["HTML", "CSS", "JavaScript"],
+    imagem: "/assets/ReceitaHUB.png",
     linkSite: "",
     linkCodigo: GITHUB_URL,
-    exibir: true,
+    exibir: false,
   },
   {
     id: "godot",
     titulo: "Godot Game",
+    categoria: { pt: "Projeto acadêmico", en: "Academic project" },
+    ano: "",
     descricao: { pt: "Jogo 2D de plataforma.", en: "2D platform game." },
-    imagem: "/assets/Godot.png",
     tecnologias: ["Godot", "GDScript"],
+    imagem: "/assets/Godot.png",
     linkSite: "",
     linkCodigo: GITHUB_URL,
-    exibir: true,
+    exibir: false,
   },
   {
     id: "ads-website",
     titulo: "ADS Website",
+    categoria: { pt: "Projeto acadêmico", en: "Academic project" },
+    ano: "",
     descricao: { pt: "Site institucional do curso de ADS.", en: "Website for the ADS degree program." },
-    imagem: "/assets/SiteADS.png",
     tecnologias: ["HTML", "CSS"],
+    imagem: "/assets/SiteADS.png",
     linkSite: "",
     linkCodigo: GITHUB_URL,
     exibir: false,
@@ -270,9 +250,11 @@ const projetosAcademicos: Projeto[] = [
   {
     id: "todolist",
     titulo: "TodoList",
+    categoria: { pt: "Projeto acadêmico", en: "Academic project" },
+    ano: "",
     descricao: { pt: "Organizador de tarefas diárias.", en: "Daily task organizer." },
-    imagem: "/assets/TodoList.png",
     tecnologias: ["HTML", "CSS", "JavaScript"],
+    imagem: "/assets/TodoList.png",
     linkSite: "",
     linkCodigo: GITHUB_URL,
     exibir: false,
@@ -290,7 +272,6 @@ const canais: Canal[] = [
 
 export const perfil = {
   nome: "Antonio Angelo",
-  iniciais: "AA",
   /** Usado no título da aba, junto com o nome. */
   cargo: { pt: "Desenvolvedor Web Full Stack", en: "Full Stack Web Developer" },
   /** Meta description (a versão em português também está no index.html). */
@@ -354,31 +335,9 @@ export const perfil = {
 
   projetos: {
     titulo: titulo(["Trabalhos", "recentes"], ["Recent", "work"]),
-    academicosTitulo: { pt: "Projetos acadêmicos", en: "Academic projects" },
-    destaques: projetosDestaque,
-    academicos: projetosAcademicos,
-  },
-
-  processo: {
-    titulo: { pt: "Como trabalho", en: "How I work" },
-    etapas: [
-      {
-        titulo: { pt: "Entendimento", en: "Discovery" },
-        texto: { pt: "Objetivo, público e o que o projeto precisa resolver.", en: "Goals, audience and what the project needs to solve." },
-      },
-      {
-        titulo: { pt: "Design", en: "Design" },
-        texto: { pt: "Estrutura, fluxo e visual antes do código.", en: "Structure, flow and visuals before any code." },
-      },
-      {
-        titulo: { pt: "Desenvolvimento", en: "Development" },
-        texto: { pt: "Código limpo, componentizado, responsivo e testado.", en: "Clean, component-based, responsive and tested code." },
-      },
-      {
-        titulo: { pt: "Deploy", en: "Deployment" },
-        texto: { pt: "Publicação, ajustes finais e acompanhamento.", en: "Release, final adjustments and follow-up." },
-      },
-    ],
+    lista: projetos,
+    verTodos: { pt: "Ver todos os projetos", en: "View all projects" },
+    linkTodos: `${GITHUB_URL}?tab=repositories`,
   },
 
   contato: {
@@ -414,7 +373,7 @@ export const perfil = {
     menuRodape: { pt: "Rodapé", en: "Footer" },
     abrirMenu: { pt: "Abrir menu", en: "Open menu" },
     fecharMenu: { pt: "Fechar menu", en: "Close menu" },
-    irAoInicio: { pt: "AA, ir para o início", en: "AA, go to top" },
+    irAoInicio: { pt: "Antonio Angelo, ir para o início", en: "Antonio Angelo, go to top" },
     /** Sigla do idioma de destino. */
     outroIdioma: { pt: "EN", en: "PT" },
     trocarIdioma: { pt: "EN, mudar o site para inglês", en: "PT, switch the site to Portuguese" },
@@ -425,16 +384,10 @@ export const perfil = {
     pausarFaixa: { pt: "Pausar animação das tecnologias", en: "Pause the technologies animation" },
     continuarFaixa: { pt: "Continuar animação das tecnologias", en: "Resume the technologies animation" },
     capturaDe: { pt: "Captura de tela do projeto {nome}", en: "Screenshot of the {nome} project" },
-    verMais: { pt: "Veja mais", en: "See more" },
-    verMenos: { pt: "Ver menos", en: "See less" },
-    concluido: { pt: "Concluído", en: "Completed" },
-    andamento: { pt: "Em andamento", en: "In progress" },
     tecnologias: { pt: "Tecnologias", en: "Technologies" },
     verSite: { pt: "Ver site", en: "View site" },
     codigo: { pt: "Código", en: "Code" },
-    verSiteDe: { pt: "Ver site do projeto {nome}", en: "View the {nome} site" },
-    codigoDe: { pt: "Ver código do projeto {nome} no GitHub", en: "View the {nome} code on GitHub" },
-    abrirConvite: { pt: "Abrir o convite {nome}", en: "Open the {nome} invitation" },
+    abrir: { pt: "Abrir", en: "Open" },
     novaAba: { pt: "(abre em nova aba)", en: "(opens in a new tab)" },
   },
 };

@@ -18,7 +18,7 @@ export function useTheme() {
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", tema === "dark");
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", tema === "dark" ? "#050608" : "#ffffff");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", tema === "dark" ? "#0a0a0b" : "#ffffff");
   }, [tema]);
 
   // Só salva quando a pessoa escolhe; até lá, vale a preferência do sistema.

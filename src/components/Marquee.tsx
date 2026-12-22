@@ -22,7 +22,7 @@ export default function Marquee() {
   );
 
   return (
-    <section aria-label={p.ui.tecnologiasQueUso} className="flex h-12 items-center bg-azul text-white">
+    <section aria-label={p.ui.tecnologiasQueUso} className="flex h-12 items-center border-y border-border bg-surface text-muted">
       {/* Com movimento reduzido a faixa fica parada e pode ser arrastada */}
       <div className="min-w-0 flex-1 overflow-hidden motion-reduce:overflow-x-auto">
         <div
@@ -37,7 +37,7 @@ export default function Marquee() {
         type="button"
         onClick={() => setPausado((v) => !v)}
         aria-label={pausado ? p.ui.continuarFaixa : p.ui.pausarFaixa}
-        className="grid size-12 shrink-0 place-items-center transition-colors hover:bg-white/15 focus-visible:outline-white focus-visible:-outline-offset-4 motion-reduce:hidden"
+        className="grid size-12 shrink-0 place-items-center transition-colors hover:text-fg focus-visible:-outline-offset-4 motion-reduce:hidden"
       >
         {pausado ? <Play size={16} aria-hidden /> : <Pause size={16} aria-hidden />}
       </button>

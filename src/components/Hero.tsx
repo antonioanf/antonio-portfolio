@@ -44,7 +44,7 @@ function PalavraAnimada({ palavras, aDireita }: { palavras: string[]; aDireita: 
 const entrada = (delay: number) => ({
   initial: { opacity: 0, y: 12 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, ease, delay },
+  transition: { duration: 0.4, ease, delay },
 });
 
 export default function Hero() {
@@ -67,7 +67,7 @@ export default function Hero() {
                 {sobrenome.slice(1)}
               </span>
             </h1>
-            <p className="mt-5 text-right text-xs tracking-[0.18em] whitespace-nowrap uppercase sm:text-base">
+            <p className="mt-5 text-right text-xs tracking-[0.18em] whitespace-nowrap uppercase sm:text-sm">
               <span className="sr-only">{[antes, palavras[0], depois].filter(Boolean).join(" ")}</span>
               <span aria-hidden>
                 {antes} <PalavraAnimada key={idioma} palavras={palavras} aDireita={!!depois} /> {depois}
@@ -75,7 +75,7 @@ export default function Hero() {
             </p>
           </m.div>
 
-          <m.p {...entrada(0.1)} className="mt-10 max-w-sm text-center text-base leading-relaxed text-balance text-muted md:max-w-md md:text-lg">
+          <m.p {...entrada(0.1)} className="mt-10 max-w-sm text-center text-base leading-relaxed text-balance text-muted">
             {frase}
           </m.p>
 

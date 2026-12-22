@@ -3,6 +3,7 @@ import { Globe, Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useIdioma } from "../context/LanguageContext";
 import type { Tema } from "../hooks/useTheme";
+import Logo from "./Logo";
 
 const classeIcone =
   "inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-full text-muted transition-colors hover:text-fg";
@@ -81,11 +82,10 @@ export default function Navbar({ tema, alternarTema }: { tema: Tema; alternarTem
             href="#topo"
             onClick={() => setAberto(false)}
             aria-label={p.ui.irAoInicio}
-            className="grid size-11 place-items-center md:justify-self-start"
+            className="flex h-11 min-w-11 items-center justify-center gap-2.5 md:justify-self-start"
           >
-            <span className="grid size-9 place-items-center rounded-md border border-border-strong bg-surface font-mono text-xs font-medium text-fg">
-              {p.iniciais}
-            </span>
+            <Logo />
+            <span className="hidden font-display text-base font-semibold tracking-tight md:inline">{p.nome}</span>
           </a>
 
           <ul className="hidden items-center gap-2 md:flex">

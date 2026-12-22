@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import Contato from "./Contato";
-import Processo from "./Processo";
 import Projetos from "./projetos/Projetos";
 import Sobre from "./Sobre";
 import Stack from "./Stack";
@@ -20,7 +19,6 @@ export default function Abaixo() {
       <Sobre />
       <Stack />
       <Projetos />
-      <Processo />
       <Contato />
     </>
   );

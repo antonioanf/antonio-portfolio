@@ -7,27 +7,27 @@ export default function Contato() {
   const { titulo, frase, escolha, canais } = p.contato;
 
   return (
-    <section id="contato" className="tema-invertido bg-bg py-24 text-fg md:py-32">
+    <section id="contato" className="tema-invertido bg-bg py-20 text-fg md:py-28">
       <Container>
         <SectionHeader numero="04" rotulo={p.navegacao[3].rotulo} titulo={titulo} className="mb-6" />
         <Reveal>
-          <p className="max-w-md text-base leading-relaxed text-muted md:text-lg">{frase}</p>
+          <p className="max-w-md text-base leading-relaxed text-muted">{frase}</p>
 
           <h3 className="mt-14 mb-5 font-mono text-xs tracking-[0.15em] text-muted uppercase">{escolha}</h3>
-          <ul className="border-t border-border-strong">
+          <ul className="border-t border-border">
             {canais
               .filter((c) => c.valor && c.href)
               .map((c, i) => {
                 const abreAba = !c.href.startsWith("mailto:");
                 return (
-                  <li key={c.id} className="border-b border-border-strong">
+                  <li key={c.id} className="border-b border-border">
                     <a href={c.href} {...(abreAba ? externo : {})} className="group flex items-center gap-5 py-5 md:gap-8">
                       <span aria-hidden className="font-mono text-xs text-muted">
                         0{i + 1}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block text-lg font-bold transition-colors group-hover:text-accent">{c.rotulo}</span>
-                        <span className="mt-0.5 block font-mono text-xs break-all text-muted md:text-sm">{c.valor}</span>
+                        <span className="block text-base font-bold transition-colors group-hover:text-accent">{c.rotulo}</span>
+                        <span className="mt-0.5 block font-mono text-xs break-all text-muted">{c.valor}</span>
                         {abreAba && <span className="sr-only"> {p.ui.novaAba}</span>}
                       </span>
                       <ArrowUpRight

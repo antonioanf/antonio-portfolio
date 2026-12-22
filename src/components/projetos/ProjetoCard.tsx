@@ -1,40 +1,73 @@
 import { ArrowUpRight } from "lucide-react";
 import { useIdioma } from "../../context/LanguageContext";
 import type { Projeto } from "../../data/perfil";
-import { comNome, type Traduzido } from "../../data/traducao";
+import type { Traduzido } from "../../data/traducao";
 import { GithubIcon } from "../icons";
-import { externo } from "../ui";
-import { ImagemProjeto } from "./Mockup";
+import { Botao, externo, Reveal } from "../ui";
+import Carrossel from "./Carrossel";
+import ImagemProjeto from "./ImagemProjeto";
 
-const classeIcone = "grid size-11 place-items-center rounded-full text-muted transition-colors hover:text-accent";
-
-export default function ProjetoCard({ projeto }: { projeto: Traduzido<Projeto> }) {
+export default function ProjetoCard({ projeto, invertido }: { projeto: Traduzido<Projeto>; invertido: boolean }) {
   const { ui } = useIdioma().p;
-  const { titulo, descricao, imagem, linkSite, linkCodigo } = projeto;
+  const { titulo, categoria, ano, descricao, tecnologias, imagem, linkSite, linkCodigo, exemplos } = projeto;
+  const complemento = (
+    <span className="sr-only">
+      {titulo} {ui.novaAba}
+    </span>
+  );
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-border">
-      <div className="aspect-[16/10] border-b border-border bg-surface-2">
-        <ImagemProjeto src={imagem} titulo={titulo} className="object-left" />
-      </div>
-      <div className="flex items-center gap-2 py-3 pr-2 pl-4">
-        <div className="min-w-0 flex-1">
-          <h4 className="font-medium">{titulo}</h4>
-          <p className="mt-0.5 text-sm text-muted">{descricao}</p>
-        </div>
-        <div className="flex shrink-0">
-          {linkCodigo && (
-            <a href={linkCodigo} {...externo} aria-label={`${comNome(ui.codigoDe, titulo)} ${ui.novaAba}`} className={classeIcone}>
-              <GithubIcon />
-            </a>
-          )}
-          {linkSite && (
-            <a href={linkSite} {...externo} aria-label={`${comNome(ui.verSiteDe, titulo)} ${ui.novaAba}`} className={classeIcone}>
-              <ArrowUpRight size={20} aria-hidden />
-            </a>
+    <Reveal>
+      <article className="grid gap-5 lg:grid-cols-2 lg:items-center lg:gap-16">
+        <div className={`min-w-0 ${invertido ? "lg:order-2" : ""}`}>
+          {exemplos ? (
+            <Carrossel titulo={titulo} exemplos={exemplos} />
+          ) : (
+            <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-surface">
+              <ImagemProjeto src={imagem} titulo={titulo} />
+            </div>
           )}
         </div>
-      </div>
-    </article>
+
+        <div className="min-w-0">
+          <p className="font-mono text-xs text-muted">
+            {categoria} · {ano}
+          </p>
+          <h3 className="mt-2 font-display text-2xl font-bold tracking-tight">{titulo}</h3>
+          <p className="mt-2 text-sm leading-relaxed tracking-tight text-muted sm:max-w-md sm:text-base sm:tracking-normal">{descricao}</p>
+
+          <ul aria-label={ui.tecnologias} className="mt-4 flex flex-wrap gap-1.5">
+            {tecnologias.map((t) => (
+              <li key={t} className="rounded-full border border-border bg-surface px-2.5 py-1 text-xs text-muted">
+                {t}
+              </li>
+            ))}
+          </ul>
+
+          {(linkSite || linkCodigo) && (
+            <div className="mt-5 flex flex-wrap items-center gap-5">
+              {linkSite && (
+                <Botao href={linkSite} {...externo}>
+                  {ui.verSite}
+                  <ArrowUpRight size={16} aria-hidden />
+                  {complemento}
+                </Botao>
+              )}
+              {linkCodigo && (
+                <a
+                  href={linkCodigo}
+                  {...externo}
+                  className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-fg"
+                >
+                  <GithubIcon width={16} height={16} />
+                  {ui.codigo}
+                  {complemento}
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+      </article>
+    </Reveal>
   );
 }
