@@ -1,27 +1,24 @@
+import simbolo from "../data/simbolo.json";
+
 type LogoProps = { className?: string };
 
-/*
- * Monograma "AA": dois "A" sem a barra tradicional que dividem a perna central (em azul).
- * O mesmo desenho está em public/favicon.svg e nos ícones do app.
+/**
+ * LogoA (em uso): um "A" em dois blocos sólidos, separados por um corte diagonal.
+ * O desenho fica em src/data/simbolo.json, de onde saem também os ícones (npm run icones).
  */
-
-/** Variação A (em uso): o segundo "A" passa por trás da perna direita do primeiro. */
 export function LogoA({ className = "w-7" }: LogoProps) {
   return (
-    <svg viewBox="0 0 29.4 20" fill="currentColor" aria-hidden className={className}>
-      <path d="M0 20 9 0h3.4l-9 20Z" />
-      <path d="M17 0h3.4l9 20H26L18.7 3.78 17 7.56 15.3 3.78Z" />
-      <path d="M9 0h3.4l9 20H18Z" fill="var(--accent)" />
+    <svg viewBox={`0 0 ${simbolo.largura} ${simbolo.altura}`} aria-hidden className={`fill-accent ${className}`}>
+      <path d={simbolo.caminho} />
     </svg>
   );
 }
 
-/** Variação B (alternativa): dois "A" espelhados, com a perna central na vertical e uma barra única. */
+/** LogoB (alternativa): bloco único, com o corte diagonal abrindo o vão interno. */
 export function LogoB({ className = "w-7" }: LogoProps) {
   return (
-    <svg viewBox="0 0 28 20" fill="none" strokeWidth={3} strokeMiterlimit={10} aria-hidden className={className}>
-      <path d="M2 23 14 2 26 23M6 14.5H22" stroke="currentColor" />
-      <path d="M14 4V20" stroke="var(--accent)" />
+    <svg viewBox="0 0 22 20" aria-hidden className={`fill-accent ${className}`}>
+      <path d="M8 0h6L9.2 12h3.6l2.5-6.25L22 20h-6.8l-1.1-3H7.2L6 20H0Z" />
     </svg>
   );
 }

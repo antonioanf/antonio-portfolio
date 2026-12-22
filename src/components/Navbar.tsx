@@ -6,7 +6,7 @@ import type { Tema } from "../hooks/useTheme";
 import Logo from "./Logo";
 
 const classeIcone =
-  "inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-full text-muted transition-colors hover:text-fg";
+  "inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-full text-fg transition-colors hover:text-muted";
 
 export default function Navbar({ tema, alternarTema }: { tema: Tema; alternarTema: () => void }) {
   const { p, alternarIdioma } = useIdioma();
@@ -60,7 +60,7 @@ export default function Navbar({ tema, alternarTema }: { tema: Tema; alternarTem
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
-          rolou && !aberto ? "border-border bg-bg/80 backdrop-blur-md" : "border-transparent"
+          rolou && !aberto ? "border-border bg-bg" : "border-transparent"
         }`}
       >
         <nav
@@ -75,7 +75,7 @@ export default function Navbar({ tema, alternarTema }: { tema: Tema; alternarTem
             aria-label={aberto ? p.ui.fecharMenu : p.ui.abrirMenu}
             className="grid size-11 place-items-center rounded-full text-fg md:hidden"
           >
-            {aberto ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
+            {aberto ? <X size={24} strokeWidth={1.5} aria-hidden /> : <Menu size={24} strokeWidth={1.5} aria-hidden />}
           </button>
 
           <a
@@ -84,7 +84,7 @@ export default function Navbar({ tema, alternarTema }: { tema: Tema; alternarTem
             aria-label={p.ui.irAoInicio}
             className="flex h-11 min-w-11 items-center justify-center gap-2.5 md:justify-self-start"
           >
-            <Logo />
+            <Logo className="w-[30px] md:w-7" />
             <span className="hidden font-display text-base font-semibold tracking-tight md:inline">{p.nome}</span>
           </a>
 
@@ -106,7 +106,7 @@ export default function Navbar({ tema, alternarTema }: { tema: Tema; alternarTem
 
           <div className="flex items-center justify-self-end">
             <button type="button" onClick={alternarIdioma} aria-label={p.ui.trocarIdioma} className={`${classeIcone} px-2`}>
-              <Globe size={18} aria-hidden />
+              <Globe size={20} strokeWidth={1.5} aria-hidden />
               <span className="font-mono text-xs font-medium">{p.ui.outroIdioma}</span>
             </button>
             <button
@@ -115,13 +115,13 @@ export default function Navbar({ tema, alternarTema }: { tema: Tema; alternarTem
               aria-label={tema === "dark" ? p.ui.temaClaro : p.ui.temaEscuro}
               className={classeIcone}
             >
-              {tema === "dark" ? <Sun size={18} aria-hidden /> : <Moon size={18} aria-hidden />}
+              {tema === "dark" ? <Sun size={20} strokeWidth={1.5} aria-hidden /> : <Moon size={20} strokeWidth={1.5} aria-hidden />}
             </button>
           </div>
         </nav>
       </header>
 
-      {/* Fora do <header>: o blur dele prenderia o "fixed" do menu à altura da barra */}
+      {/* Fica atrás do <header>, que continua mostrando o X, o símbolo, o idioma e o tema */}
       <AnimatePresence>
         {aberto && (
           <m.div
@@ -140,7 +140,7 @@ export default function Navbar({ tema, alternarTema }: { tema: Tema; alternarTem
                     onClick={() => setAberto(false)}
                     className="flex items-baseline gap-5 py-4 font-display text-5xl font-bold tracking-[-0.045em]"
                   >
-                    <span className="font-mono text-xs font-normal tracking-widest text-accent">0{i + 1}</span>
+                    <span className="font-mono text-xs font-normal tracking-widest text-muted">0{i + 1}</span>
                     {n.rotulo}
                   </a>
                 </li>

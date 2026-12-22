@@ -72,6 +72,12 @@ As imagens ficam em [`public/assets/`](public/assets/) e são referenciadas como
 Outros arquivos em `public/`: `favicon.svg`, `favicon.ico`, `icons/` (ícones do app), `og-image.png`
 (imagem 1200×630 que aparece ao compartilhar o link), `manifest.json`, `robots.txt` e `sitemap.xml`.
 
+## Logo e ícones
+
+O símbolo está em `src/data/simbolo.json`. Depois de mudar o desenho, rode `npm run icones` para refazer o favicon,
+os ícones do app e a `og-image.png`, e aumente o `?v=2` em `index.html` e `public/manifest.json` para os celulares
+não mostrarem o ícone antigo.
+
 ## Publicando na Vercel
 
 1. Envie o projeto para o GitHub (`git push`).
@@ -89,6 +95,7 @@ Outros arquivos em `public/`: `favicon.svg`, `favicon.ico`, `icons/` (ícones do
 ```
 src/
 ├── data/perfil.ts              ← todo o conteúdo (PT e EN)
+├── data/simbolo.json           ← desenho do símbolo (site e ícones)
 ├── data/traducao.ts            ← tipos e função que escolhe o idioma
 ├── context/LanguageContext.tsx ← idioma atual, salvo no navegador
 ├── hooks/useTheme.ts           ← tema claro/escuro
@@ -97,7 +104,7 @@ src/
 │   ├── Navbar.tsx · Hero.tsx · Marquee.tsx
 │   ├── Sobre.tsx · Stack.tsx · Contato.tsx · Footer.tsx
 │   ├── Abaixo.tsx              ← agrupa as seções carregadas sob demanda
-│   ├── Logo.tsx                ← símbolo AA (LogoA em uso, LogoB alternativa)
+│   ├── Logo.tsx                ← símbolo (LogoA em uso, LogoB alternativa)
 │   ├── icons.tsx               ← ícone do GitHub
 │   └── projetos/               ← Projetos, ProjetoCard, Carrossel, ImagemProjeto
 ├── index.css                   ← tema (cores em CSS variables) e efeitos

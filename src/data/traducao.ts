@@ -3,7 +3,7 @@ export type Idioma = "pt" | "en";
 /** Um valor escrito nos dois idiomas. */
 export type Bilingue<T = string> = { pt: T; en: T };
 
-/** Título de seção em duas linhas: a primeira em destaque, a segunda em cinza. */
+/** Título de seção em duas linhas. */
 export type Titulo = [linha1: string, linha2: string];
 
 /** O mesmo formato de T, com cada { pt, en } trocado pelo valor de um só idioma. */

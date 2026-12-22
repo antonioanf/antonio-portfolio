@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -4.7 29.4 29.4">
-  <style>path{fill:#0a0a0b}@media(prefers-color-scheme:dark){path{fill:#fafafa}}.c{fill:#2563eb}</style>
-  <path d="M0 20 9 0h3.4l-9 20Z"/>
-  <path d="M17 0h3.4l9 20H26L18.7 3.78 17 7.56 15.3 3.78Z"/>
-  <path class="c" d="M9 0h3.4l9 20H18Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#09090b"/><path fill="#2563eb" transform="translate(4.480 5.527) scale(1.0473)" d="M8 0h6L6 20H0ZM14.8 2 22 20H16L11.8 9.5Z"/></svg>

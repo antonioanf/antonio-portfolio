@@ -50,7 +50,7 @@ export default function Carrossel({ titulo, exemplos }: { titulo: string; exempl
 
       <div aria-hidden className="mt-2 flex justify-center gap-2 sm:hidden">
         {exemplos.map((ex, i) => (
-          <span key={ex.href} className={`size-1.5 rounded-full transition-colors ${i === ativo ? "bg-accent" : "bg-border"}`} />
+          <span key={ex.href} className={`size-1.5 rounded-full transition-colors ${i === ativo ? "bg-fg" : "bg-border"}`} />
         ))}
       </div>
     </div>

@@ -1,4 +1,5 @@
 import { useIdioma } from "../context/LanguageContext";
+import Logo from "./Logo";
 import { Container, externo, TituloDuplo } from "./ui";
 
 export default function Footer() {
@@ -18,7 +19,10 @@ export default function Footer() {
 
         <div className="mt-12 grid gap-10 rounded-2xl border border-border p-6 md:mt-16 md:grid-cols-2 md:p-10">
           <div>
-            <p className="font-display text-base font-bold uppercase">{p.nome}</p>
+            <p className="flex items-center gap-3 font-display text-base font-bold uppercase">
+              <Logo />
+              {p.nome}
+            </p>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">{frase}</p>
           </div>
           <nav aria-label={p.ui.menuRodape} className="grid grid-cols-2 gap-6">

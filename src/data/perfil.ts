@@ -293,11 +293,15 @@ export const perfil = {
   hero: {
     /** A palavra animada fica entre `antes` e `depois` (a ordem muda em inglês). */
     antes: { pt: "Desenvolvedor", en: "" },
-    palavras: { pt: ["web", "de software", "de sites"], en: ["web", "software", "website"] },
+    cargos: { pt: ["web", "de software", "de sites"], en: ["web", "software", "website"] },
     depois: { pt: "", en: "developer" },
+    /** Frase com a palavra que troca dentro da caixa. */
+    transformo: { pt: "Transformo ideias em", en: "I turn ideas into" },
+    entregas: { pt: ["sites", "sistemas", "aplicações"], en: ["websites", "systems", "applications"] },
+    /** No máximo 2 linhas no celular. */
     frase: {
-      pt: "Transformo ideias em experiências digitais, do conceito à entrega.",
-      en: "I turn ideas into digital experiences, from concept to delivery.",
+      pt: "Experiências digitais modernas, do conceito à entrega.",
+      en: "Modern digital experiences, from concept to delivery.",
     },
     verProjetos: { pt: "Ver projetos", en: "View projects" },
     entrarEmContato: { pt: "Entrar em contato", en: "Get in touch" },

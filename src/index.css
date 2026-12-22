@@ -2,7 +2,10 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Paleta única do site: use só estas cores. */
+/*
+ * Paleta única do site. Texto é sempre --fg ou --muted, sem opacidade.
+ * --accent: só no símbolo, links, rótulos de seção e botão principal.
+ */
 :root {
   --accent: #2563eb;
   --accent-hover: #1d4ed8;
@@ -14,7 +17,7 @@
   --bg: #ffffff;
   --surface: #f4f4f5;
   --border: #e4e4e7;
-  --text: #0a0a0b;
+  --fg: #09090b;
   --muted: #52525b;
   color-scheme: light;
 }
@@ -23,10 +26,10 @@
 .dark,
 :root:not(.dark) .tema-invertido,
 .tema-escuro {
-  --bg: #0a0a0b;
-  --surface: #121214;
-  --border: #232327;
-  --text: #fafafa;
+  --bg: #09090b;
+  --surface: #111113;
+  --border: #27272a;
+  --fg: #fafafa;
   --muted: #a1a1aa;
   color-scheme: dark;
 }
@@ -36,7 +39,7 @@
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-border: var(--border);
-  --color-fg: var(--text);
+  --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
@@ -63,7 +66,7 @@
   }
   body {
     background: var(--bg);
-    color: var(--text);
+    color: var(--fg);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -71,33 +74,15 @@
     transition: background-color 0.2s ease, color 0.2s ease;
   }
   ::selection {
-    background: var(--accent);
-    color: #fff;
+    background: var(--fg);
+    color: var(--bg);
   }
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--fg);
     outline-offset: 3px;
     border-radius: 4px;
   }
   button { cursor: pointer; }
-}
-
-/* Linhas diagonais finas do hero, sumindo nas bordas */
-.bg-diagonal {
-  background-image: repeating-linear-gradient(-45deg, var(--border) 0 1px, transparent 1px 32px);
-  opacity: 0.6;
-  mask-image: radial-gradient(ellipse 80% 65% at 50% 45%, #000 20%, transparent 90%);
-}
-
-/* Grade sutil da seção Criação, sumindo nas bordas */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, var(--border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-  background-size: 40px 40px;
-  background-position: center;
-  opacity: 0.5;
-  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 30%, transparent 100%);
 }
 
 .marquee-track:hover { animation-play-state: paused; }

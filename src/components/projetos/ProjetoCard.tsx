@@ -38,7 +38,7 @@ export default function ProjetoCard({ projeto, invertido }: { projeto: Traduzido
 
           <ul aria-label={ui.tecnologias} className="mt-4 flex flex-wrap gap-1.5">
             {tecnologias.map((t) => (
-              <li key={t} className="rounded-full border border-border bg-surface px-2.5 py-1 text-xs text-muted">
+              <li key={t} className="rounded-full border border-border px-2.5 py-1 text-xs text-muted">
                 {t}
               </li>
             ))}

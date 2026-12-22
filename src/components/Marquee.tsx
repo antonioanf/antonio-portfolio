@@ -22,7 +22,7 @@ export default function Marquee() {
   );
 
   return (
-    <section aria-label={p.ui.tecnologiasQueUso} className="flex h-12 items-center border-y border-border bg-surface text-muted">
+    <section aria-label={p.ui.tecnologiasQueUso} className="flex h-12 items-center border-y border-border text-muted">
       {/* Com movimento reduzido a faixa fica parada e pode ser arrastada */}
       <div className="min-w-0 flex-1 overflow-hidden motion-reduce:overflow-x-auto">
         <div
