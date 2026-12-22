@@ -334,6 +334,15 @@ export const perfil = {
     antes: { pt: "Desenvolvedor", en: "" },
     cargos: { pt: ["de software", "web", "de sites"], en: ["software", "web", "website"] },
     depois: { pt: "", en: "developer" },
+    /** Abaixo do nome; `palavras` troca dentro da caixa. */
+    chamada: {
+      antes: { pt: "Soluções em", en: "Solutions in" },
+      palavras: { pt: ["software", "sites", "sistemas web", "aplicativos"], en: ["software", "websites", "web systems", "apps"] },
+      frase: {
+        pt: "Tecnologia sob medida para o seu negócio crescer e ser encontrado.",
+        en: "Tailored technology to help your business grow and be found.",
+      },
+    },
   },
 
   marquee,

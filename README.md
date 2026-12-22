@@ -26,7 +26,7 @@ Nomes próprios, tecnologias e links têm um valor só.
 | Nome e cargo (título da aba) | `nome`, `cargo` |
 | Descrição para buscadores | `descricaoSite` (e as tags do `index.html`) |
 | Itens do menu | `navegacao` |
-| Cargo e palavra animada do topo | `hero` |
+| Cargo, chamada e palavras animadas do topo | `hero` |
 | Seção Sobre: textos, números e linha do tempo | `sobre` |
 | Seção Serviços | `servicos` (cards: lista `listaServicos`; chips: lista `stack`) |
 | Projetos | `projetos.lista` (lista `projetos`, na ordem em que aparecem) |
@@ -74,8 +74,8 @@ Outros arquivos em `public/`: `favicon.svg`, `favicon.ico`, `icons/` (ícones do
 
 ## Logo e ícones
 
-O símbolo "AA" está em `src/components/Logo.tsx` (site) e em `scripts/gerar-icones.mjs` (favicon, ícones do app e `og-image.png`): ao mudar um, mude o outro. Depois, rode `npm run icones` para refazer o favicon,
-os ícones do app e a `og-image.png`. Troque também `VERSAO` no script e os nomes `-v3` em `index.html` e
+O "A" está em `src/data/letraA.json` e é o mesmo na logo, no hero, no favicon e nos ícones do app. Depois de mudar o desenho, rode `npm run icones` para refazer o favicon,
+os ícones do app e a `og-image.png`. Troque também `VERSAO` no script e os nomes `-v4` em `index.html` e
 `public/manifest.json`: o Android guarda o ícone em cache pelo nome do arquivo.
 
 ## Publicando na Vercel
@@ -95,9 +95,11 @@ os ícones do app e a `og-image.png`. Troque também `VERSAO` no script e os nom
 ```
 src/
 ├── data/perfil.ts              ← todo o conteúdo (PT e EN)
+├── data/letraA.json            ← desenho do "A" (logo, hero e ícones)
 ├── data/traducao.ts            ← tipos e função que escolhe o idioma
 ├── context/LanguageContext.tsx ← idioma atual, salvo no navegador
 ├── hooks/useTheme.ts           ← tema claro/escuro
+├── hooks/useAjusteTexto.ts     ← tamanho do nome no hero
 ├── components/
 │   ├── ui.tsx                  ← Container, Reveal, TituloDuplo, SectionHeader, Botao
 │   ├── Navbar.tsx · Hero.tsx

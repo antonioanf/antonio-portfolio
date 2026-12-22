@@ -18,6 +18,8 @@
   --border: #e4e4e7;
   --fg: #09090b;
   --muted: #52525b;
+  --caixa: #f4f4f5;
+  --caixa-borda: #e4e4e7;
   color-scheme: light;
 }
 
@@ -29,6 +31,8 @@
   --border: #1f1f23;
   --fg: #fafafa;
   --muted: #a1a1aa;
+  --caixa: #111113;
+  --caixa-borda: #27272a;
   color-scheme: dark;
 }
 
@@ -38,6 +42,9 @@
   --color-border: var(--border);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
+  /* Só na caixa da palavra animada do hero */
+  --color-caixa: var(--caixa);
+  --color-caixa-borda: var(--caixa-borda);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
 }

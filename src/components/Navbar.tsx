@@ -86,23 +86,13 @@ export default function Navbar({ tema, alternarTema }: { tema: Tema; alternarTem
             {aberto ? <X size={20} strokeWidth={1.5} aria-hidden /> : <Menu size={20} strokeWidth={1.5} aria-hidden />}
           </button>
 
-          <a
-            href="#topo"
-            onClick={() => setAberto(false)}
-            aria-label={p.ui.irAoInicio}
-            className="flex h-11 min-w-11 items-center justify-center gap-2.5 md:justify-self-start"
-          >
-            <Logo />
-            <span className="hidden font-display text-base font-semibold tracking-[-0.01em] md:inline">{p.nome}</span>
-          </a>
-
-          <ul className="hidden items-center md:flex lg:gap-2">
+          <ul className="-ml-2 hidden items-center md:flex lg:-ml-3 lg:gap-1">
             {p.navegacao.map((n) => (
               <li key={n.id}>
                 <a
                   href={`#${n.id}`}
                   aria-current={ativa === n.id ? "true" : undefined}
-                  className={`inline-flex h-11 items-center px-2.5 text-sm transition-colors lg:px-3 ${
+                  className={`inline-flex h-11 items-center px-2 text-sm transition-colors lg:px-3 ${
                     ativa === n.id ? "text-fg" : "text-muted hover:text-fg"
                   }`}
                 >
@@ -111,6 +101,16 @@ export default function Navbar({ tema, alternarTema }: { tema: Tema; alternarTem
               </li>
             ))}
           </ul>
+
+          <a
+            href="#topo"
+            onClick={() => setAberto(false)}
+            aria-label={p.ui.irAoInicio}
+            className="flex h-11 min-w-11 items-center justify-center gap-2.5"
+          >
+            <Logo />
+            <span className="hidden font-display text-base font-semibold tracking-[-0.01em] lg:inline">{p.nome}</span>
+          </a>
 
           <div className="flex items-center justify-self-end md:-mr-3">
             <button type="button" onClick={alternarIdioma} aria-label={p.ui.trocarIdioma} className={`${classeIcone} px-2`}>

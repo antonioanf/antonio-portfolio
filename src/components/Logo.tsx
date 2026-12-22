@@ -1,26 +1,24 @@
-type LogoProps = { size?: number; className?: string };
+import letraA from "../data/letraA.json";
 
-/** Símbolo "AA" unido pela barra azul. O mesmo desenho está em scripts/gerar-icones.mjs (favicon e ícones do app). */
-export default function Logo({ size = 28, className = "" }: LogoProps) {
+/** Espaço entre os dois "A": eles nunca se encostam. */
+const VAO = 24;
+const LARGURA = letraA.largura * 2 + VAO;
+
+type LogoProps = { /** Altura em px; a largura é o dobro. */ size?: number; className?: string };
+
+/** Dois "A" iguais ao do hero: o primeiro na cor do texto, o segundo em azul. */
+export default function Logo({ size = 24, className = "" }: LogoProps) {
   return (
     <svg
-      viewBox="0 0 64 64"
-      xmlns="http://www.w3.org/2000/svg"
+      viewBox={`0 0 ${LARGURA} ${letraA.altura}`}
       role="img"
       aria-label="Antonio Angelo"
-      width={size}
+      width={(size * LARGURA) / letraA.altura}
       height={size}
       className={`shrink-0 ${className}`}
     >
-      <path
-        d="M6 52 L18 12 L30 52 M34 52 L46 12 L58 52"
-        stroke="currentColor"
-        strokeWidth={6.5}
-        fill="none"
-        strokeLinejoin="miter"
-        strokeMiterlimit={10}
-      />
-      <path d="M10 38 H54" stroke="#2563eb" strokeWidth={6.5} />
+      <path d={letraA.desenho} className="fill-fg" />
+      <path d={letraA.desenho} transform={`translate(${letraA.largura + VAO})`} className="fill-accent" />
     </svg>
   );
 }
