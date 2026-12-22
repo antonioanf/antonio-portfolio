@@ -15,7 +15,7 @@ export default function Servicos() {
   const { titulo, lista } = p.servicos;
 
   return (
-    <Secao id="servicos" className="min-h-svh overflow-x-clip md:min-h-0">
+    <Secao id="servicos" malha="tracos" className="min-h-svh overflow-x-clip md:min-h-0">
       <Container>
         <SectionHeader rotulo={p.navegacao[2].rotulo} titulo={titulo} linha2Suave />
 

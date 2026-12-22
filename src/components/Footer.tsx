@@ -13,7 +13,7 @@ export default function Footer() {
   const redes = p.contato.canais.filter((c) => (c.id === "linkedin" || c.id === "github") && c.href);
 
   return (
-    <footer className="tema-escuro border-t border-border bg-bg py-24 dark:bg-transparent text-fg md:py-32">
+    <footer className="tema-escuro border-t border-border bg-bg py-24 text-fg md:py-32">
       <Container>
         <TituloDuplo linhas={titulo} />
 

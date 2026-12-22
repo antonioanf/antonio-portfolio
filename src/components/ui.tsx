@@ -1,6 +1,7 @@
 import { m } from "framer-motion";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import type { Titulo } from "../data/traducao";
+import Malha, { type TipoMalha } from "./Malha";
 
 export const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -45,20 +46,21 @@ function Divisor() {
   );
 }
 
-/** Seção com divisor no topo. `alternada`: um tom acima do fundo da página, translúcido para o fundo animado aparecer. */
+/** Seção de fundo sólido, com divisor no topo e grade ou traços atrás do conteúdo. */
 export function Secao({
   id,
-  alternada = false,
+  malha,
   className = "",
   children,
 }: {
   id: string;
-  alternada?: boolean;
+  malha: TipoMalha;
   className?: string;
   children: ReactNode;
 }) {
   return (
-    <section id={id} className={`relative py-24 md:py-32 ${alternada ? "bg-veu" : ""} ${className}`}>
+    <section id={id} className={`relative isolate bg-bg py-24 md:py-32 ${className}`}>
+      <Malha tipo={malha} />
       <Divisor />
       {children}
     </section>

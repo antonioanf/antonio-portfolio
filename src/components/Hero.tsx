@@ -81,6 +81,28 @@ function MarcaDagua() {
   );
 }
 
+/** Duas manchas azuis que se movem devagar. O desfoque fica no filho: é desenhado uma vez, e só a camada de fora se move. */
+function Aurora() {
+  // Aba em segundo plano: a classe pausa as animações contínuas do site (index.css)
+  useEffect(() => {
+    const aoMudar = () => document.documentElement.classList.toggle("aba-oculta", document.hidden);
+    aoMudar();
+    document.addEventListener("visibilitychange", aoMudar);
+    return () => document.removeEventListener("visibilitychange", aoMudar);
+  }, []);
+
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+      <div className="aurora aurora-1">
+        <div />
+      </div>
+      <div className="aurora aurora-2">
+        <div />
+      </div>
+    </div>
+  );
+}
+
 /** Entrada de baixo para cima, em sequência, uma vez só. */
 const entrada = (ordem: number) => ({
   initial: { opacity: 0, y: 28 },
@@ -102,7 +124,10 @@ export default function Hero() {
       id="topo"
       className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden pt-20 pb-24 md:pb-16"
     >
+      <Aurora />
       <MarcaDagua />
+      {/* O azul some antes da seção Sobre */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-2/5 bg-linear-to-t from-bg to-transparent" />
 
       <Container>
         <div ref={bloco}>

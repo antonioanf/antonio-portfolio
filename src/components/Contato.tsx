@@ -7,8 +7,7 @@ export default function Contato() {
   const { titulo, frase, escolha, canais } = p.contato;
 
   return (
-    <Secao id="contato" className="tema-invertido isolate min-h-svh bg-bg text-fg md:min-h-0">
-      <div aria-hidden className="malha-pontos malha-centro absolute inset-0 -z-1" />
+    <Secao id="contato" malha="tracos" className="min-h-svh md:min-h-0">
       <Container className="grid gap-12 lg:grid-cols-12 lg:gap-x-8">
         <div className="lg:col-span-6">
           <SectionHeader inteiro rotulo={p.navegacao[4].rotulo} titulo={titulo} className="mb-6" />

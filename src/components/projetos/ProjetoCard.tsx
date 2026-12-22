@@ -62,19 +62,14 @@ export default function ProjetoCard({ projeto, indice }: { projeto: Traduzido<Pr
       </m.div>
 
       <div className={`min-w-0 lg:col-span-5 ${invertido ? "lg:pr-8" : "lg:pl-8"}`}>
-        <div className="flex items-start gap-4 md:gap-5">
-          <span aria-hidden className="font-display text-5xl leading-[0.8] font-bold tracking-tight text-moldura md:text-6xl md:leading-[0.8]">
-            {String(indice + 1).padStart(2, "0")}
-          </span>
-          <h3 className="min-w-0 font-display text-2xl leading-tight font-semibold tracking-tight text-balance md:text-4xl md:leading-tight">
-            {titulo}
-          </h3>
-        </div>
+        <h3 className="font-display text-2xl leading-tight font-semibold tracking-tight text-balance md:text-4xl md:leading-tight">
+          {titulo}
+        </h3>
         <p className="mt-4 max-w-md text-base leading-relaxed text-muted">{descricao}</p>
 
         <dl className="mt-6 flex justify-between gap-x-4 border-y border-border py-4 text-xs">
           {metadados.map((d) => (
-            <div key={d.rotulo}>
+            <div key={d.rotulo} className="not-last:shrink-0">
               <dt className="tracking-wider text-muted uppercase">{d.rotulo}</dt>
               <dd className="mt-1.5 leading-snug text-fg">{d.valor}</dd>
             </div>

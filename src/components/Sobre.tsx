@@ -6,7 +6,7 @@ export default function Sobre() {
   const { titulo, subtitulo, paragrafos, numeros, trajetoriaTitulo, trajetoria, baixarCurriculo } = p.sobre;
 
   return (
-    <Secao id="sobre" alternada className="min-h-svh md:min-h-0">
+    <Secao id="sobre" malha="grade" className="min-h-svh md:min-h-0">
       <Container>
         <SectionHeader rotulo={p.navegacao[1].rotulo} titulo={titulo} />
 
@@ -48,7 +48,7 @@ export default function Sobre() {
                 <li key={t.titulo} className="relative pb-6 pl-6 last:pb-0">
                   <span
                     aria-hidden
-                    className={`absolute top-1 -left-[4.5px] size-2 rounded-full ${i === 0 ? "bg-fg" : "bg-border"}`}
+                    className={`absolute top-1 -left-[4.5px] size-2 rounded-full ring-4 ring-bg ${i === 0 ? "bg-fg" : "bg-border"}`}
                   />
                   <p className="font-mono text-xs text-muted">
                     {t.periodo}

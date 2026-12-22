@@ -157,7 +157,7 @@ const projetos: Projeto[] = [
     titulo: "Sistema Grupo Klér Carvalho",
     tipo: { pt: "Site + painel", en: "Website + dashboard" },
     ano: "2026",
-    funcao: { pt: "Front-end e design", en: "Front-end & design" },
+    funcao: { pt: "Full stack (front-end e back-end)", en: "Full stack (front-end & back-end)" },
     descricao: {
       pt: "Site da empresa e área de gestão para um grupo de eventos e premiações.",
       en: "Company website and management area for an events and awards group.",
@@ -172,7 +172,7 @@ const projetos: Projeto[] = [
     titulo: "CIDUP",
     tipo: { pt: "Plataforma web", en: "Web platform" },
     ano: "2026",
-    funcao: { pt: "Front-end (em equipe)", en: "Front-end (team)" },
+    funcao: { pt: "Full stack (em equipe)", en: "Full stack (team)" },
     descricao: {
       pt: "Moradores registram problemas da cidade e acompanham tudo em contato com os órgãos públicos.",
       en: "Residents report city problems and follow them up in touch with public agencies.",
@@ -187,7 +187,7 @@ const projetos: Projeto[] = [
     titulo: "Convites Interativos",
     tipo: { pt: "Freelance", en: "Freelance" },
     ano: "2026",
-    funcao: { pt: "Design e desenvolvimento", en: "Design & development" },
+    funcao: { pt: "Design e front-end", en: "Design & front-end" },
     descricao: {
       pt: "Convites digitais com animações e confirmação de presença pelo WhatsApp.",
       en: "Digital invitations with animations and RSVP via WhatsApp.",
@@ -371,8 +371,6 @@ export const perfil = {
 
   projetos: {
     titulo: titulo(["Trabalhos", "selecionados."], ["Selected", "work."]),
-    /** Vem depois do número de projetos visíveis. */
-    contador: { pt: "projetos", en: "projects" },
     rotulos: {
       tipo: { pt: "Tipo", en: "Type" },
       ano: { pt: "Ano", en: "Year" },
