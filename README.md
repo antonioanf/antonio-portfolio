@@ -27,9 +27,8 @@ Nomes próprios, tecnologias e links têm um valor só.
 | Descrição para buscadores | `descricaoSite` (e as tags do `index.html`) |
 | Itens do menu | `navegacao` |
 | Cargo e palavra animada do topo | `hero` |
-| Faixa de tecnologias | `marquee` |
 | Seção Sobre: textos, números e linha do tempo | `sobre` |
-| Seção Criação | `criacao` (cards: lista `servicos`; chips: lista `stack`) |
+| Seção Serviços | `servicos` (cards: lista `listaServicos`; chips: lista `stack`) |
 | Projetos | `projetos.lista` (lista `projetos`, na ordem em que aparecem) |
 | Botão "Ver todos os projetos" | `projetos.verTodos`, `projetos.linkTodos` |
 | Contato | `contato` |
@@ -75,7 +74,7 @@ Outros arquivos em `public/`: `favicon.svg`, `favicon.ico`, `icons/` (ícones do
 
 ## Logo e ícones
 
-O monograma "AA" está em `src/data/logo.json` (`letras` e `barra`) e é o mesmo no site, no favicon e nos ícones do app. Depois de mudar o desenho, rode `npm run icones` para refazer o favicon,
+O símbolo "AA" está em `src/components/Logo.tsx` (site) e em `scripts/gerar-icones.mjs` (favicon, ícones do app e `og-image.png`): ao mudar um, mude o outro. Depois, rode `npm run icones` para refazer o favicon,
 os ícones do app e a `og-image.png`. Troque também `VERSAO` no script e os nomes `-v3` em `index.html` e
 `public/manifest.json`: o Android guarda o ícone em cache pelo nome do arquivo.
 
@@ -96,17 +95,17 @@ os ícones do app e a `og-image.png`. Troque também `VERSAO` no script e os nom
 ```
 src/
 ├── data/perfil.ts              ← todo o conteúdo (PT e EN)
-├── data/logo.json              ← desenho da logo (site e ícones)
 ├── data/traducao.ts            ← tipos e função que escolhe o idioma
 ├── context/LanguageContext.tsx ← idioma atual, salvo no navegador
 ├── hooks/useTheme.ts           ← tema claro/escuro
 ├── components/
 │   ├── ui.tsx                  ← Container, Reveal, TituloDuplo, SectionHeader, Botao
-│   ├── Navbar.tsx · Hero.tsx · Marquee.tsx
-│   ├── Sobre.tsx · Stack.tsx · Contato.tsx · Footer.tsx
+│   ├── Navbar.tsx · Hero.tsx
+│   ├── Sobre.tsx · Servicos.tsx · Contato.tsx · Footer.tsx
 │   ├── Abaixo.tsx              ← agrupa as seções carregadas sob demanda
 │   ├── MenuMobile.tsx          ← menu em tela cheia do celular
-│   ├── Logo.tsx                ← monograma AA
+│   ├── Logo.tsx                ← símbolo AA
+│   ├── Marquee.tsx            ← faixa de tecnologias (sem uso no momento)
 │   ├── icons.tsx               ← ícone do GitHub
 │   └── projetos/               ← Projetos, ProjetoCard, Carrossel, ImagemProjeto
 ├── index.css                   ← tema (cores em CSS variables) e efeitos

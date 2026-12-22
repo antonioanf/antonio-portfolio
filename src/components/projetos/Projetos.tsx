@@ -10,7 +10,7 @@ export default function Projetos() {
   return (
     <section id="projetos" className="border-t border-border py-24 md:py-32">
       <Container>
-        <SectionHeader numero="03" rotulo={p.navegacao[2].rotulo} titulo={titulo} />
+        <SectionHeader rotulo={p.navegacao[3].rotulo} titulo={titulo} />
 
         <div className="space-y-16 lg:space-y-24">
           {lista

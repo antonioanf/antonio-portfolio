@@ -1,14 +1,26 @@
-import logo from "../data/logo.json";
+type LogoProps = { size?: number; className?: string };
 
-/**
- * Monograma "AA" em um quadrado de 64×64: dois "A" separados e uma barra azul embaixo, de ponta a ponta.
- * O desenho fica em src/data/logo.json, de onde saem também o favicon e os ícones do app (npm run icones).
- */
-export default function Logo({ className = "size-6" }: { className?: string }) {
+/** Símbolo "AA" unido pela barra azul. O mesmo desenho está em scripts/gerar-icones.mjs (favicon e ícones do app). */
+export default function Logo({ size = 28, className = "" }: LogoProps) {
   return (
-    <svg viewBox="0 0 64 64" aria-hidden className={`shrink-0 ${className}`}>
-      <path d={logo.letras} className="fill-fg" />
-      <path d={logo.barra} className="fill-accent" />
+    <svg
+      viewBox="0 0 64 64"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Antonio Angelo"
+      width={size}
+      height={size}
+      className={`shrink-0 ${className}`}
+    >
+      <path
+        d="M6 52 L18 12 L30 52 M34 52 L46 12 L58 52"
+        stroke="currentColor"
+        strokeWidth={6.5}
+        fill="none"
+        strokeLinejoin="miter"
+        strokeMiterlimit={10}
+      />
+      <path d="M10 38 H54" stroke="#2563eb" strokeWidth={6.5} />
     </svg>
   );
 }

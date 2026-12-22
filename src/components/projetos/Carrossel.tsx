@@ -39,7 +39,7 @@ export default function Carrossel({ titulo, exemplos }: { titulo: string; exempl
               }`}
             >
               <div
-                className={`rounded-[2rem] border border-border bg-surface p-1.5 transition-transform duration-300 group-hover:-translate-y-2 ${
+                className={`rounded-[2rem] border border-border bg-bg p-1.5 transition-transform duration-300 group-hover:-translate-y-2 ${
                   meio ? "shadow-xl shadow-black/20" : "shadow-lg shadow-black/10"
                 }`}
               >
@@ -72,7 +72,7 @@ export default function Carrossel({ titulo, exemplos }: { titulo: string; exempl
 
       <div aria-hidden className="mt-2 flex justify-center gap-2 sm:hidden">
         {exemplos.map((ex, i) => (
-          <span key={ex.href} className={`size-1.5 rounded-full transition-colors ${i === ativo ? "bg-accent" : "bg-border"}`} />
+          <span key={ex.href} className={`size-1.5 rounded-full transition-colors ${i === ativo ? "bg-fg" : "bg-border"}`} />
         ))}
       </div>
     </div>

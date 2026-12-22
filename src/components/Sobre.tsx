@@ -8,7 +8,7 @@ export default function Sobre() {
   return (
     <section id="sobre" className="py-24 md:py-32">
       <Container>
-        <SectionHeader numero="01" rotulo={p.navegacao[0].rotulo} titulo={titulo} />
+        <SectionHeader rotulo={p.navegacao[1].rotulo} titulo={titulo} />
 
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-x-8">
           <div className="lg:col-span-7">
@@ -41,14 +41,14 @@ export default function Sobre() {
           </div>
 
           <Reveal className="lg:col-span-5 lg:pl-8">
-            <h3 className="mb-6 font-mono text-xs tracking-[0.2em] text-muted uppercase">{trajetoriaTitulo}</h3>
-            {/* Do mais recente para o mais antigo: o primeiro item leva o marcador azul */}
+            <h3 className="mb-6 text-sm font-medium text-muted">{trajetoriaTitulo}</h3>
+            {/* Do mais recente para o mais antigo: o primeiro item leva o marcador em destaque */}
             <ol className="ml-1 border-l border-border">
               {trajetoria.map((t, i) => (
                 <li key={t.titulo} className="relative pb-6 pl-6 last:pb-0">
                   <span
                     aria-hidden
-                    className={`absolute top-1 -left-[4.5px] size-2 rounded-full ring-4 ring-bg ${i === 0 ? "bg-accent" : "bg-border"}`}
+                    className={`absolute top-1 -left-[4.5px] size-2 rounded-full ring-4 ring-bg ${i === 0 ? "bg-fg" : "bg-border"}`}
                   />
                   <p className="font-mono text-xs text-muted">
                     {t.periodo}

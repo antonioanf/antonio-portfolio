@@ -39,13 +39,10 @@ export default function MenuMobile({ ativa, fechar }: { ativa: string; fechar: (
               href={`#${n.id}`}
               onClick={fechar}
               aria-current={ativa === n.id ? "true" : undefined}
-              className="group flex items-baseline py-5"
+              className="group flex items-center py-5"
             >
-              <span aria-hidden className="w-8 shrink-0 font-mono text-xs text-muted">
-                0{i + 1}
-              </span>
               <span
-                className={`flex-1 font-display text-3xl leading-[1.1] font-semibold tracking-[-0.02em] min-[400px]:text-4xl ${
+                className={`flex-1 font-display text-2xl leading-tight font-semibold tracking-[-0.01em] ${
                   ativa === n.id ? "text-accent" : "text-fg"
                 }`}
               >
@@ -54,7 +51,7 @@ export default function MenuMobile({ ativa, fechar }: { ativa: string; fechar: (
               <ArrowUpRight
                 size={18}
                 aria-hidden
-                className="shrink-0 self-center text-muted transition-colors group-hover:text-accent group-active:text-accent"
+                className="shrink-0 text-muted transition-colors group-hover:text-accent group-active:text-accent"
               />
             </a>
           </m.li>
@@ -63,13 +60,13 @@ export default function MenuMobile({ ativa, fechar }: { ativa: string; fechar: (
 
       <div className="mt-auto pt-10 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <div className="border-t border-border pt-5">
-          <p className="font-mono text-xs tracking-[0.2em] text-muted uppercase">{p.navegacao[3].rotulo}</p>
+          <p className="text-sm font-medium text-muted">{p.navegacao[4].rotulo}</p>
           {email && (
             <a href={email.href} className="flex min-h-11 items-center text-base text-fg">
               {email.valor}
             </a>
           )}
-          <ul className="flex items-center font-mono text-xs tracking-wider text-muted uppercase">
+          <ul className="flex items-center text-sm text-muted">
             {redes
               .flatMap((id) => canais.filter((c) => c.id === id && c.href))
               .map((c, i) => (

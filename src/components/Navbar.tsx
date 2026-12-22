@@ -23,7 +23,7 @@ export default function Navbar({ tema, alternarTema }: { tema: Tema; alternarTem
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Destaca o link da seção visível ("topo" limpa o destaque ao voltar ao início)
+  // Destaca o link da seção visível ("topo" é o item Início)
   useEffect(() => {
     const obs = new IntersectionObserver(
       (entradas) => entradas.forEach((e) => e.isIntersecting && setAtiva(e.target.id)),
@@ -93,17 +93,17 @@ export default function Navbar({ tema, alternarTema }: { tema: Tema; alternarTem
             className="flex h-11 min-w-11 items-center justify-center gap-2.5 md:justify-self-start"
           >
             <Logo />
-            <span className="hidden font-display text-base font-semibold tracking-tight md:inline">{p.nome}</span>
+            <span className="hidden font-display text-base font-semibold tracking-[-0.01em] md:inline">{p.nome}</span>
           </a>
 
-          <ul className="hidden items-center gap-2 md:flex">
+          <ul className="hidden items-center md:flex lg:gap-2">
             {p.navegacao.map((n) => (
               <li key={n.id}>
                 <a
                   href={`#${n.id}`}
                   aria-current={ativa === n.id ? "true" : undefined}
-                  className={`relative inline-flex h-11 items-center px-3 text-sm transition-colors after:absolute after:bottom-1 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-accent after:transition-opacity ${
-                    ativa === n.id ? "text-fg after:opacity-100" : "text-muted after:opacity-0 hover:text-fg"
+                  className={`inline-flex h-11 items-center px-2.5 text-sm transition-colors lg:px-3 ${
+                    ativa === n.id ? "text-fg" : "text-muted hover:text-fg"
                   }`}
                 >
                   {n.rotulo}

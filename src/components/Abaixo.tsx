@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 import Contato from "./Contato";
 import Projetos from "./projetos/Projetos";
+import Servicos from "./Servicos";
 import Sobre from "./Sobre";
-import Stack from "./Stack";
 
 export { default as Footer } from "./Footer";
 
@@ -17,7 +17,7 @@ export default function Abaixo() {
   return (
     <>
       <Sobre />
-      <Stack />
+      <Servicos />
       <Projetos />
       <Contato />
     </>

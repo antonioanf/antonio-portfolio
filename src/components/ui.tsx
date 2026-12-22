@@ -26,25 +26,23 @@ export function Reveal({ children, delay = 0, className = "" }: { children: Reac
   );
 }
 
-/** Título grande em duas linhas, a segunda em cinza. */
+/** Título grande em duas linhas. */
 export function TituloDuplo({ linhas: [linha1, linha2] }: { linhas: Titulo }) {
   return (
     <h2 className="font-display text-[min(2.25rem,9.2vw)] leading-none font-bold tracking-[-0.045em] md:text-6xl md:leading-none text-fg">
       <span className="block">{linha1} </span>
-      <span className="block text-muted">{linha2}</span>
+      <span className="block">{linha2}</span>
     </h2>
   );
 }
 
-/** Rótulo numerado e título, à esquerda em 7 das 12 colunas (`inteiro`: ocupa toda a coluna em que está). */
+/** Rótulo e título, à esquerda em 7 das 12 colunas (`inteiro`: ocupa toda a coluna em que está). */
 export function SectionHeader({
-  numero,
   rotulo,
   titulo,
   inteiro = false,
   className = "mb-10 md:mb-14",
 }: {
-  numero: string;
   rotulo: string;
   titulo: Titulo;
   inteiro?: boolean;
@@ -52,10 +50,7 @@ export function SectionHeader({
 }) {
   return (
     <Reveal className={`${inteiro ? "" : "lg:w-7/12"} ${className}`}>
-      <p className="mb-4 font-mono text-xs tracking-[0.2em] uppercase">
-        <span className="mr-3 text-muted">{numero}</span>
-        <span className="text-accent">{rotulo}</span>
-      </p>
+      <p className="mb-3 text-sm font-medium text-accent">{rotulo}</p>
       <TituloDuplo linhas={titulo} />
     </Reveal>
   );

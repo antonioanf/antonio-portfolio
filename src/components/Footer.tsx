@@ -4,11 +4,11 @@ import { Container, externo, TituloDuplo } from "./ui";
 
 export default function Footer() {
   const { p } = useIdioma();
-  const { titulo, frase, navegacao, mais, inicio, curriculo, direitos } = p.rodape;
+  const { titulo, frase, navegacao, mais, curriculo, direitos } = p.rodape;
   const secoes = p.navegacao.map((n) => ({ rotulo: n.rotulo, href: `#${n.id}` }));
   const colunas = [
-    { titulo: navegacao, links: [{ rotulo: inicio, href: "#topo" }, ...secoes.slice(0, 2)] },
-    { titulo: mais, links: [...secoes.slice(2), ...(p.curriculo ? [{ rotulo: curriculo, href: p.curriculo }] : [])] },
+    { titulo: navegacao, links: secoes.slice(0, 3) },
+    { titulo: mais, links: [...secoes.slice(3), ...(p.curriculo ? [{ rotulo: curriculo, href: p.curriculo }] : [])] },
   ];
   const redes = p.contato.canais.filter((c) => (c.id === "linkedin" || c.id === "github") && c.href);
 
@@ -19,8 +19,10 @@ export default function Footer() {
 
         <div className="mt-12 grid gap-10 rounded-2xl border border-border p-6 md:mt-16 md:grid-cols-2 md:p-10">
           <div>
-            <p className="flex items-center gap-3 font-display text-base font-bold uppercase">
-              <Logo />
+            <p className="flex items-center gap-2.5 font-display text-base font-semibold tracking-[-0.01em]">
+              <span aria-hidden className="contents">
+                <Logo />
+              </span>
               {p.nome}
             </p>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">{frase}</p>
@@ -28,7 +30,7 @@ export default function Footer() {
           <nav aria-label={p.ui.menuRodape} className="grid grid-cols-2 gap-6">
             {colunas.map((c) => (
               <div key={c.titulo}>
-                <h3 className="mb-2 font-mono text-xs tracking-[0.15em] text-muted uppercase">{c.titulo}</h3>
+                <h3 className="mb-2 text-sm font-medium text-muted">{c.titulo}</h3>
                 <ul>
                   {c.links.map((l) => (
                     <li key={l.href}>
@@ -43,7 +45,7 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-10 font-mono text-xs leading-relaxed tracking-wider text-muted uppercase">
+        <div className="mt-10 text-sm leading-relaxed text-muted">
           <p>{direitos}</p>
           <ul className="mt-2 flex items-center">
             {redes.map((c, i) => (

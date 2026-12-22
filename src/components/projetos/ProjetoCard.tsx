@@ -23,14 +23,14 @@ export default function ProjetoCard({ projeto, invertido }: { projeto: Traduzido
           {exemplos ? (
             <Carrossel titulo={titulo} exemplos={exemplos} />
           ) : (
-            <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-surface">
+            <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-border">
               <ImagemProjeto src={imagem} titulo={titulo} />
             </div>
           )}
         </div>
 
         <div className={`min-w-0 lg:col-span-5 ${invertido ? "lg:pr-8" : "lg:pl-8"}`}>
-          <p className="font-mono text-xs text-muted">
+          <p className="text-sm text-muted">
             {categoria} · {ano}
           </p>
           <h3 className="mt-2 font-display text-2xl font-bold tracking-tight">{titulo}</h3>

@@ -23,7 +23,7 @@ export interface Tech {
 
 export type CanalId = "whatsapp" | "linkedin" | "github" | "email" | "instagram";
 
-/** Chaves do mapa de ícones em src/components/Stack.tsx. */
+/** Chaves do mapa de ícones em src/components/Servicos.tsx. */
 export type ServicoIcone = "codigo" | "painel" | "celular";
 
 export interface Servico {
@@ -71,6 +71,7 @@ const GITHUB_URL = "https://github.com/antonioanf";
 
 const titulo = (pt: Titulo, en: Titulo): Bilingue<Titulo> => ({ pt, en });
 
+/** Faixa de tecnologias (Marquee.tsx): fora do site no momento, guardada caso queira voltar a usar. */
 const marquee: Tech[] = [
   { nome: "React", icone: "react" },
   { nome: "TypeScript", icone: "typescript" },
@@ -98,34 +99,34 @@ const stack: Tech[] = [
   { nome: { pt: "UI responsiva", en: "Responsive UI" }, icone: "responsivo" },
 ];
 
-const servicos: Servico[] = [
+const listaServicos: Servico[] = [
   {
     icone: "codigo",
-    titulo: { pt: "Sites e landing pages", en: "Websites & landing pages" },
+    titulo: { pt: "Sites profissionais", en: "Professional websites" },
     frase: {
-      pt: "Páginas rápidas, responsivas e otimizadas para aparecer no Google.",
-      en: "Fast, responsive pages optimized for search.",
+      pt: "Seu negócio bem apresentado no celular e no computador, e fácil de encontrar no Google.",
+      en: "Your business looking great on phones and computers, and easy to find on Google.",
     },
   },
   {
     icone: "painel",
-    titulo: { pt: "Sistemas web", en: "Web systems" },
+    titulo: { pt: "Sistemas sob medida", en: "Custom systems" },
     frase: {
-      pt: "Painéis administrativos, cadastros e fluxos sob medida para o negócio.",
-      en: "Admin dashboards, records and custom workflows.",
+      pt: "Cadastros, controles e informações em um só lugar, do jeito que você trabalha.",
+      en: "Records, controls and information in one place, built around the way you work.",
     },
   },
   {
     icone: "celular",
-    titulo: { pt: "Interfaces e experiências", en: "Interfaces & experiences" },
+    titulo: { pt: "Fáceis de usar", en: "Easy to use" },
     frase: {
-      pt: "Telas modernas, acessíveis e pensadas para quem vai usar.",
-      en: "Modern, accessible screens designed for real users.",
+      pt: "Visual moderno e navegação simples, para qualquer pessoa usar sem dificuldade.",
+      en: "A modern look and simple navigation that anyone can use with ease.",
     },
   },
 ];
 
-/** Do mais recente para o mais antigo: o primeiro item aparece com o marcador azul. */
+/** Do mais recente para o mais antigo: o primeiro item aparece com o marcador em destaque. */
 const trajetoria: ItemTrajetoria[] = [
   {
     titulo: { pt: "Estagiário em Desenvolvimento Web Full Stack", en: "Full Stack Web Development Intern" },
@@ -168,8 +169,8 @@ const projetos: Projeto[] = [
     categoria: { pt: "Projeto profissional", en: "Client project" },
     ano: "2026",
     descricao: {
-      pt: "Site institucional e painel administrativo para um grupo de eventos e premiações.",
-      en: "Corporate website and admin dashboard for an events and awards group.",
+      pt: "Site da empresa e área de gestão para um grupo de eventos e premiações.",
+      en: "Company website and management area for an events and awards group.",
     },
     tecnologias: ["React", "TypeScript", "Vite", "React Router"],
     imagem: "/assets/KlerCarvalho.png",
@@ -182,8 +183,8 @@ const projetos: Projeto[] = [
     categoria: { pt: "Sistema web", en: "Web system" },
     ano: "2026",
     descricao: {
-      pt: "Plataforma para registrar e acompanhar denúncias urbanas, conectando cidadãos e órgãos públicos.",
-      en: "Platform to report and track urban issues, connecting citizens and public agencies.",
+      pt: "Moradores registram problemas da cidade e acompanham tudo em contato com os órgãos públicos.",
+      en: "Residents report city problems and follow them up in touch with public agencies.",
     },
     tecnologias: ["React", "TypeScript", "Supabase", "PostgreSQL"],
     imagem: "/assets/CIDUP.png",
@@ -310,36 +311,29 @@ const canais: Canal[] = [
 export const perfil = {
   nome: "Antonio Angelo",
   /** Usado no título da aba, junto com o nome. */
-  cargo: { pt: "Desenvolvedor Web Full Stack", en: "Full Stack Web Developer" },
+  cargo: { pt: "Desenvolvedor de Software", en: "Software Developer" },
   /** Meta description (a versão em português também está no index.html). */
   descricaoSite: {
-    pt: "Portfólio de Antonio Angelo, desenvolvedor web Full Stack. Sites, sistemas e aplicações web modernas, da interface à publicação.",
-    en: "Portfolio of Antonio Angelo, Full Stack web developer. Modern websites, systems and web applications, from interface to release.",
+    pt: "Portfólio de Antonio Angelo, desenvolvedor de software. Sites e sistemas sob medida, modernos e fáceis de usar, da ideia à entrega.",
+    en: "Portfolio of Antonio Angelo, software developer. Custom websites and systems, modern and easy to use, from idea to delivery.",
   },
   /** Caminho do PDF em /public (ex.: "/curriculo.pdf"). Vazio = botão e link escondidos. */
   curriculo: "",
 
-  /** Seções numeradas: menu e rodapé. */
+  /** Menu, rodapé e rótulos das seções. */
   navegacao: [
+    { id: "topo", rotulo: { pt: "Início", en: "Home" } },
     { id: "sobre", rotulo: { pt: "Sobre", en: "About" } },
-    { id: "criacao", rotulo: { pt: "Criação", en: "Skills" } },
+    { id: "servicos", rotulo: { pt: "Serviços", en: "Services" } },
     { id: "projetos", rotulo: { pt: "Projetos", en: "Projects" } },
     { id: "contato", rotulo: { pt: "Contato", en: "Contact" } },
   ],
 
   hero: {
-    disponivel: { pt: "Disponível para novos projetos", en: "Available for new projects" },
     /** A palavra animada fica entre `antes` e `depois` (a ordem muda em inglês). */
     antes: { pt: "Desenvolvedor", en: "" },
     cargos: { pt: ["de software", "web", "de sites"], en: ["software", "web", "website"] },
     depois: { pt: "", en: "developer" },
-    /** Digitado ao abrir o site, entre ">" e o cursor "_". */
-    terminal: {
-      pt: "construindo produtos digitais com React, TypeScript e Next.js",
-      en: "building digital products with React, TypeScript and Next.js",
-    },
-    verProjetos: { pt: "Ver projetos", en: "View projects" },
-    contato: { pt: "Contato", en: "Contact" },
   },
 
   marquee,
@@ -352,12 +346,12 @@ export const perfil = {
     },
     paragrafos: {
       pt: [
-        "Sou desenvolvedor web Full Stack, formado em Análise e Desenvolvimento de Sistemas pela UNIFIP. Crio sites e sistemas modernos, da interface à publicação.",
-        "Antes do código, trabalhei com design gráfico e atendimento ao público. Por isso crio interfaces intuitivas, pensadas para quem vai usar.",
+        "Sou desenvolvedor de software, formado em Análise e Desenvolvimento de Sistemas pela UNIFIP. Cuido do seu projeto do início ao fim: da primeira conversa ao site ou sistema no ar.",
+        "Antes do código, trabalhei com design gráfico e atendimento ao público. Por isso ouço com atenção e entrego soluções bonitas, claras e fáceis de usar.",
       ],
       en: [
-        "I'm a Full Stack web developer with a degree in Systems Analysis and Development from UNIFIP. I build modern websites and systems, from interface to release.",
-        "Before code, I worked in graphic design and customer service. That's why I create intuitive interfaces, designed for the people who will use them.",
+        "I'm a software developer with a degree in Systems Analysis and Development from UNIFIP. I take care of your project from start to finish: from our first chat to a live website or system.",
+        "Before that, I worked in graphic design and customer service. That's why I listen carefully and deliver solutions that look good, are clear and easy to use.",
       ],
     },
     numeros: [
@@ -371,10 +365,10 @@ export const perfil = {
     baixarCurriculo: { pt: "Baixar currículo (PDF)", en: "Download résumé (PDF)" },
   },
 
-  criacao: {
+  servicos: {
     titulo: titulo(["O que eu", "desenvolvo."], ["What I", "build."]),
-    servicos,
-    stackTitulo: { pt: "Stack principal", en: "Main stack" },
+    lista: listaServicos,
+    stackTitulo: { pt: "Tecnologias", en: "Technologies" },
     stack,
   },
 
@@ -398,12 +392,11 @@ export const perfil = {
   rodape: {
     titulo: titulo(["Vamos construir", "algo juntos."], ["Let's build", "something together."]),
     frase: {
-      pt: "Sites e sistemas web com código limpo e interfaces que funcionam.",
-      en: "Websites and web systems with clean code and interfaces that work.",
+      pt: "Sites e sistemas feitos para facilitar o seu trabalho e aproximar você dos seus clientes.",
+      en: "Websites and systems made to simplify your work and bring you closer to your customers.",
     },
     navegacao: { pt: "Navegação", en: "Navigation" },
     mais: { pt: "Mais", en: "More" },
-    inicio: { pt: "Início", en: "Home" },
     curriculo: { pt: "Currículo", en: "Résumé" },
     direitos: {
       pt: "© 2026 Antonio Angelo. Todos os direitos reservados.",
