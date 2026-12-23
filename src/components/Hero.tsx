@@ -100,7 +100,7 @@ export default function Hero() {
 
   return (
     <section
-      id="topo"
+      id="inicio"
       className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden pt-20 pb-24 md:pb-16"
     >
       <Aurora />

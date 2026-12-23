@@ -33,7 +33,7 @@ export default function Navbar({ tema, alternarTema }: { tema: Tema; alternarTem
     };
   }, []);
 
-  // Destaca o link da seção visível ("topo" é o item Início)
+  // Destaca o link da seção visível ("inicio" é o hero)
   useEffect(() => {
     const obs = new IntersectionObserver(
       (entradas) => entradas.forEach((e) => e.isIntersecting && setAtiva(e.target.id)),
@@ -86,7 +86,7 @@ export default function Navbar({ tema, alternarTema }: { tema: Tema; alternarTem
       >
         <nav
           aria-label={p.ui.menuPrincipal}
-          className="mx-auto grid h-16 max-w-6xl grid-cols-[1fr_auto_1fr] items-center px-3 md:px-10"
+          className="mx-auto grid h-16 max-w-6xl grid-cols-[1fr_auto_1fr] items-center px-3 md:flex md:justify-between md:px-10"
         >
           <button
             ref={botaoMenu}
@@ -100,45 +100,47 @@ export default function Navbar({ tema, alternarTema }: { tema: Tema; alternarTem
             {aberto ? <X size={20} strokeWidth={1.5} aria-hidden /> : <Menu size={20} strokeWidth={1.5} aria-hidden />}
           </button>
 
-          <ul className="-ml-2 hidden items-center md:flex lg:-ml-3 lg:gap-1">
-            {p.navegacao.map((n) => (
-              <li key={n.id}>
-                <a
-                  href={`#${n.id}`}
-                  aria-current={ativa === n.id ? "true" : undefined}
-                  className={`relative inline-flex h-11 items-center px-2 text-sm transition-colors after:absolute after:inset-x-2 after:bottom-1.5 after:h-0.5 after:rounded-full after:bg-accent after:transition-transform after:duration-300 lg:px-3 lg:after:inset-x-3 ${
-                    ativa === n.id ? "text-fg after:scale-x-100" : "text-muted after:scale-x-0 hover:text-fg"
-                  }`}
-                >
-                  {n.rotulo}
-                </a>
-              </li>
-            ))}
-          </ul>
-
           <a
-            href="#topo"
+            href="#inicio"
             onClick={() => setAberto(false)}
             aria-label={p.ui.irAoInicio}
             className="flex h-11 min-w-11 items-center justify-center gap-2.5"
           >
             <Logo />
-            <span className="hidden font-display text-base font-semibold tracking-[-0.01em] lg:inline">{p.nome}</span>
+            <span className="hidden font-display text-base font-semibold tracking-[-0.01em] md:inline">{p.nome}</span>
           </a>
 
-          <div className="flex items-center justify-self-end md:-mr-3">
-            <button type="button" onClick={alternarIdioma} aria-label={p.ui.trocarIdioma} className={`${classeIcone} px-2`}>
-              <Globe size={20} strokeWidth={1.5} aria-hidden />
-              <span className="font-mono text-xs font-medium">{p.ui.outroIdioma}</span>
-            </button>
-            <button
-              type="button"
-              onClick={alternarTema}
-              aria-label={tema === "dark" ? p.ui.temaClaro : p.ui.temaEscuro}
-              className={classeIcone}
-            >
-              {tema === "dark" ? <Sun size={20} strokeWidth={1.5} aria-hidden /> : <Moon size={20} strokeWidth={1.5} aria-hidden />}
-            </button>
+          <div className="flex items-center justify-self-end md:-mr-3 md:gap-4 lg:gap-6">
+            <ul className="hidden items-center gap-8 md:flex">
+              {p.navegacao.map((n) => (
+                <li key={n.id}>
+                  <a
+                    href={`#${n.id}`}
+                    aria-current={ativa === n.id ? "true" : undefined}
+                    className={`relative inline-flex h-11 items-center text-sm transition-colors after:absolute after:inset-x-0 after:bottom-1.5 after:h-0.5 after:rounded-full after:bg-accent after:transition-transform after:duration-300 ${
+                      ativa === n.id ? "text-fg after:scale-x-100" : "text-muted after:scale-x-0 hover:text-fg"
+                    }`}
+                  >
+                    {n.rotulo}
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <div className="flex items-center">
+              <button type="button" onClick={alternarIdioma} aria-label={p.ui.trocarIdioma} className={`${classeIcone} px-2`}>
+                <Globe size={20} strokeWidth={1.5} aria-hidden />
+                <span className="font-mono text-xs font-medium">{p.ui.outroIdioma}</span>
+              </button>
+              <button
+                type="button"
+                onClick={alternarTema}
+                aria-label={tema === "dark" ? p.ui.temaClaro : p.ui.temaEscuro}
+                className={classeIcone}
+              >
+                {tema === "dark" ? <Sun size={20} strokeWidth={1.5} aria-hidden /> : <Moon size={20} strokeWidth={1.5} aria-hidden />}
+              </button>
+            </div>
           </div>
         </nav>
       </header>

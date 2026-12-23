@@ -315,7 +315,7 @@ export const perfil = {
 
   /** Menu, rodapé e rótulos das seções. */
   navegacao: [
-    { id: "topo", rotulo: { pt: "Início", en: "Home" } },
+    { id: "inicio", rotulo: { pt: "Início", en: "Home" } },
     { id: "sobre", rotulo: { pt: "Sobre", en: "About" } },
     { id: "servicos", rotulo: { pt: "Serviços", en: "Services" } },
     { id: "projetos", rotulo: { pt: "Projetos", en: "Projects" } },
@@ -325,7 +325,7 @@ export const perfil = {
   hero: {
     /** A palavra animada fica entre `antes` e `depois` (a ordem muda em inglês). */
     antes: { pt: "Desenvolvedor de", en: "" },
-    palavras: { pt: ["software", "sites", "sistemas web", "aplicativos"], en: ["Software", "Web", "Web systems", "App"] },
+    palavras: { pt: ["software", "sites", "sistemas web"], en: ["Software", "Web", "Web systems"] },
     depois: { pt: "", en: "developer" },
     frase: {
       pt: "Tecnologia sob medida para o seu negócio crescer e ser encontrado.",
